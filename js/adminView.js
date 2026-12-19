@@ -403,10 +403,94 @@
       subjectName: bank.subjectName,
       dataFile: meta.dataFile,
       studyMaterials: cloneJson(Array.isArray(bank.studyMaterials) ? bank.studyMaterials : []),
+      examSets: cloneJson(Array.isArray(bank.examSets) ? bank.examSets : []),
       questions: cloneJson(Array.isArray(bank.questions) ? bank.questions : [])
     };
     state.banksByCode[subjectCode] = copy;
     return copy;
+  }
+
+  function clearPendingUndo(state) {
+    if (!state || !state.pendingUndo) return;
+    if (state.pendingUndo.timerId) {
+      clearInterval(state.pendingUndo.timerId);
+    }
+    state.pendingUndo = null;
+  }
+
+  function renderUndoBanner(container, state, bank, undoHost) {
+    undoHost.textContent = '';
+    var pending = state.pendingUndo;
+    if (!pending || pending.subjectCode !== state.selectedSubjectCode) {
+      return;
+    }
+
+    var banner = el('div', 'admin-undo-banner');
+    banner.setAttribute('role', 'status');
+    banner.setAttribute('aria-live', 'polite');
+
+    var topRow = el('div', 'row-wrap');
+    topRow.style.justifyContent = 'space-between';
+    topRow.style.alignItems = 'center';
+    topRow.style.width = '100%';
+
+    var infoWrap = el('div', 'stack-sm');
+    infoWrap.style.gap = '2px';
+    var msgText = el(
+      'strong',
+      'text-sm',
+      'Đã xóa câu hỏi ' + pending.question.id + '. Bạn có ' + pending.remainingSec + ' giây để hoàn tác.'
+    );
+    var preview = (pending.question.question || '').slice(0, 90);
+    if ((pending.question.question || '').length > 90) preview += '...';
+    infoWrap.appendChild(msgText);
+    if (preview) {
+      infoWrap.appendChild(el('span', 'text-xs text-secondary', preview));
+    }
+
+    var actionsWrap = el('div', 'row-wrap');
+    var undoBtn = el('button', 'btn btn-warning btn-sm', 'Hoàn tác (' + pending.remainingSec + 's)');
+    undoBtn.type = 'button';
+    undoBtn.addEventListener('click', function () {
+      if (state !== activeState || !state.pendingUndo) return;
+      var restoreData = state.pendingUndo;
+      clearPendingUndo(state);
+      var insertAt = Math.min(Math.max(0, restoreData.index), bank.questions.length);
+      bank.questions.splice(insertAt, 0, restoreData.question);
+      syncSubjectSummaryFromBank(state, restoreData.subjectCode);
+      QuizApp.DataLoader.saveAdminBankOverride(restoreData.subjectCode, bank, bank.dataFile);
+      QuizApp.DataLoader.saveAdminSubjectsOverride(state.subjects);
+      notifyToast('Đã khôi phục câu hỏi ' + restoreData.question.id, 'success');
+      renderDashboard(container, state);
+    });
+
+    var dismissBtn = el('button', 'btn btn-ghost btn-sm', 'Đóng');
+    dismissBtn.type = 'button';
+    dismissBtn.addEventListener('click', function () {
+      clearPendingUndo(state);
+      undoHost.textContent = '';
+    });
+
+    actionsWrap.appendChild(undoBtn);
+    actionsWrap.appendChild(dismissBtn);
+
+    topRow.appendChild(infoWrap);
+    topRow.appendChild(actionsWrap);
+
+    var progressTrack = el('div', 'admin-undo-progress');
+    var progressFill = el('div', 'admin-undo-progress-fill');
+    progressFill.style.width = (pending.remainingSec * 20) + '%';
+    progressTrack.appendChild(progressFill);
+
+    banner.appendChild(topRow);
+    banner.appendChild(progressTrack);
+    undoHost.appendChild(banner);
+
+    pending.updateUi = function (remaining) {
+      msgText.textContent = 'Đã xóa câu hỏi ' + pending.question.id + '. Bạn có ' + remaining + ' giây để hoàn tác.';
+      undoBtn.textContent = 'Hoàn tác (' + remaining + 's)';
+      progressFill.style.width = (Math.max(0, remaining) * 20) + '%';
+    };
   }
 
   function syncSubjectSummaryFromBank(state, subjectCode) {
@@ -768,12 +852,16 @@
       var bank = state.banksByCode[state.selectedSubjectCode];
       if (!bank) return;
       var filename = (bank.dataFile || (state.selectedSubjectCode.toLowerCase() + '.json')).split('/').pop();
-      downloadJsonFile(filename, {
+      var exportPayload = {
         subjectCode: bank.subjectCode,
         subjectName: bank.subjectName,
         studyMaterials: bank.studyMaterials,
         questions: bank.questions
-      });
+      };
+      if (Array.isArray(bank.examSets) && bank.examSets.length > 0) {
+        exportPayload.examSets = bank.examSets;
+      }
+      downloadJsonFile(filename, exportPayload);
       notifyToast('Đã tải xuống ' + filename, 'success');
     });
     actions.appendChild(exportBankBtn);
@@ -789,6 +877,7 @@
         danger: true
       });
       if (!ok || state !== activeState) return;
+      clearPendingUndo(state);
       DataLoader.clearAdminOverrides();
       state.banksByCode = {};
       state.editingSubjectCode = null;
@@ -806,6 +895,7 @@
     logoutBtn.appendChild(createSvgIcon('logout'));
     logoutBtn.appendChild(el('span', '', 'Đăng xuất'));
     logoutBtn.addEventListener('click', async function () {
+      clearPendingUndo(state);
       var tok = state.session ? state.session.localToken : null;
       clearSession();
       state.session = null;
@@ -846,6 +936,7 @@
       tBtn.setAttribute('aria-pressed', String(active));
       tBtn.addEventListener('click', function () {
         if (state !== activeState || state.activeTab === def.key) return;
+        clearPendingUndo(state);
         state.activeTab = def.key;
         renderDashboard(container, state);
       });
@@ -903,8 +994,10 @@
     codeInput.required = true;
     codeInput.placeholder = 'VD: PLDC';
     codeInput.value = editing ? editing.code : '';
-    codeInput.disabled = Boolean(editing);
     codeField.appendChild(codeInput);
+    if (editing) {
+      codeField.appendChild(el('span', 'text-xs text-muted', 'Có thể đổi mã môn (2–24 ký tự: A-Z, 0-9, _, -).'));
+    }
 
     var nameField = el('div', 'admin-field');
     nameField.appendChild(el('label', 'config-label', 'Tên môn học'));
@@ -958,36 +1051,81 @@
     saveRow.appendChild(saveBtn);
     form.appendChild(saveRow);
 
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      var code = (editing ? editing.code : codeInput.value).trim().toUpperCase().replace(/\s+/g, '');
+      var newCode = codeInput.value.trim().toUpperCase().replace(/\s+/g, '');
+      var oldCode = editing ? editing.code : '';
       var name = nameInput.value.trim();
       var dataFile = fileInput.value.trim().replace(/^(\.\/|\/)+/, '');
       var description = descInput.value.trim();
 
-      if (!code || !name || !dataFile) {
+      if (!newCode || !name || !dataFile) {
         notifyToast('Vui lòng nhập đầy đủ mã môn, tên môn và đường dẫn tệp JSON.', 'error');
         return;
       }
 
-      if (!editing && state.subjects.some(function (s) { return s.code.toLowerCase() === code.toLowerCase(); })) {
-        notifyToast('Mã môn "' + code + '" đã tồn tại.', 'error');
+      if (!/^[A-Z0-9_-]{2,24}$/.test(newCode)) {
+        notifyToast('Mã môn chỉ gồm 2–24 ký tự chữ in hoa, số, dấu gạch dưới (_) hoặc gạch ngang (-).', 'error');
         return;
       }
 
-      if (editing) {
+      var isDuplicate = state.subjects.some(function (s) {
+        return s !== editing && s.code.toLowerCase() === newCode.toLowerCase();
+      });
+      if (isDuplicate) {
+        notifyToast('Mã môn "' + newCode + '" đã tồn tại.', 'error');
+        return;
+      }
+
+      if (editing && newCode !== oldCode) {
+        var oldBank = await ensureBankLoaded(state, oldCode);
+        if (state !== activeState) return;
+        if (!oldBank) {
+          oldBank = {
+            subjectCode: oldCode,
+            subjectName: editing.name,
+            dataFile: editing.dataFile,
+            studyMaterials: [],
+            examSets: [],
+            questions: []
+          };
+        }
+        editing.code = newCode;
         editing.name = name;
         editing.description = description;
         editing.dataFile = dataFile;
-        if (state.banksByCode[code]) {
-          state.banksByCode[code].subjectName = name;
-          state.banksByCode[code].dataFile = dataFile;
-          QuizApp.DataLoader.saveAdminBankOverride(code, state.banksByCode[code], dataFile);
+
+        oldBank.subjectCode = newCode;
+        oldBank.subjectName = name;
+        oldBank.dataFile = dataFile;
+        state.banksByCode[newCode] = oldBank;
+        delete state.banksByCode[oldCode];
+
+        if (state.selectedSubjectCode === oldCode) {
+          state.selectedSubjectCode = newCode;
         }
-        notifyToast('Đã cập nhật môn học ' + code, 'success');
+        if (state.pendingUndo && state.pendingUndo.subjectCode === oldCode) {
+          state.pendingUndo.subjectCode = newCode;
+        }
+
+        QuizApp.DataLoader.renameAdminSubjectOverride(oldCode, newCode, oldBank, dataFile);
+        if (QuizApp.Storage && typeof QuizApp.Storage.renameSubjectProgress === 'function') {
+          QuizApp.Storage.renameSubjectProgress(oldCode, newCode);
+        }
+        notifyToast('Đã đổi mã môn ' + oldCode + ' thành ' + newCode, 'success');
+      } else if (editing) {
+        editing.name = name;
+        editing.description = description;
+        editing.dataFile = dataFile;
+        if (state.banksByCode[oldCode]) {
+          state.banksByCode[oldCode].subjectName = name;
+          state.banksByCode[oldCode].dataFile = dataFile;
+          QuizApp.DataLoader.saveAdminBankOverride(oldCode, state.banksByCode[oldCode], dataFile);
+        }
+        notifyToast('Đã cập nhật môn học ' + oldCode, 'success');
       } else {
         var newSubject = {
-          code: code,
+          code: newCode,
           name: name,
           description: description,
           dataFile: dataFile,
@@ -997,16 +1135,17 @@
         };
         state.subjects.push(newSubject);
         var newBank = {
-          subjectCode: code,
+          subjectCode: newCode,
           subjectName: name,
           dataFile: dataFile,
           studyMaterials: [],
+          examSets: [],
           questions: []
         };
-        state.banksByCode[code] = newBank;
-        state.selectedSubjectCode = code;
-        QuizApp.DataLoader.saveAdminBankOverride(code, newBank, dataFile);
-        notifyToast('Đã thêm môn học mới ' + code, 'success');
+        state.banksByCode[newCode] = newBank;
+        state.selectedSubjectCode = newCode;
+        QuizApp.DataLoader.saveAdminBankOverride(newCode, newBank, dataFile);
+        notifyToast('Đã thêm môn học mới ' + newCode, 'success');
       }
 
       QuizApp.DataLoader.saveAdminSubjectsOverride(state.subjects);
@@ -1052,6 +1191,7 @@
       var chapBtn = el('button', 'btn btn-outline btn-sm', 'Quản lý chương');
       chapBtn.type = 'button';
       chapBtn.addEventListener('click', async function () {
+        clearPendingUndo(state);
         state.selectedSubjectCode = subj.code;
         state.activeTab = 'chapters';
         state.editingChapterIndex = null;
@@ -1063,6 +1203,7 @@
       var qBtn = el('button', 'btn btn-outline btn-sm', 'Quản lý câu hỏi');
       qBtn.type = 'button';
       qBtn.addEventListener('click', async function () {
+        clearPendingUndo(state);
         state.selectedSubjectCode = subj.code;
         state.activeTab = 'questions';
         state.questionPage = 1;
@@ -1084,6 +1225,7 @@
           danger: true
         });
         if (!ok || state !== activeState) return;
+        clearPendingUndo(state);
 
         state.subjects = state.subjects.filter(function (s) { return s.code !== subj.code; });
         delete state.banksByCode[subj.code];
@@ -1133,6 +1275,7 @@
     });
     sel.value = state.selectedSubjectCode;
     sel.addEventListener('change', async function () {
+      clearPendingUndo(state);
       state.selectedSubjectCode = sel.value;
       state.editingChapterIndex = null;
       state.editingQuestionId = null;
@@ -1234,6 +1377,7 @@
         var viewQBtn = el('button', 'btn btn-outline btn-sm', 'Xem câu hỏi (' + qCount + ')');
         viewQBtn.type = 'button';
         viewQBtn.addEventListener('click', function () {
+          clearPendingUndo(state);
           state.activeTab = 'questions';
           state.questionFilterTopic = chap.topic;
           state.questionPage = 1;
@@ -1764,6 +1908,10 @@
   function renderQuestionListBody(container, state, bank, host) {
     host.textContent = '';
 
+    var undoHost = document.createElement('div');
+    host.appendChild(undoHost);
+    renderUndoBanner(container, state, bank, undoHost);
+
     var normQuery = normalizeSearchText(state.questionSearchQuery || '');
     var filtered = bank.questions.filter(function (q) {
       if (state.questionFilterTopic && q.topic !== state.questionFilterTopic) {
@@ -1832,20 +1980,46 @@
 
       var delBtn = el('button', 'btn btn-danger btn-sm', 'Xóa');
       delBtn.type = 'button';
-      delBtn.addEventListener('click', async function () {
-        var ok = await askConfirm({
-          title: 'Xóa câu hỏi ' + q.id + '?',
-          message: 'Bạn có chắc chắn muốn xóa câu hỏi "' + q.question.slice(0, 90) + '"?',
-          confirmText: 'Xóa câu hỏi',
-          danger: true
-        });
-        if (!ok || state !== activeState) return;
-        bank.questions = bank.questions.filter(function (item) { return item !== q; });
+      delBtn.addEventListener('click', function () {
+        if (state !== activeState) return;
+        var origIndex = bank.questions.indexOf(q);
+        if (origIndex === -1) return;
+
+        clearPendingUndo(state);
+        bank.questions.splice(origIndex, 1);
         syncSubjectSummaryFromBank(state, state.selectedSubjectCode);
         QuizApp.DataLoader.saveAdminBankOverride(state.selectedSubjectCode, bank, bank.dataFile);
         QuizApp.DataLoader.saveAdminSubjectsOverride(state.subjects);
         if (state.editingQuestionId === q.id) state.editingQuestionId = null;
-        notifyToast('Đã xóa câu hỏi ' + q.id, 'info');
+
+        var pending = {
+          subjectCode: state.selectedSubjectCode,
+          question: q,
+          index: origIndex,
+          remainingSec: 5,
+          timerId: null,
+          updateUi: null
+        };
+        pending.timerId = setInterval(function () {
+          if (state !== activeState || state.pendingUndo !== pending) {
+            clearInterval(pending.timerId);
+            return;
+          }
+          pending.remainingSec -= 1;
+          if (pending.remainingSec <= 0) {
+            clearPendingUndo(state);
+            var activeBanner = container.querySelector('.admin-undo-banner');
+            if (activeBanner && activeBanner.parentNode) {
+              activeBanner.parentNode.textContent = '';
+            }
+            return;
+          }
+          if (typeof pending.updateUi === 'function') {
+            pending.updateUi(pending.remainingSec);
+          }
+        }, 1000);
+
+        state.pendingUndo = pending;
         renderDashboard(container, state);
       });
 
@@ -1974,7 +2148,8 @@
       editingQuestionId: null,
       questionFilterTopic: '',
       questionSearchQuery: '',
-      questionPage: 1
+      questionPage: 1,
+      pendingUndo: null
     };
 
     activeState = state;
@@ -2004,6 +2179,7 @@
 
   function cleanup() {
     renderToken += 1;
+    clearPendingUndo(activeState);
     activeState = null;
   }
 

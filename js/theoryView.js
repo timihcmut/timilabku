@@ -887,13 +887,16 @@
     for (var i = 0; i < total; i += 1) {
       var q = session.questions[i];
       var ans = session.answers.get(q.id);
+      var src = session.sourceById.get(q.id);
       if (!ans) {
         unanswered += 1;
+        if (src) {
+          wrongSourceQuestions.push(src);
+        }
       } else if (ans.isCorrect) {
         correct += 1;
       } else {
         wrong += 1;
-        var src = session.sourceById.get(q.id);
         if (src) {
           wrongSourceQuestions.push(src);
         }
@@ -975,7 +978,10 @@
     var actions = el('div', 'row-wrap');
 
     if (summary.wrongSourceQuestions.length > 0) {
-      var retryWrongBtn = el('button', 'btn btn-outline', 'Ôn lại ' + summary.wrongSourceQuestions.length + ' câu làm sai');
+      var retryLabel = summary.unanswered > 0
+        ? 'Ôn lại ' + summary.wrongSourceQuestions.length + ' câu sai & chưa làm'
+        : 'Ôn lại ' + summary.wrongSourceQuestions.length + ' câu làm sai';
+      var retryWrongBtn = el('button', 'btn btn-warning', retryLabel);
       retryWrongBtn.type = 'button';
       retryWrongBtn.addEventListener('click', function () {
         if (state !== activeState) return;

@@ -1289,6 +1289,7 @@ def sync_subject(subj_cfg: Dict[str, Any], ai_cache: Optional[Dict[str, Any]] = 
 
     source_dir = ROOT_DIR / subj_cfg["sourceDir"]
     study_hints = set(subj_cfg.get("studyFileHints", []))
+    exam_set_files = set(subj_cfg.get("examSetSourceFiles", []))
     all_files = [p for p in source_dir.iterdir() if p.is_file()] if source_dir.exists() else []
 
     # Collect questions in priority order:
@@ -1311,7 +1312,7 @@ def sync_subject(subj_cfg: Dict[str, Any], ai_cache: Optional[Dict[str, Any]] = 
 
     for f in sorted(all_files, key=lambda p: p.name.lower()):
         ext = f.suffix.lower()
-        if ext in (".ppt", ".pptx") or f.name in study_hints or is_theory_file(f, subj_cfg):
+        if ext in (".ppt", ".pptx") or f.name in study_hints or f.name in exam_set_files or is_theory_file(f, subj_cfg):
             continue
         if ext == ".json":
             qs, st = parse_seed_or_json(f, chapters, is_seed=False)
@@ -1471,12 +1472,25 @@ def sync_subject(subj_cfg: Dict[str, Any], ai_cache: Optional[Dict[str, Any]] = 
         except Exception:
             pass
 
-    output_payload = {
+    existing_exam_sets: List[Dict[str, Any]] = []
+    if data_file.exists():
+        try:
+            existing_data_for_sets = json.loads(data_file.read_text(encoding="utf-8"))
+            raw_sets = existing_data_for_sets.get("examSets")
+            if isinstance(raw_sets, list) and len(raw_sets) > 0:
+                existing_exam_sets = raw_sets
+                material_notes.append(f"Đã giữ nguyên {len(existing_exam_sets)} bộ đề thi riêng các kỳ trước (examSets).")
+        except Exception:
+            pass
+
+    output_payload: Dict[str, Any] = {
         "subjectCode": code,
         "subjectName": subj_cfg["name"],
         "studyMaterials": study_materials,
         "questions": final_questions,
     }
+    if existing_exam_sets:
+        output_payload["examSets"] = existing_exam_sets
     data_file.write_text(json.dumps(output_payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Build report lines

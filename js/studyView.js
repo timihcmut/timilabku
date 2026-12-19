@@ -218,6 +218,11 @@
   }
 
   function computeFilteredQuestions(state) {
+    if (state.retryWrongIds && state.retryWrongIds.size > 0) {
+      return state.questions.filter(function (q) {
+        return state.retryWrongIds.has(q.id);
+      });
+    }
     var wrongSet = new Set(state.progress.wrongQuestions || []);
     var flaggedSet = new Set(state.progress.flaggedQuestions || []);
     var topicFilter = state.selectedTopic;
@@ -234,6 +239,114 @@
       }
       return true;
     });
+  }
+
+  function getSessionStats(state) {
+    var correct = 0;
+    var wrongIds = [];
+    var scopeIds = null;
+    if (state.retryWrongIds && state.retryWrongIds.size > 0) {
+      scopeIds = state.retryWrongIds;
+    }
+    state.sessionAnswers.forEach(function (val, qId) {
+      if (scopeIds && !scopeIds.has(qId)) return;
+      if (val && val.isCorrect) {
+        correct += 1;
+      } else {
+        wrongIds.push(qId);
+      }
+    });
+    return { correct: correct, wrongIds: wrongIds };
+  }
+
+  function startSessionRetryWrong(state, wrongIds) {
+    if (!Array.isArray(wrongIds) || wrongIds.length === 0) return;
+    state.retryWrongIds = new Set(wrongIds);
+    for (var i = 0; i < wrongIds.length; i += 1) {
+      state.sessionAnswers.delete(wrongIds[i]);
+    }
+    state.currentIndex = 0;
+    refreshDisplayedQuestions(state);
+    renderSessionBanner(state);
+    renderQuestionArea(state);
+    renderNavigatorStrip(state);
+    notifyToast('Bắt đầu làm lại ' + wrongIds.length + ' câu làm sai trong lượt này.', 'info');
+  }
+
+  function renderSessionBanner(state) {
+    var host = state.refs.sessionBannerHost;
+    if (!host) return;
+    host.textContent = '';
+
+    var stats = getSessionStats(state);
+    var inRetry = Boolean(state.retryWrongIds && state.retryWrongIds.size > 0);
+    if (!inRetry && stats.wrongIds.length === 0) {
+      host.classList.add('hidden');
+      return;
+    }
+    host.classList.remove('hidden');
+
+    var bar = document.createElement('div');
+    bar.className = 'card study-session-banner';
+
+    var info = document.createElement('div');
+    info.className = 'row-wrap';
+
+    if (inRetry) {
+      var retryBadge = document.createElement('span');
+      retryBadge.className = 'badge badge-warning';
+      retryBadge.textContent = 'Đang làm lại câu sai';
+      info.appendChild(retryBadge);
+
+      var progTxt = document.createElement('span');
+      progTxt.className = 'text-sm font-semibold';
+      var answeredInRetry = stats.correct + stats.wrongIds.length;
+      progTxt.textContent = 'Đã trả lời ' + answeredInRetry + '/' + state.retryWrongIds.size + ' câu (Đúng: ' + stats.correct + ' · Sai: ' + stats.wrongIds.length + ')';
+      info.appendChild(progTxt);
+    } else {
+      var sTxt = document.createElement('span');
+      sTxt.className = 'text-sm font-semibold';
+      sTxt.textContent = 'Lượt hiện tại: Đúng ' + stats.correct + ' câu · Sai ' + stats.wrongIds.length + ' câu';
+      info.appendChild(sTxt);
+    }
+
+    var actions = document.createElement('div');
+    actions.className = 'row-wrap';
+
+    if (stats.wrongIds.length > 0) {
+      var retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'btn btn-warning btn-sm';
+      retryBtn.textContent = inRetry
+        ? 'Làm lại ' + stats.wrongIds.length + ' câu vẫn sai'
+        : 'Làm lại ' + stats.wrongIds.length + ' câu sai lượt này';
+      retryBtn.addEventListener('click', function () {
+        if (state !== activeState) return;
+        startSessionRetryWrong(state, stats.wrongIds);
+      });
+      actions.appendChild(retryBtn);
+    }
+
+    if (inRetry) {
+      var exitBtn = document.createElement('button');
+      exitBtn.type = 'button';
+      exitBtn.className = 'btn btn-outline btn-sm';
+      exitBtn.textContent = 'Thoát làm lại';
+      exitBtn.addEventListener('click', function () {
+        if (state !== activeState) return;
+        state.retryWrongIds = null;
+        state.currentIndex = 0;
+        refreshDisplayedQuestions(state);
+        renderSessionBanner(state);
+        renderQuestionArea(state);
+        renderNavigatorStrip(state);
+      });
+      actions.appendChild(exitBtn);
+    }
+
+    bar.appendChild(info);
+    bar.appendChild(actions);
+    host.appendChild(bar);
   }
 
   function refreshDisplayedQuestions(state, targetQuestionId) {
@@ -639,6 +752,7 @@
           updateSummaryAndTabCounts(state);
           syncScopeControls(state);
           renderStudyProgressBar(state);
+          renderSessionBanner(state);
           renderQuestionArea(state);
           renderNavigatorStrip(state);
         });
@@ -760,6 +874,19 @@
 
     actionsRight.appendChild(prevBtn);
     actionsRight.appendChild(nextBtn);
+
+    var footerStats = getSessionStats(state);
+    if (sessionAns && state.currentIndex >= list.length - 1 && footerStats.wrongIds.length > 0) {
+      var footerRetryBtn = document.createElement('button');
+      footerRetryBtn.type = 'button';
+      footerRetryBtn.className = 'btn btn-warning btn-sm';
+      footerRetryBtn.textContent = 'Làm lại ' + footerStats.wrongIds.length + ' câu sai';
+      footerRetryBtn.addEventListener('click', function () {
+        if (state !== activeState) return;
+        startSessionRetryWrong(state, footerStats.wrongIds);
+      });
+      actionsRight.appendChild(footerRetryBtn);
+    }
 
     actionsRow.appendChild(actionsLeft);
     actionsRow.appendChild(actionsRight);
@@ -910,6 +1037,7 @@
 
       btnScopeAll.addEventListener('click', function () {
         if (state !== activeState) return;
+        state.retryWrongIds = null;
         state.scopeMode = 'all';
         state.selectedTopic = '';
         state.currentIndex = 0;
@@ -920,6 +1048,7 @@
         syncScopeControls(state);
         updateSummaryAndTabCounts(state);
         renderStudyProgressBar(state);
+        renderSessionBanner(state);
         renderQuestionArea(state);
         renderNavigatorStrip(state);
         renderStudyMaterialsPanel(state);
@@ -927,6 +1056,7 @@
 
       btnScopeChap.addEventListener('click', function () {
         if (state !== activeState) return;
+        state.retryWrongIds = null;
         state.scopeMode = 'chapter';
         if (!state.selectedTopic && topics.length > 0) {
           state.selectedTopic = topics[0];
@@ -939,6 +1069,7 @@
         syncScopeControls(state);
         updateSummaryAndTabCounts(state);
         renderStudyProgressBar(state);
+        renderSessionBanner(state);
         renderQuestionArea(state);
         renderNavigatorStrip(state);
         renderStudyMaterialsPanel(state);
@@ -980,12 +1111,14 @@
 
         tabBtn.addEventListener('click', function () {
           if (state !== activeState || state.activeTab === def.key) return;
+          state.retryWrongIds = null;
           state.activeTab = def.key;
           state.currentIndex = 0;
           refreshDisplayedQuestions(state);
           updateSummaryAndTabCounts(state);
           syncScopeControls(state);
           renderStudyProgressBar(state);
+          renderSessionBanner(state);
           renderQuestionArea(state);
           renderNavigatorStrip(state);
         });
@@ -1024,12 +1157,14 @@
 
     topicSelect.addEventListener('change', function () {
       if (state !== activeState) return;
+      state.retryWrongIds = null;
       state.selectedTopic = topicSelect.value;
       state.scopeMode = state.selectedTopic ? 'chapter' : 'all';
       state.currentIndex = 0;
       refreshDisplayedQuestions(state);
       syncScopeControls(state);
       renderStudyProgressBar(state);
+      renderSessionBanner(state);
       renderQuestionArea(state);
       renderNavigatorStrip(state);
       renderStudyMaterialsPanel(state);
@@ -1043,6 +1178,11 @@
     filtersRow.appendChild(topicWrap);
     controlsCard.appendChild(filtersRow);
     container.appendChild(controlsCard);
+
+    // Session Retry-Wrong Banner Host
+    var sessionBannerHost = document.createElement('div');
+    state.refs.sessionBannerHost = sessionBannerHost;
+    container.appendChild(sessionBannerHost);
 
     // Question card host
     var questionHost = document.createElement('div');
@@ -1384,11 +1524,13 @@
       currentIndex: 0,
       // Fresh unrevealed session on enter/reload while localStorage progress remains persisted
       sessionAnswers: new Map(),
+      retryWrongIds: null,
       refs: {
         studiedBadge: null,
         toggleMaterialsBtn: null,
         materialsHost: null,
         progressHost: null,
+        sessionBannerHost: null,
         switchExamText: null,
         btnScopeAll: null,
         btnScopeChap: null,
@@ -1410,6 +1552,7 @@
     syncScopeControls(state);
     updateSummaryAndTabCounts(state);
     renderStudyProgressBar(state);
+    renderSessionBanner(state);
     renderStudyMaterialsPanel(state);
     renderQuestionArea(state);
     renderNavigatorStrip(state);

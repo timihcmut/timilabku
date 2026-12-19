@@ -289,6 +289,43 @@
     };
   }
 
+  function normalizeExamSets(rawExamSets, subjectCode) {
+    if (!Array.isArray(rawExamSets)) {
+      return [];
+    }
+    var sets = [];
+    for (var i = 0; i < rawExamSets.length; i += 1) {
+      var es = rawExamSets[i];
+      if (!es || typeof es !== 'object') continue;
+      var rawQs = Array.isArray(es.questions) ? es.questions : [];
+      var normQs = [];
+      for (var qIdx = 0; qIdx < rawQs.length; qIdx += 1) {
+        try {
+          normQs.push(normalizeQuestion(rawQs[qIdx], qIdx, subjectCode + '-ES' + (i + 1)));
+        } catch (err) {
+          // Skip malformed item inside exam set without breaking bank load
+        }
+      }
+      var title = typeof es.title === 'string' && es.title.trim() ? es.title.trim() : ('Bộ đề ' + (i + 1));
+      var id = typeof es.id === 'string' && es.id.trim() ? es.id.trim() : (subjectCode + '-SET-' + (i + 1));
+      var parsedDur = Number(es.durationMinutes);
+      var durationMinutes = Number.isFinite(parsedDur) && parsedDur >= 1 && parsedDur <= 180
+        ? Math.round(parsedDur)
+        : 30;
+      sets.push({
+        id: id,
+        title: title,
+        semester: typeof es.semester === 'string' ? es.semester.trim() : '',
+        description: typeof es.description === 'string' ? es.description.trim() : '',
+        durationMinutes: durationMinutes,
+        sourceFile: typeof es.sourceFile === 'string' ? es.sourceFile.trim() : '',
+        curated: Boolean(es.curated),
+        questions: normQs
+      });
+    }
+    return sets;
+  }
+
   function buildNormalizedBank(data, subjectCode, fallbackName) {
     var rawQuestions = Array.isArray(data && data.questions) ? data.questions : [];
     var normalizedQuestions = rawQuestions.map(function (q, idx) {
@@ -303,6 +340,7 @@
         ? data.subjectName.trim()
         : (fallbackName || subjectCode),
       studyMaterials: normalizeStudyMaterials(data && data.studyMaterials),
+      examSets: normalizeExamSets(data && data.examSets, subjectCode),
       questions: normalizedQuestions
     };
   }
@@ -458,6 +496,7 @@
       subjectName: normalizedBank.subjectName,
       dataFile: typeof dataFile === 'string' && dataFile.trim() ? dataFile.trim() : '',
       studyMaterials: normalizedBank.studyMaterials,
+      examSets: normalizedBank.examSets,
       questions: normalizedBank.questions
     };
 
@@ -475,6 +514,45 @@
 
     persistAdminOverrides(overrides);
     subjectBankCache.set(code, normalizedBank);
+    return normalizedBank;
+  }
+
+  function renameAdminSubjectOverride(oldCode, newCode, bankPayload, dataFile) {
+    var fromCode = String(oldCode || '').trim();
+    var toCode = String(newCode || '').trim();
+    if (!fromCode || !toCode) return null;
+    var overrides = getAdminOverrides();
+    if (fromCode !== toCode && overrides.banks && overrides.banks[fromCode]) {
+      delete overrides.banks[fromCode];
+    }
+    var normalizedBank = buildNormalizedBank(
+      Object.assign({}, bankPayload || {}, { subjectCode: toCode }),
+      toCode,
+      bankPayload && bankPayload.subjectName
+    );
+    overrides.banks[toCode] = {
+      subjectCode: toCode,
+      subjectName: normalizedBank.subjectName,
+      dataFile: typeof dataFile === 'string' && dataFile.trim() ? dataFile.trim() : '',
+      studyMaterials: normalizedBank.studyMaterials,
+      examSets: normalizedBank.examSets,
+      questions: normalizedBank.questions
+    };
+    if (Array.isArray(overrides.subjects)) {
+      for (var i = 0; i < overrides.subjects.length; i += 1) {
+        if (overrides.subjects[i] && (overrides.subjects[i].code === fromCode || overrides.subjects[i].code === toCode)) {
+          overrides.subjects[i].code = toCode;
+          applyBankSummaryToSubjectMeta(overrides.subjects[i], normalizedBank);
+          if (!overrides.banks[toCode].dataFile && overrides.subjects[i].dataFile) {
+            overrides.banks[toCode].dataFile = overrides.subjects[i].dataFile;
+          }
+          break;
+        }
+      }
+    }
+    persistAdminOverrides(overrides);
+    invalidateCache(fromCode);
+    subjectBankCache.set(toCode, normalizedBank);
     return normalizedBank;
   }
 
@@ -520,6 +598,7 @@
     hasAdminOverrides: hasAdminOverrides,
     saveAdminSubjectsOverride: saveAdminSubjectsOverride,
     saveAdminBankOverride: saveAdminBankOverride,
+    renameAdminSubjectOverride: renameAdminSubjectOverride,
     deleteAdminSubjectOverride: deleteAdminSubjectOverride,
     clearAdminOverrides: clearAdminOverrides
   };

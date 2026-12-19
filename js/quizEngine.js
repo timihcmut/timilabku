@@ -263,7 +263,8 @@
       elapsedSec: safeElapsed,
       timedOut: isTimedOut,
       scopeLabel: normalizedScope,
-      topicStats: topicAnalysis.topicStats
+      topicStats: topicAnalysis.topicStats,
+      reviewItems: reviewItems
     };
 
     return {

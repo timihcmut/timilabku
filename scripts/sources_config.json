@@ -12,6 +12,10 @@
         "TTHCM (1).pdf",
         "Giáo trình TTHCM.pdf"
       ],
+      "examSetSourceFiles": [
+        "ĐỀ THI TƯ TƯỞNG HK232.pdf",
+        "ĐỀ THI TƯ TƯỞNG HK241.pdf"
+      ],
       "chapters": [
         {
           "number": 1,

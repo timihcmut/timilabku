@@ -1,4 +1,4 @@
-Báo cáo cập nhật dữ liệu ôn thi — 2026-12-18 22:00:32
+Báo cáo cập nhật dữ liệu ôn thi — 2026-12-20 00:27:26
 ========================================================================
 === Môn TTHCM (Tư tưởng Hồ Chí Minh) ===
 Tổng câu hỏi sau gộp & lọc trùng: 828
@@ -19,6 +19,7 @@ Phân bổ câu hỏi theo chương:
   - Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người: 131 câu
 Tài liệu học đã tích hợp:
   - Đã giữ nguyên nội dung lý thuyết biên soạn sẵn (curated) và cập nhật liên kết tệp tham khảo.
+  - Đã giữ nguyên 2 bộ đề thi riêng các kỳ trước (examSets).
 
 [MLN111] Môn tĩnh: 30 câu hỏi (giữ nguyên).
 

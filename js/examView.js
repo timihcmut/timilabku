@@ -247,6 +247,173 @@
     return 'Kiểm tra theo chương';
   }
 
+  function startCustomExamSession(state, sourceQuestions, durationMinutes, scopeLabel) {
+    var modules = getModules();
+    var Engine = modules.Engine;
+    var App = modules.App;
+
+    if (!Array.isArray(sourceQuestions) || sourceQuestions.length === 0) {
+      if (App && typeof App.showToast === 'function') {
+        App.showToast('Không có câu hỏi để bắt đầu bài thi.', 'error');
+      }
+      return;
+    }
+
+    if (!Engine || typeof Engine.prepareExamQuestions !== 'function') {
+      if (App && typeof App.showToast === 'function') {
+        App.showToast('Mô-đun tạo đề thi chưa sẵn sàng.', 'error');
+      }
+      return;
+    }
+
+    var examQuestions = Engine.prepareExamQuestions(sourceQuestions, sourceQuestions.length);
+    if (!Array.isArray(examQuestions) || examQuestions.length === 0) {
+      if (App && typeof App.showToast === 'function') {
+        App.showToast('Không thể khởi tạo danh sách câu hỏi cho bài thi.', 'error');
+      }
+      return;
+    }
+
+    var mins = clampCustomMinutes(durationMinutes);
+    var limitSec = mins * 60;
+    var now = Date.now();
+
+    state.phase = 'active';
+    state.isHistoryDetail = false;
+    state.historyEntryDate = '';
+    state.scopeLabel = scopeLabel || '';
+    state.examQuestions = examQuestions;
+    state.userAnswers = {};
+    state.markedIndices = new Set();
+    state.currentIndex = 0;
+    state.durationLimitSec = limitSec;
+    state.startTime = now;
+    state.endTime = now + limitSec * 1000;
+    state.isSubmitted = false;
+    state.isDrawerOpen = false;
+    state.result = null;
+    state.reviewFilter = 'all';
+
+    renderActiveExamView(state);
+  }
+
+  function buildSourceQuestionsFromReviewItems(reviewItems, bank) {
+    var items = Array.isArray(reviewItems) ? reviewItems : [];
+    var bankMap = new Map();
+    if (bank) {
+      var allQs = Array.isArray(bank.questions) ? bank.questions : [];
+      for (var b = 0; b < allQs.length; b += 1) {
+        if (allQs[b] && allQs[b].id) bankMap.set(allQs[b].id, allQs[b]);
+      }
+      var sets = Array.isArray(bank.examSets) ? bank.examSets : [];
+      for (var s = 0; s < sets.length; s += 1) {
+        var sqs = Array.isArray(sets[s] && sets[s].questions) ? sets[s].questions : [];
+        for (var j = 0; j < sqs.length; j += 1) {
+          if (sqs[j] && sqs[j].id) bankMap.set(sqs[j].id, sqs[j]);
+        }
+      }
+    }
+
+    var seen = new Set();
+    var out = [];
+    for (var i = 0; i < items.length; i += 1) {
+      var item = items[i];
+      if (!item || item.isCorrect) continue;
+      var qId = item.questionId || ('retry_' + i);
+      if (seen.has(qId)) continue;
+      seen.add(qId);
+
+      if (item.questionId && bankMap.has(item.questionId)) {
+        out.push(bankMap.get(item.questionId));
+        continue;
+      }
+
+      if (Array.isArray(item.shuffledOptions) && item.shuffledOptions.length === 4) {
+        var opts = {};
+        var origAns = 'A';
+        for (var o = 0; o < item.shuffledOptions.length; o += 1) {
+          var so = item.shuffledOptions[o];
+          var origKey = so.originalKey || so.key;
+          opts[origKey] = so.text;
+          if (so.key === item.correctDisplayKey) {
+            origAns = origKey;
+          }
+        }
+        if (opts.A && opts.B && opts.C && opts.D) {
+          out.push({
+            id: qId,
+            question: item.question,
+            options: opts,
+            answer: origAns,
+            explanation: item.explanation || '',
+            topic: item.topic || 'Kiến thức chung'
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  function buildTopicAnalysisFromStats(topicStats) {
+    var stats = Array.isArray(topicStats) ? topicStats : [];
+    var strengths = [];
+    var mediums = [];
+    var weaknesses = [];
+    stats.forEach(function (st) {
+      if (st.accuracy >= 80) strengths.push(st);
+      else if (st.accuracy >= 50) mediums.push(st);
+      else weaknesses.push(st);
+    });
+    var recs = [];
+    if (weaknesses.length > 0) {
+      recs.push('Cần ôn kỹ lại các chủ đề dưới 50% để cải thiện điểm số.');
+    }
+    if (mediums.length > 0) {
+      recs.push('Củng cố thêm nhóm chủ đề 50%–79% để nâng lên mức Điểm mạnh.');
+    }
+    if (weaknesses.length === 0 && mediums.length === 0 && strengths.length > 0) {
+      recs.push('Xuất sắc! Tất cả chủ đề trong lần thi này đều đạt từ 80% trở lên.');
+    }
+    return {
+      topicStats: stats,
+      strengths: strengths,
+      mediums: mediums,
+      weaknesses: weaknesses,
+      recommendations: recs
+    };
+  }
+
+  function openHistoryDetail(state, entry) {
+    if (!entry) return;
+    var Engine = getModules().Engine;
+    var reviewItems = Array.isArray(entry.reviewItems) ? entry.reviewItems : [];
+    var topicAnalysis = reviewItems.length > 0 && Engine && typeof Engine.analyzeTopics === 'function'
+      ? Engine.analyzeTopics(reviewItems)
+      : buildTopicAnalysisFromStats(entry.topicStats);
+
+    state.result = {
+      historyEntry: entry,
+      totalQuestions: entry.totalQuestions || 0,
+      correctCount: entry.correctCount || 0,
+      wrongCount: entry.wrongCount || 0,
+      unansweredCount: entry.unansweredCount || 0,
+      score: entry.score || 0,
+      percentage: entry.percentage || 0,
+      durationLimitSec: entry.durationLimitSec || 0,
+      elapsedSec: entry.elapsedSec || 0,
+      timedOut: Boolean(entry.timedOut),
+      scopeLabel: entry.scopeLabel || '',
+      reviewItems: reviewItems,
+      topicAnalysis: topicAnalysis,
+      wrongQuestionIds: []
+    };
+    state.isHistoryDetail = true;
+    state.historyEntryDate = entry.date || '';
+    state.reviewFilter = 'all';
+    state.phase = 'result';
+    renderResultView(state);
+  }
+
   /* ========================================================================
      Sub-view 1: Exam Setup
      ======================================================================== */
@@ -374,6 +541,69 @@
       emptyActions.appendChild(backHomeBtn);
       emptyBox.appendChild(emptyActions);
       rootWrap.appendChild(emptyBox);
+    }
+
+    // Past-Semester Real Exam Sets Showcase (e.g., HK232, HK241)
+    var examSets = Array.isArray(bank && bank.examSets) ? bank.examSets : [];
+    if (examSets.length > 0) {
+      var setsCard = el('section', 'card exam-sets-showcase stack-md');
+      var setsHeader = el('div', 'card-header');
+      setsHeader.style.marginBottom = '0';
+      var setsTitleWrap = el('div', 'row-wrap');
+      setsTitleWrap.appendChild(el('h2', 'card-title', 'Đề thi thật các kỳ trước'));
+      setsTitleWrap.appendChild(el('span', 'badge badge-warning', examSets.length + ' bộ đề riêng'));
+      setsHeader.appendChild(setsTitleWrap);
+      setsHeader.appendChild(
+        el('span', 'text-xs text-secondary', 'Làm riêng nguyên bộ đề thi thật đã được chuẩn hóa 4 đáp án A/B/C/D kèm giải thích.')
+      );
+      setsCard.appendChild(setsHeader);
+
+      var setsGrid = el('div', 'exam-sets-grid');
+      examSets.forEach(function (examSet) {
+        var qsCount = Array.isArray(examSet.questions) ? examSet.questions.length : 0;
+        var setCard = el('article', 'exam-set-card stack-sm');
+
+        var badgeRow = el('div', 'row-wrap');
+        if (examSet.semester) {
+          badgeRow.appendChild(el('span', 'badge badge-code', examSet.semester));
+        }
+        badgeRow.appendChild(el('span', 'badge badge-primary', qsCount + ' câu'));
+        badgeRow.appendChild(el('span', 'badge badge-neutral', (examSet.durationMinutes || 30) + ' phút'));
+        setCard.appendChild(badgeRow);
+
+        setCard.appendChild(el('h3', 'exam-set-title', examSet.title));
+        if (examSet.description) {
+          setCard.appendChild(el('p', 'text-xs text-secondary wrap-anywhere', examSet.description));
+        }
+
+        var setActions = el('div', 'row-wrap');
+        var runSetBtn = el('button', 'btn btn-primary btn-sm', 'Làm đề thi này ngay');
+        runSetBtn.type = 'button';
+        runSetBtn.disabled = qsCount === 0;
+        runSetBtn.addEventListener('click', function () {
+          startCustomExamSession(
+            state,
+            examSet.questions,
+            examSet.durationMinutes || 30,
+            examSet.title
+          );
+        });
+        setActions.appendChild(runSetBtn);
+
+        if (examSet.sourceFile) {
+          var pdfLink = el('a', 'btn btn-outline btn-sm', 'Xem đề gốc PDF');
+          pdfLink.href = examSet.sourceFile;
+          pdfLink.target = '_blank';
+          pdfLink.rel = 'noopener noreferrer';
+          setActions.appendChild(pdfLink);
+        }
+
+        setCard.appendChild(setActions);
+        setsGrid.appendChild(setCard);
+      });
+
+      setsCard.appendChild(setsGrid);
+      rootWrap.appendChild(setsCard);
     }
 
     var grid = el('div', 'exam-setup-grid');
@@ -694,39 +924,13 @@
         ? scopedCount
         : Math.min(Number(state.selectedCountMode) || scopedCount, scopedCount);
 
-      if (!Engine || typeof Engine.prepareExamQuestions !== 'function') {
-        if (App && typeof App.showToast === 'function') {
-          App.showToast('Mô-đun tạo đề thi chưa sẵn sàng.', 'error');
-        }
+      if (!Engine || typeof Engine.shuffleArray !== 'function') {
+        startCustomExamSession(state, scoped.slice(0, requestedCount), finalMinutes, buildScopeLabel(state));
         return;
       }
 
-      var examQuestions = Engine.prepareExamQuestions(scoped, requestedCount);
-      if (!Array.isArray(examQuestions) || examQuestions.length === 0) {
-        if (App && typeof App.showToast === 'function') {
-          App.showToast('Không thể khởi tạo danh sách câu hỏi cho bài thi.', 'error');
-        }
-        return;
-      }
-
-      var limitSec = finalMinutes * 60;
-      var now = Date.now();
-
-      state.phase = 'active';
-      state.scopeLabel = buildScopeLabel(state);
-      state.examQuestions = examQuestions;
-      state.userAnswers = {};
-      state.markedIndices = new Set();
-      state.currentIndex = 0;
-      state.durationLimitSec = limitSec;
-      state.startTime = now;
-      state.endTime = now + limitSec * 1000;
-      state.isSubmitted = false;
-      state.isDrawerOpen = false;
-      state.result = null;
-      state.reviewFilter = 'all';
-
-      renderActiveExamView(state);
+      var picked = Engine.shuffleArray(scoped).slice(0, requestedCount);
+      startCustomExamSession(state, picked, finalMinutes, buildScopeLabel(state));
     });
     startRow.appendChild(startBtn);
     configCard.appendChild(startRow);
@@ -746,7 +950,7 @@
       );
     } else {
       var listEl = el('div', 'history-list');
-      var displayHistory = history.slice(0, 10);
+      var displayHistory = history.slice(0, 20);
       displayHistory.forEach(function (entry) {
         var item = el('div', 'history-item');
         var meta = el('div', 'history-meta');
@@ -767,9 +971,18 @@
         meta.appendChild(dateLine);
         meta.appendChild(detailLine);
 
-        var scoreEl = el('div', 'history-score', Number(entry.score).toFixed(2) + '/10');
+        var rightCol = el('div', 'history-right');
+        rightCol.appendChild(el('div', 'history-score', Number(entry.score).toFixed(2) + '/10'));
+
+        var viewBtn = el('button', 'btn btn-outline btn-sm', 'Xem chi tiết');
+        viewBtn.type = 'button';
+        viewBtn.addEventListener('click', function () {
+          openHistoryDetail(state, entry);
+        });
+        rightCol.appendChild(viewBtn);
+
         item.appendChild(meta);
-        item.appendChild(scoreEl);
+        item.appendChild(rightCol);
         listEl.appendChild(item);
       });
       historyCard.appendChild(listEl);
@@ -1268,7 +1481,16 @@
     var summaryHeader = el('div', 'card-header');
     var titleWrap = el('div', 'row-wrap');
     titleWrap.appendChild(el('span', 'badge badge-code', subjectMeta.code));
-    titleWrap.appendChild(el('h1', 'view-title', 'Kết quả bài thi — ' + subjectMeta.name));
+    titleWrap.appendChild(
+      el(
+        'h1',
+        'view-title',
+        (state.isHistoryDetail ? 'Chi tiết lần thi cũ — ' : 'Kết quả bài thi — ') + subjectMeta.name
+      )
+    );
+    if (state.isHistoryDetail && state.historyEntryDate) {
+      titleWrap.appendChild(el('span', 'badge badge-neutral', formatDateTime(state.historyEntryDate)));
+    }
     if (result.scopeLabel) {
       titleWrap.appendChild(el('span', 'badge badge-primary', result.scopeLabel));
     }
@@ -1302,9 +1524,40 @@
 
     // Action Buttons
     var actionRow = el('div', 'row-wrap');
+    var missedQuestions = buildSourceQuestionsFromReviewItems(result.reviewItems, state.bank);
+
+    if (state.isHistoryDetail) {
+      var backSetupBtn = el('button', 'btn btn-outline', '← Quay lại thiết lập & lịch sử');
+      backSetupBtn.type = 'button';
+      backSetupBtn.addEventListener('click', function () {
+        state.isHistoryDetail = false;
+        state.historyEntryDate = '';
+        state.phase = 'setup';
+        state.result = null;
+        renderSetupView(state);
+      });
+      actionRow.appendChild(backSetupBtn);
+    }
+
+    if (missedQuestions.length > 0) {
+      var retryLabel = result.unansweredCount > 0
+        ? 'Làm lại ' + missedQuestions.length + ' câu sai & chưa làm'
+        : 'Làm lại ' + missedQuestions.length + ' câu sai';
+      var retryWrongBtn = el('button', 'btn btn-warning', retryLabel);
+      retryWrongBtn.type = 'button';
+      retryWrongBtn.addEventListener('click', function () {
+        var retryMinutes = Math.max(5, Math.ceil(missedQuestions.length * 1.2));
+        var retryScope = 'Làm lại câu sai' + (result.scopeLabel ? ' — ' + result.scopeLabel : '');
+        startCustomExamSession(state, missedQuestions, retryMinutes, retryScope);
+      });
+      actionRow.appendChild(retryWrongBtn);
+    }
+
     var newExamBtn = el('button', 'btn btn-primary', 'Làm đề thi mới');
     newExamBtn.type = 'button';
     newExamBtn.addEventListener('click', function () {
+      state.isHistoryDetail = false;
+      state.historyEntryDate = '';
       state.phase = 'setup';
       state.result = null;
       state.examQuestions = [];
@@ -1481,7 +1734,10 @@
 
       if (filtered.length === 0) {
         var emptyFilter = el('div', 'empty-state');
-        emptyFilter.appendChild(el('p', 'text-secondary', 'Không có câu hỏi nào thuộc bộ lọc này.'));
+        var emptyMsg = state.isHistoryDetail && result.reviewItems.length === 0
+          ? 'Lần thi cũ này được lưu trước khi bật tính năng lưu chi tiết từng câu. Các lần thi mới từ bây giờ sẽ lưu đầy đủ câu hỏi, đáp án đã chọn và giải thích.'
+          : 'Không có câu hỏi nào thuộc bộ lọc này.';
+        emptyFilter.appendChild(el('p', 'text-secondary', emptyMsg));
         reviewListEl.appendChild(emptyFilter);
         return;
       }
@@ -1694,6 +1950,8 @@
       isSubmitted: false,
       isDrawerOpen: false,
       result: null,
+      isHistoryDetail: false,
+      historyEntryDate: '',
       reviewFilter: 'all'
     };
 

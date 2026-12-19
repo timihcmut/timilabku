@@ -3,7 +3,7 @@
 
   var THEME_KEY = 'quiz_app_theme';
   var SUBJECT_KEY_PREFIX = 'quiz_app_subject_';
-  var MAX_HISTORY_ENTRIES = 50;
+  var MAX_HISTORY_ENTRIES = 30;
   var VALID_OPTION_KEYS = ['A', 'B', 'C', 'D'];
 
   var memoryFallback = new Map();
@@ -144,6 +144,51 @@
     return clean;
   }
 
+  function sanitizeReviewItems(rawItems) {
+    if (!Array.isArray(rawItems)) {
+      return [];
+    }
+    var out = [];
+    for (var i = 0; i < rawItems.length; i += 1) {
+      var item = rawItems[i];
+      if (!isPlainObject(item) || typeof item.question !== 'string') {
+        continue;
+      }
+      var shuffledOptions = [];
+      if (Array.isArray(item.shuffledOptions)) {
+        for (var o = 0; o < item.shuffledOptions.length; o += 1) {
+          var opt = item.shuffledOptions[o];
+          if (!isPlainObject(opt)) continue;
+          var key = normalizeOptionKey(opt.key);
+          if (!key) continue;
+          shuffledOptions.push({
+            key: key,
+            originalKey: normalizeOptionKey(opt.originalKey) || key,
+            text: typeof opt.text === 'string' ? opt.text : ''
+          });
+        }
+      }
+      var correctDisplayKey = normalizeOptionKey(item.correctDisplayKey) || 'A';
+      var selectedKey = normalizeOptionKey(item.selectedKey);
+      var isUnanswered = selectedKey === null;
+      var isCorrect = !isUnanswered && selectedKey === correctDisplayKey;
+
+      out.push({
+        index: Number.isFinite(Number(item.index)) ? Math.max(0, Math.floor(Number(item.index))) : out.length,
+        questionId: typeof item.questionId === 'string' ? item.questionId : '',
+        question: item.question,
+        topic: typeof item.topic === 'string' && item.topic.trim() ? item.topic.trim() : 'Kiến thức chung',
+        explanation: typeof item.explanation === 'string' ? item.explanation : '',
+        shuffledOptions: shuffledOptions,
+        correctDisplayKey: correctDisplayKey,
+        selectedKey: selectedKey,
+        isCorrect: isCorrect,
+        isUnanswered: isUnanswered
+      });
+    }
+    return out;
+  }
+
   function sanitizeHistoryEntry(entry) {
     if (!isPlainObject(entry)) {
       return null;
@@ -191,7 +236,8 @@
       elapsedSec: Number.isFinite(elapsedSec) ? elapsedSec : 0,
       timedOut: Boolean(entry.timedOut),
       scopeLabel: typeof entry.scopeLabel === 'string' ? entry.scopeLabel.trim() : '',
-      topicStats: topicStats
+      topicStats: topicStats,
+      reviewItems: sanitizeReviewItems(entry.reviewItems)
     };
   }
 
@@ -265,8 +311,37 @@
   function persistProgress(subjectCode, progress) {
     var key = getSubjectStorageKey(subjectCode);
     progress.updatedAt = new Date().toISOString();
-    safeSetRaw(key, JSON.stringify(progress));
-    return progress;
+    var ls = getLocalStorage();
+    if (!ls) {
+      memoryFallback.set(key, JSON.stringify(progress));
+      return progress;
+    }
+
+    var serialized = JSON.stringify(progress);
+    try {
+      ls.setItem(key, serialized);
+      memoryFallback.delete(key);
+      return progress;
+    } catch (err) {
+      // Trim oldest history review snapshots progressively on quota pressure
+      if (Array.isArray(progress.history)) {
+        for (var i = progress.history.length - 1; i >= 0; i -= 1) {
+          var hist = progress.history[i];
+          if (hist && Array.isArray(hist.reviewItems) && hist.reviewItems.length > 0) {
+            hist.reviewItems = [];
+            try {
+              ls.setItem(key, JSON.stringify(progress));
+              memoryFallback.delete(key);
+              return progress;
+            } catch (retryErr) {
+              // Keep trimming older reviewItems
+            }
+          }
+        }
+      }
+      memoryFallback.set(key, JSON.stringify(progress));
+      return progress;
+    }
   }
 
   function getTheme() {
@@ -470,6 +545,30 @@
     return persistProgress(subjectCode, progress);
   }
 
+  function renameSubjectProgress(oldCode, newCode) {
+    var cleanOld = normalizeSubjectCode(oldCode);
+    var cleanNew = normalizeSubjectCode(newCode);
+    if (cleanOld === cleanNew) {
+      return;
+    }
+    var oldKey = getSubjectStorageKey(cleanOld);
+    var newKey = getSubjectStorageKey(cleanNew);
+    var rawOld = safeGetRaw(oldKey);
+    if (!rawOld) {
+      return;
+    }
+    if (!safeGetRaw(newKey)) {
+      try {
+        var parsed = JSON.parse(rawOld);
+        var migrated = sanitizeProgress(parsed, cleanNew);
+        persistProgress(cleanNew, migrated);
+      } catch (err) {
+        // Ignore malformed legacy entry
+      }
+    }
+    safeRemoveRaw(oldKey);
+  }
+
   var Storage = {
     getTheme: getTheme,
     setTheme: setTheme,
@@ -480,6 +579,7 @@
     addExamHistory: addExamHistory,
     setChapterTheoryRead: setChapterTheoryRead,
     saveChapterExerciseResult: saveChapterExerciseResult,
+    renameSubjectProgress: renameSubjectProgress,
     clearSubjectProgress: clearSubjectProgress
   };
 

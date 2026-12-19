@@ -255,6 +255,8 @@ class AdminRequestHandler(SimpleHTTPRequestHandler):
                     if isinstance(bank_payload.get("questions"), list)
                     else [],
                 }
+                if isinstance(bank_payload.get("examSets"), list) and len(bank_payload.get("examSets")) > 0:
+                    clean_payload["examSets"] = bank_payload["examSets"]
                 target_path.write_text(
                     json.dumps(clean_payload, ensure_ascii=False, indent=2) + "\n",
                     encoding="utf-8",
