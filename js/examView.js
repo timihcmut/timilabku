@@ -411,7 +411,7 @@
     state.historyEntryDate = entry.date || '';
     state.reviewFilter = 'all';
     state.phase = 'result';
-    renderResultView(state);
+    renderResultsView(state);
   }
 
   /* ========================================================================

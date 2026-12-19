@@ -5,6 +5,7 @@
   var ADMIN_CONFIG_URL = './data/admin_config.json';
   var ADMIN_OVERRIDES_KEY = 'quiz_app_admin_overrides_v1';
   var VALID_OPTION_KEYS = ['A', 'B', 'C', 'D'];
+  var DATA_BUST_TOKEN = String(Date.now());
   var subjectBankCache = new Map();
 
   function getSafeLocalStorage() {
@@ -115,7 +116,10 @@
       return Promise.reject(new Error('Trình duyệt không hỗ trợ Fetch API để tải ' + resourceLabel + '.'));
     }
 
-    return fetchFn(url, { cache: 'no-store' })
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    var requestUrl = url + sep + '_v=' + DATA_BUST_TOKEN;
+
+    return fetchFn(requestUrl, { cache: 'no-store' })
       .then(function (response) {
         if (!response || !response.ok) {
           var statusInfo = response ? 'HTTP ' + response.status : 'Phản hồi không hợp lệ';
@@ -413,6 +417,33 @@
         subjectCode,
         subjectMeta.name
       );
+      if (overriddenBank.examSets.length === 0 && subjectMeta.dataFile) {
+        var fallbackUrl;
+        try {
+          fallbackUrl = resolveRelativePath(subjectMeta.dataFile);
+        } catch (pathErr) {
+          fallbackUrl = null;
+        }
+        if (fallbackUrl) {
+          return fetchJson(fallbackUrl, 'bộ đề thi môn ' + (subjectMeta.name || subjectCode))
+            .then(function (diskData) {
+              var diskExamSets = normalizeExamSets(diskData && diskData.examSets, subjectCode);
+              if (diskExamSets.length > 0) {
+                overriddenBank.examSets = diskExamSets;
+                overrides.banks[subjectCode].examSets = diskExamSets;
+                persistAdminOverrides(overrides);
+              }
+              subjectBankCache.set(subjectCode, overriddenBank);
+              subjectMeta.questionCount = overriddenBank.questions.length;
+              return overriddenBank;
+            })
+            .catch(function () {
+              subjectBankCache.set(subjectCode, overriddenBank);
+              subjectMeta.questionCount = overriddenBank.questions.length;
+              return overriddenBank;
+            });
+        }
+      }
       subjectBankCache.set(subjectCode, overriddenBank);
       subjectMeta.questionCount = overriddenBank.questions.length;
       return Promise.resolve(overriddenBank);

@@ -658,6 +658,11 @@ aside,
   border-color: var(--primary-border);
 }
 
+[data-theme="dark"] .badge-code,
+[data-theme="dark"] .badge-primary {
+  color: #a5b4fc;
+}
+
 .badge-success {
   background-color: var(--success-soft);
   color: var(--success);
