@@ -5,7 +5,7 @@
       "name": "Tư tưởng Hồ Chí Minh",
       "description": "Ôn tập kiến thức, tài liệu học và câu hỏi trắc nghiệm 6 chương môn Tư tưởng Hồ Chí Minh.",
       "dataFile": "data/tthcm.json",
-      "questionCount": 617,
+      "questionCount": 583,
       "chapterCount": 6,
       "hasStudyMaterials": true
     },
