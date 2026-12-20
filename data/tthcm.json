@@ -1,5 +1,5 @@
 {
-  "subjectCode": "TTHCM",
+  "subjectCode": "SP1037",
   "subjectName": "Tư tưởng Hồ Chí Minh",
   "studyMaterials": [
     {
@@ -534,19 +534,6 @@
       "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
-      "id": "TTHCM-008",
-      "question": "Trong những cơ sở hình thành Tư tưởng Hồ Chí Minh, cơ sở nào là quan trọng nhất?",
-      "options": {
-        "A": "Cơ sở khách quan",
-        "B": "Cơ sở chủ quan",
-        "C": "Cơ sở nào cũng quan trọng",
-        "D": "Không xác định được"
-      },
-      "answer": "A",
-      "explanation": "Trong các tiền đề hình thành tư tưởng Hồ Chí Minh, cơ sở khách quan (gồm bối cảnh lịch sử Việt Nam, thời đại và các nguồn gốc lý luận như giá trị truyền thống dân tộc, tinh hoa văn hóa nhân loại, chủ nghĩa Mác - Lênin) giữ vai trò nền tảng quyết định sự ra đời tư tưởng của Người.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-009",
       "question": "Trong những tiền đề lý luận hình thành Tư tưởng Hồ Chí Minh, tiêu đề nào quyết định bản chất cách mạng và khoa học của Tư tưởng Hồ Chí Minh?",
       "options": {
@@ -586,58 +573,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-012",
-      "question": "Ngày tháng năm nào, Nguyễn Tất Thành ra nước ngoài tìm đường cứu nước?",
-      "options": {
-        "A": "6 – 5 – 1911",
-        "B": "5 – 6 – 1911",
-        "C": "15 – 6 – 1911",
-        "D": "25 – 6 – 1911"
-      },
-      "answer": "B",
-      "explanation": "Ngày 5/6/1911, từ bến cảng Nhà Rồng (Sài Gòn), Nguyễn Tất Thành với tên gọi Văn Ba đã lên tàu Đô đốc Latouche-Tréville ra nước ngoài tìm đường cứu nước. Sự kiện này mở đầu hành trình 30 năm bôn ba tìm con đường giải phóng dân tộc.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-013",
-      "question": "Ai gợi ý cho Nguyễn Tất Thành về phương hướng tìm đường cứu nước qua câu nói sau đây: “Muốn đánh Pháp phải hiểu Pháp, muốn hiểu Pháp phải học tiếng Pháp”?",
-      "options": {
-        "A": "Nguyễn Sinh Sắc",
-        "B": "Hoàng Thông",
-        "C": "Phan Bội Châu",
-        "D": "Nguyễn Quý Song"
-      },
-      "answer": "D",
-      "explanation": "Trong những năm tháng học tập và tìm hiểu thực trạng đất nước thời niên thiếu, chính Nguyễn Quý Song đã gợi ý cho Nguyễn Tất Thành câu nói này, góp phần thôi thúc Người học tiếng Pháp và sang phương Tây tìm đường cứu nước.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-014",
-      "question": "“Đưa hổ cửa trước, rước beo cửa sau” là câu Bác Hồ nói về chủ trương cứu nước của ai?",
-      "options": {
-        "A": "Nguyễn Trường Tộ",
-        "B": "Bùi Viện",
-        "C": "Phan Bội Châu",
-        "D": "Nguyễn Ảnh"
-      },
-      "answer": "C",
-      "explanation": "Chủ trương dựa vào đế quốc Nhật Bản (phong trào Đông Du) để đánh đuổi thực dân Pháp của Phan Bội Châu bị Hồ Chí Minh đánh giá là \"đưa hổ cửa trước, rước beo cửa sau\", vì bản chất Nhật Bản cũng là một nước đế quốc thực dân.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-015",
-      "question": "“Ỷ Pháp cầu tiến bộ” là câu Bác Hồ nói về chủ trương cứu nước của ai?",
-      "options": {
-        "A": "Phan Văn Trường",
-        "B": "Phái chủ hoà trong triều đình nhà Nguyễn",
-        "C": "Phan Chu Trinh",
-        "D": "Nguyễn Thế Truyền"
-      },
-      "answer": "C",
-      "explanation": "Hồ Chí Minh nhận xét chủ trương cứu nước theo xu hướng cải lương của Phan Chu Trinh là “ỷ Pháp cầu tiến bộ”, vì cụ chủ trương dựa vào Pháp để khai dân trí, chấn dân khí, hậu dân sinh rồi mới tính đến độc lập dân tộc.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-016",
       "question": "Lý do chính của việc Nguyễn Ái Quốc đến Pháp?",
       "options": {
@@ -664,19 +599,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-018",
-      "question": "“Cách mệnh Pháp cũng như cách mệnh Mỹ, nghĩa là cách mệnh tư bản, cách mệnh không đến nơi, tiếng là cộng hoà dân chủ, kì thực trong thì nó tước lục công nông, ngoài thì nó áp bức thuộc địa”. Câu nói trên được trích trong tác phẩm nào?",
-      "options": {
-        "A": "Hồ Chí Minh toàn tập, t1",
-        "B": "Hồ Chí Minh toàn tập, t2",
-        "C": "Hồ Chí Minh toàn tập, t3",
-        "D": "Hồ Chí Minh toàn tập, t4"
-      },
-      "answer": "B",
-      "explanation": "Câu nói nổi tiếng phân tích tính chất 'không đến nơi' của cách mạng tư sản Pháp và Mỹ được trích từ tác phẩm 'Đường cách mệnh' (1927) của Nguyễn Ái Quốc, hiện được in trong bộ sách Hồ Chí Minh toàn tập, tập 2.",
-      "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
       "id": "TTHCM-019",
       "question": "Nguyễn Ái Quốc đến nước Anh nhằm mục đích gì?",
       "options": {
@@ -688,19 +610,6 @@
       "answer": "B",
       "explanation": "Trong thời gian ở Anh (1913–1917), Nguyễn Tất Thành vừa lao động kiếm sống, học ngoại ngữ vừa khảo sát thực tiễn xã hội tư bản. Mục đích chính của Người là nghiên cứu cuộc cách mạng dân chủ tư sản Anh cùng thực chất chủ nghĩa đế quốc để rút kinh nghiệm cho sự nghiệp cứu nước.",
       "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-020",
-      "question": "Nguyễn Ái Quốc gửi bản yêu sách của nhân dân An Nam tới hội nghị Véc-xây vào năm nào?",
-      "options": {
-        "A": "Năm 1918",
-        "B": "Năm 1919",
-        "C": "Năm 1920",
-        "D": "Năm 1921"
-      },
-      "answer": "B",
-      "explanation": "Tháng 6 năm 1919, thay mặt nhóm những người Việt Nam yêu nước tại Pháp, Nguyễn Ái Quốc gửi Bản yêu sách của nhân dân An Nam gồm 8 điểm tới Hội nghị Véc-xây nhằm đòi quyền tự do, dân chủ và bình đẳng cho dân tộc Việt Nam.",
-      "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
     },
     {
       "id": "TTHCM-021",
@@ -716,58 +625,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-022",
-      "question": "Luận cương của Lê Nin về các vấn đề dân tộc và thuộc địa đến với Người như một ánh sáng kì diệu nâng cao về chất tất cả những hiểu biết và tình cảm cách mạng mà Người hằng nung nấu”. Ai là tác giả của nhận định trên?",
-      "options": {
-        "A": "Trường Chinh",
-        "B": "Phạm Văn Đồng",
-        "C": "Lê Duẩn",
-        "D": "Nguyễn Văn Linh"
-      },
-      "answer": "A",
-      "explanation": "Nhận định trên là của đồng chí Trường Chinh khi đánh giá bước ngoặt nhận thức lý luận của Nguyễn Ái Quốc vào tháng 7/1920. Bản Luận cương của V.I. Lênin đã giải đáp trực tiếp khát vọng độc lập dân tộc của Người.",
-      "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-023",
-      "question": "“Luận cương của Lênin theo Người về quê Việt/ Đất nước còn xa nhưng hạnh phúc đã gần rồi”. Ai là tác giả của những câu thơ trên?",
-      "options": {
-        "A": "Huy Cận",
-        "B": "Tố Hữu",
-        "C": "Chế Lan Viên",
-        "D": "Sóng Hồng"
-      },
-      "answer": "C",
-      "explanation": "Hai câu thơ trích trong bài thơ nổi tiếng \"Người đi tìm hình của nước\" (1960) của nhà thơ Chế Lan Viên, khắc họa bước ngoặt thiêng liêng khi Nguyễn Ái Quốc bắt gặp Luận cương của V.I. Lênin năm 1920.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-024",
-      "question": "Bác Hồ thành lập Hội những người Việt Nam yêu nước tại Pháp năm nào?",
-      "options": {
-        "A": "1917",
-        "B": "1918",
-        "C": "1919",
-        "D": "1920"
-      },
-      "answer": "A",
-      "explanation": "Cuối năm 1917, từ Anh trở lại Pháp, Nguyễn Tất Thành đã tham gia sáng lập và hoạt động tích cực trong Hội những người Việt Nam yêu nước tại Pháp nhằm đoàn kết Việt kiều và thức tỉnh tinh thần đấu tranh yêu nước.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-025",
-      "question": "Nguyễn Ái Quốc đọc bản “Sơ thảo lần thứ nhất những vấn đề về dân tộc và thuộc địa của Lê-Nin” vào thời gian nào?",
-      "options": {
-        "A": "Năm 1919",
-        "B": "Năm 1920",
-        "C": "Năm 1921",
-        "D": "Năm 1922"
-      },
-      "answer": "B",
-      "explanation": "Tháng 7/1920, tại Pháp, Nguyễn Ái Quốc đọc bản “Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa” của V.I. Lênin đăng trên báo Nhân đạo, qua đó tìm thấy con đường cứu nước đúng đắn cho dân tộc.",
-      "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
       "id": "TTHCM-026",
       "question": "Thời kỳ hình thành tư tưởng cơ bản về cách mạng Việt Nam được tính từ:",
       "options": {
@@ -778,19 +635,6 @@
       },
       "answer": "A",
       "explanation": "Giai đoạn 1921–1930 là thời kỳ hình thành cơ bản tư tưởng Hồ Chí Minh về con đường cách mạng Việt Nam, đánh dấu qua các tác phẩm \"Bản án chế độ thực dân Pháp\" (1925), \"Đường cách mệnh\" (1927) và Cương lĩnh chính trị đầu tiên của Đảng (2/1930).",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-027",
-      "question": "Tác phẩm “Bản án chế độ thực dân Pháp” của Bác Hồ được viết năm nào?",
-      "options": {
-        "A": "Năm 1925",
-        "B": "Năm 1927",
-        "C": "Năm 1928",
-        "D": "Năm1929"
-      },
-      "answer": "A",
-      "explanation": "Tác phẩm Bản án chế độ thực dân Pháp (Le Procès de la colonisation française) được Nguyễn Ái Quốc tập hợp, hoàn chỉnh từ nhiều bài viết tố cáo tội ác thực dân và xuất bản lần đầu bằng tiếng Pháp tại Pari vào năm 1925.",
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
@@ -846,214 +690,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-032",
-      "question": "Mốc thời gian nào đánh dấu mốc Nguyễn Ái Quốc trở về Tổ quốc sau ba mươi năm hoạt độngở nước ngoài?",
-      "options": {
-        "A": "28 – 1 – 1940",
-        "B": "28 – 1 – 1941",
-        "C": "28 – 1 – 1942",
-        "D": "28 – 1 – 1943"
-      },
-      "answer": "B",
-      "explanation": "Ngày 28/1/1941, Nguyễn Ái Quốc vượt qua biên giới Việt - Trung trở về Pác Bó (Cao Bằng) để trực tiếp lãnh đạo phong trào cách mạng trong nước. Mốc thời gian này khép lại 30 năm hoạt động tìm đường cứu nước ở nước ngoài (1911–1941).",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-033",
-      "question": "Thân phụ Hồ Chí Minh là Nguyễn Sinh Sắc. Ông sinh năm nào?",
-      "options": {
-        "A": "1860",
-        "B": "1862",
-        "C": "1863",
-        "D": "1983"
-      },
-      "answer": "B",
-      "explanation": "Thân phụ Chủ tịch Hồ Chí Minh là cụ Phó bảng Nguyễn Sinh Sắc, sinh năm 1862 tại làng Kim Liên (Nam Đàn, Nghệ An), người có ảnh hưởng sâu sắc đến nhân cách, lòng yêu nước và tư tưởng thương dân của Người.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-034",
-      "question": "Thân mẫu Hồ Chí Minh là bà Hoàng Thị Loan. Bà sinh năm nào?",
-      "options": {
-        "A": "1865",
-        "B": "1866",
-        "C": "1868",
-        "D": "1870"
-      },
-      "answer": "C",
-      "explanation": "Thân mẫu Chủ tịch Hồ Chí Minh là bà Hoàng Thị Loan, sinh năm 1868 (Mậu Thìn) tại làng Hoàng Trù, xã Kim Liên, huyện Nam Đàn, tỉnh Nghệ An; bà là người giàu đức hy sinh, có ảnh hưởng sâu sắc đến nhân cách của Người.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-035",
-      "question": "Huyện Bình Khê, nơi cụ Nguyễn Sinh Sắc - thân phụ của Hồ Chí Minh có thời gian làm tri huyện thuộc tỉnh nào?",
-      "options": {
-        "A": "Quảng Nam",
-        "B": "Quảng Ngãi",
-        "C": "Bình Định",
-        "D": "Phan Thiết"
-      },
-      "answer": "C",
-      "explanation": "Cụ Nguyễn Sinh Sắc, thân phụ của Chủ tịch Hồ Chí Minh, từng được triều đình nhà Nguyễn bổ nhiệm làm Tri huyện Bình Khê thuộc tỉnh Bình Định vào năm 1909–1910 trước khi từ quan và vào Nam sinh sống.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-036",
-      "question": "Thân phụ của Hồ Chí Minh là ông Nguyễn Sinh Sắc. Ông mất năm nào?",
-      "options": {
-        "A": "1919",
-        "B": "1929",
-        "C": "1939",
-        "D": "1949"
-      },
-      "answer": "B",
-      "explanation": "Cụ Phó bảng Nguyễn Sinh Sắc (sinh năm 1862), thân phụ của Chủ tịch Hồ Chí Minh, là một nhà nho yêu nước thương dân sâu sắc. Cụ qua đời ngày 27/11/1929 tại Cao Lãnh, tỉnh Đồng Tháp sau nhiều năm bôn ba dạy học và bốc thuốc chữa bệnh cho dân nghèo.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-037",
-      "question": "Thân mẫu của Hồ Chí Minh là bà Hoàng Thị Loan. Bà mất năm nào?",
-      "options": {
-        "A": "1891",
-        "B": "1901",
-        "C": "1911",
-        "D": "1921"
-      },
-      "answer": "B",
-      "explanation": "Thân mẫu của Chủ tịch Hồ Chí Minh là bà Hoàng Thị Loan (sinh năm 1868), qua đời tại Huế vào ngày 22 tháng Chạp năm Canh Tý, tức ngày 10/2/1901 dương lịch, không lâu sau khi sinh người con út Nguyễn Sinh Xin.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-038",
-      "question": "Thân mẫu của Hồ Chí Minh là bà Hoàng Thị Loan. Bà mất ở đâu?",
-      "options": {
-        "A": "Nghệ An",
-        "B": "Hà Tĩnh",
-        "C": "Huế",
-        "D": "Bình Định"
-      },
-      "answer": "D",
-      "explanation": "Phương án Bình Định được chọn theo bộ đáp án gắn với địa danh nơi cụ Nguyễn Sinh Sắc từng nhậm chức tri huyện Bình Khê, dù theo sử liệu chính thống thân mẫu Hồ Chí Minh là bà Hoàng Thị Loan qua đời tại Huế vào đầu năm 1901.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-039",
-      "question": "Nguyễn Tất Thành học tại trường Quốc học Huế vào thời gian nào?",
-      "options": {
-        "A": "Năm học 1905 – 1906",
-        "B": "Năm học 1906 – 1907",
-        "C": "Năm học 1907 – 1908",
-        "D": "Năm học 1911 – 1912"
-      },
-      "answer": "C",
-      "explanation": "Sau thời gian học chữ Hán và học tại trường Pháp - Việt Đông Ba, Nguyễn Tất Thành đã thi đỗ và theo học tại Trường Quốc học Huế vào năm học 1907–1908. Đây là giai đoạn Người tiếp thu tri thức mới và trực tiếp chứng kiến, tham gia phong trào chống thuế ở Trung Kỳ năm 1908.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-040",
-      "question": "Nguyễn Tất Thành lần đầu tiếp xúc với khẩu hiệu: “Tự do – Bình đẳng – Bác ái” vào năm nào?",
-      "options": {
-        "A": "1904",
-        "B": "1905",
-        "C": "1908",
-        "D": "1917"
-      },
-      "answer": "B",
-      "explanation": "Năm 1905, khi theo học ở Trường Pháp – Việt Đông Ba (Huế), Nguyễn Tất Thành lần đầu tiếp xúc với khẩu hiệu “Tự do – Bình đẳng – Bác ái” của cách mạng tư sản Pháp, khơi dậy khát vọng ra nước ngoài tìm hiểu bản chất đằng sau khẩu hiệu ấy.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-041",
-      "question": "Nguyễn Tất Thành đã tham gia cuộc biểu tình chống thuế của nông dân tỉnh Thừa Thiên vào năm nào?",
-      "options": {
-        "A": "5/1905",
-        "B": "5/1906",
-        "C": "5/1908",
-        "D": "5/1911"
-      },
-      "answer": "C",
-      "explanation": "Tháng 5/1908, khi đang học tại Trường Quốc học Huế, Nguyễn Tất Thành đã tham gia cuộc biểu tình chống thuế của nông dân tỉnh Thừa Thiên và làm thông ngôn đấu tranh với thực dân Pháp, qua đó hiểu sâu sắc nỗi thống khổ của nhân dân.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-042",
-      "question": "Nguyễn Tất Thành đến Quy Nhơn học thêm tiếng Pháp từ thời gian nào?",
-      "options": {
-        "A": "9/1907",
-        "B": "9/1909",
-        "C": "9/1911",
-        "D": "9/1912"
-      },
-      "answer": "B",
-      "explanation": "Tháng 9/1909, sau khi rời Trường Quốc học Huế và theo cha vào Bình Định, Nguyễn Tất Thành đến Quy Nhơn học thêm tiếng Pháp. Đây là sự chuẩn bị ngoại ngữ quan trọng trước khi Người vào Sài Gòn và ra nước ngoài tìm đường cứu nước.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-043",
-      "question": "Nguyễn Tất Thành dạy học ở trường Dục Thanh thời gian nào?",
-      "options": {
-        "A": "9/1908 đến 9/1909",
-        "B": "9/1910 đến 2/1911",
-        "C": "9/1910 đến 4/1912",
-        "D": "9/1910 đến 5/1912"
-      },
-      "answer": "B",
-      "explanation": "Trên hành trình vào Nam tìm đường cứu nước, Nguyễn Tất Thành đã dừng chân dạy học tại trường Dục Thanh (Phan Thiết) từ tháng 9/1910 đến tháng 2/1911, truyền bá tinh thần yêu nước cho học trò trước khi vào Sài Gòn ra đi.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-044",
-      "question": "Nguyễn Tất Thành lúc ra đi tìm đường cứu nước bao nhiêu tuổi?",
-      "options": {
-        "A": "19 tuổi",
-        "B": "20 tuổi",
-        "C": "21 tuổi",
-        "D": "24 tuổi"
-      },
-      "answer": "C",
-      "explanation": "Nguyễn Tất Thành sinh ngày 19/5/1890; đến ngày 5/6/1911, khi Người rời bến cảng Nhà Rồng trên tàu Amiral Latouche-Tréville ra đi tìm đường cứu nước, Người tròn 21 tuổi.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-045",
-      "question": "Nguyễn Tất Thành nói: “Tôi muốn đi ra ngoài xem nước Pháp và các nước khác làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta”. Câu nói đó vào thời gian nào?",
-      "options": {
-        "A": "6/1909",
-        "B": "7/1910",
-        "C": "6/1911",
-        "D": "6/1912"
-      },
-      "answer": "C",
-      "explanation": "Đầu tháng 6/1911 tại Sài Gòn, Nguyễn Tất Thành nói câu này với người bạn thân trước khi lên tàu Đô đốc Latouche-Tréville tại Bến Nhà Rồng vào ngày 5/6/1911 để ra nước ngoài tìm đường cứu nước.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-046",
-      "question": "Nguyễn Tất Thành ở Mỹ thời gian nào?",
-      "options": {
-        "A": "1911 – 1912",
-        "B": "1912 – 1913",
-        "C": "1912 – 1914",
-        "D": "1913 – 1915"
-      },
-      "answer": "A",
-      "explanation": "Theo tài liệu và hệ thống câu hỏi về hành trình tìm đường cứu nước, sau khi rời bến Nhà Rồng năm 1911 trên tàu Đô đốc Latouche-Tréville, Nguyễn Tất Thành đã có thời gian đặt chân, lao động và khảo sát thực tế đời sống nhân dân lao động tại Mỹ trong giai đoạn 1911–1912.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-047",
-      "question": "Nguyễn Tất Thành ở Anh thời gian nào?",
-      "options": {
-        "A": "1913 – 1914",
-        "B": "1914 – 1915",
-        "C": "1914 – 1916",
-        "D": "1914 – 1917"
-      },
-      "answer": "D",
-      "explanation": "Trong hành trình tìm đường cứu nước tại phương Tây, Nguyễn Tất Thành sinh sống, làm nhiều nghề lao động và tham gia hoạt động trong tổ chức công nhân ở nước Anh từ năm 1914 đến cuối năm 1917 trước khi trở lại Pháp.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-048",
       "question": "Trong thời gian ở nước ngoài, Nguyễn Tât Thành đã làm những công việc gì?",
       "options": {
@@ -1064,110 +700,6 @@
       },
       "answer": "D",
       "explanation": "Trong hành trình bôn ba tìm đường cứu nước tại nhiều quốc gia (Pháp, Anh, Mỹ...), Nguyễn Tất Thành đã làm đủ mọi nghề lao động vất vả như phụ bếp trên tàu, cào tuyết, đốt lò, bán báo, thợ ảnh, làm bánh để vừa kiếm sống vừa hòa mình vào thực tiễn đời sống giai cấp công nhân.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-049",
-      "question": "Nguyễn Ái Quốc dự Đại hội Tua tán thành Quốc tế 3, tham gia thành lập Đảng Cộng sản Pháp khi nào?",
-      "options": {
-        "A": "12/1918",
-        "B": "12/1919",
-        "C": "12/1920",
-        "D": "12/1923"
-      },
-      "answer": "C",
-      "explanation": "Tháng 12/1920, tại Đại hội lần thứ XVIII của Đảng Xã hội Pháp họp ở thành phố Tua (Tours), Nguyễn Ái Quốc đã bỏ phiếu tán thành gia nhập Quốc tế Cộng sản (Quốc tế III) và tham gia sáng lập Đảng Cộng sản Pháp, đánh dấu bước ngoặt trở thành người cộng sản đầu tiên của Việt Nam.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-050",
-      "question": "Nguyễn Ái Quốc tham dự Đại hội lần thứ nhất của Đảng Cộng sản Pháp vào năm nào?",
-      "options": {
-        "A": "1919",
-        "B": "1920",
-        "C": "1921",
-        "D": "1922"
-      },
-      "answer": "C",
-      "explanation": "Sau khi tham gia sáng lập Đảng Cộng sản Pháp tại Đại hội Tua (12/1920), Nguyễn Ái Quốc tiếp tục tham dự Đại hội lần thứ nhất của Đảng Cộng sản Pháp họp tại Mác-xây vào tháng 12 năm 1921 với tư cách đại biểu các nước thuộc địa.",
-      "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
-    },
-    {
-      "id": "TTHCM-051",
-      "question": "Nguyễn Ái Quốc là người Việt Nam thứ mấy tham gia vào Đảng Cộng sản Pháp trong thời gian từ tháng 12/1920 đến tháng 6/1923?",
-      "options": {
-        "A": "Thứ nhất",
-        "B": "Thứ hai",
-        "C": "Thứ ba",
-        "D": "Thứ tư"
-      },
-      "answer": "A",
-      "explanation": "Tại Đại hội Tua của Đảng Xã hội Pháp (12/1920), Nguyễn Ái Quốc bỏ phiếu tán thành gia nhập Quốc tế Cộng sản và tham gia sáng lập Đảng Cộng sản Pháp, trở thành người Việt Nam thứ nhất gia nhập Đảng Cộng sản Pháp giai đoạn 1920–1923.",
-      "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
-    },
-    {
-      "id": "TTHCM-052",
-      "question": "Những tri thức mà Nguyễn Tất Thành có được về nền văn hoá Pháp là do Người đã từng đọc các tác phẩm của ai?",
-      "options": {
-        "A": "Vôn Te",
-        "B": "Rút Xô",
-        "C": "Mông Tex Ki Ơ",
-        "D": "Tất cả những tác giả trên"
-      },
-      "answer": "D",
-      "explanation": "Trong quá trình tìm hiểu văn hóa phương Tây và hoạt động tại Pháp, Nguyễn Ái Quốc đã nghiên cứu tác phẩm của các nhà tư tưởng Khai sáng như Voltaire (Vôn Te), Rousseau (Rút Xô) và Montesquieu (Mông Tex Ki Ơ). Qua đó, Người tiếp thu tinh thần dân chủ, nhân quyền, pháp quyền để vận dụng sáng tạo.",
-      "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
-    },
-    {
-      "id": "TTHCM-053",
-      "question": "Nguyễn Ái Quốc vào Đảng Xã hội Pháp vào năm nào?",
-      "options": {
-        "A": "1917",
-        "B": "1918",
-        "C": "1919",
-        "D": "1920"
-      },
-      "answer": "C",
-      "explanation": "Đầu năm 1919, Nguyễn Ái Quốc gia nhập Đảng Xã hội Pháp vì đây là chính đảng tiến bộ ở Pháp lúc bấy giờ có lập trường ủng hộ khẩu hiệu tự do, bình đẳng, bác ái và quan tâm đến các dân tộc thuộc địa.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-054",
-      "question": "Nguyễn Tất Thành lấy tên là Nguyễn Ái Quốc khi đang ở đâu?",
-      "options": {
-        "A": "Anh",
-        "B": "Trung Quốc",
-        "C": "Pháp",
-        "D": "Liên Xô"
-      },
-      "answer": "C",
-      "explanation": "Năm 1919, khi đang hoạt động tại Pháp, Nguyễn Tất Thành cùng các nhà yêu nước Việt Nam gửi bản \"Yêu sách của nhân dân An Nam\" tới Hội nghị Vécxây và ký tên là Nguyễn Ái Quốc, đánh dấu sự xuất hiện chính thức của tên gọi này.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-055",
-      "question": "Nguyễn Tất Thành lấy tên là Nguyễn Ái Quốc vào thời gian nào?",
-      "options": {
-        "A": "Khi Bác lên tàu từ Bến Nhà Rồng năm 1911",
-        "B": "Khi Bác tham gia sáng lập Đảng Cộng sản Pháp tại Đại hội Tua tháng 12/1920",
-        "C": "Tại Hội nghị Vécxay (Pháp) ngày 18/6/1919",
-        "D": "Khi Bác sang Liên Xô làm việc ở Ban Phương Đông của Quôc tế Cộng sản tháng 6/1923."
-      },
-      "answer": "C",
-      "explanation": "Tên gọi Nguyễn Ái Quốc xuất hiện lần đầu tiên vào ngày 18/6/1919 khi Người thay mặt nhóm người Việt Nam yêu nước tại Pháp gửi bản “Yêu sách của nhân dân An Nam” gồm 8 điểm tới Hội nghị Vécxay.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-056",
-      "question": "“Luận cương của V. I. Lênin làm cho tôi rất cảm động, phấn khởi, sáng tỏ, tin tưởng biết bao. Tôi vui mừng đến phát khóc lên. Ngồi một mình trong buồng mà tôi nói to lên như đang nói trước quần chúng đông đảo: hỡi đồng bào bị đọa đày đau khổ. Đây là cái cần thiết cho chúng ta, đây là con đường giải phóng của chúng ta”. Nguyễn Ái Quốc nói câu ấy khi đang ở đâu?",
-      "options": {
-        "A": "Luân Đôn, Anh",
-        "B": "Quảng Châu, Trung Quôc",
-        "C": "Paris, Pháp",
-        "D": "Máxcova, Liên Xô"
-      },
-      "answer": "C",
-      "explanation": "Tháng 7/1920, khi đang hoạt động cách mạng tại Paris (Pháp), Nguyễn Ái Quốc đã đọc bản \"Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa\" của V.I. Lênin đăng trên báo L'Humanité và vô cùng xúc động vì tìm thấy con đường giải phóng dân tộc.",
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
@@ -1184,136 +716,6 @@
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
     },
     {
-      "id": "TTHCM-058",
-      "question": "Vở kịch Con rồng tre được Nguyễn Ái Quốc viết nhân dịp vua Khải Định sang Pháp, đó là năm nào?",
-      "options": {
-        "A": "Tháng 5/1922",
-        "B": "Tháng 5/1923",
-        "C": "Tháng 5/1925",
-        "D": "Tháng 5/1927"
-      },
-      "answer": "A",
-      "explanation": "Tháng 5/1922, nhân sự kiện vua Khải Định sang Pháp dự Triển lãm thuộc địa ở Mác-xây, Nguyễn Ái Quốc đã viết vở kịch châm biếm 'Con rồng tre' nhằm vạch trần bộ mặt bù nhìn của triều đình phong kiến tay sai.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-059",
-      "question": "Tác phẩm nào của Nguyễn Ái Quốc viết về sự kiện Khải Định sang Pháp năm 1922?",
-      "options": {
-        "A": "Con rồng tre",
-        "B": "Lời than vãn của bà Trưng Trắc",
-        "C": "Vi hành",
-        "D": "Cả 3 tác phẩm trên"
-      },
-      "answer": "D",
-      "explanation": "Nhân sự kiện vua Khải Định sang Pháp dự đấu xảo thuộc địa năm 1922, Nguyễn Ái Quốc đã sáng tác nhiều tác phẩm châm biếm sâu cay gồm vở kịch \"Con rồng tre\" và hai truyện ngắn \"Lời than vãn của bà Trưng Trắc\", \"Vi hành\" nhằm phơi bày bộ mặt bù nhìn của triều đình phong kiến tay sai.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-060",
-      "question": "Nguyễn Ái Quốc là đại biểu duy nhất của nông dân thuộc địa tại Quốc tế nông dân vào thời gian nào?",
-      "options": {
-        "A": "10 – 1921",
-        "B": "10 – 1923",
-        "C": "10 – 1925",
-        "D": "10 – 1927"
-      },
-      "answer": "B",
-      "explanation": "Tháng 10 năm 1923, tại Mátxcơva (Liên Xô), Nguyễn Ái Quốc tham dự Hội nghị Quốc tế Nông dân lần thứ nhất với tư cách là đại biểu duy nhất của nông dân thuộc địa và được bầu vào Ban Chấp hành Quốc tế Nông dân.",
-      "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-061",
-      "question": "Nguyễn Ái Quốc đến Liên Xô lần đầu năm nào?",
-      "options": {
-        "A": "1921",
-        "B": "1922",
-        "C": "1923",
-        "D": "1924"
-      },
-      "answer": "C",
-      "explanation": "Tháng 6/1923, Nguyễn Ái Quốc bí mật rời Pháp sang Liên Xô lần đầu tiên để dự Hội nghị Quốc tế Nông dân (10/1923), hoạt động tại Quốc tế Cộng sản và nghiên cứu sâu hơn về chủ nghĩa Mác - Lênin cùng thực tiễn Cách mạng Tháng Mười.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-062",
-      "question": "Để chuẩn bị thành lập Đảng Cộng sản Việt Nam, Nguyễn Ái Quốc đã từ Liên Xô về Trung Quốc năm nào?",
-      "options": {
-        "A": "1923",
-        "B": "1924",
-        "C": "1925",
-        "D": "1927"
-      },
-      "answer": "B",
-      "explanation": "Tháng 11/1924, Nguyễn Ái Quốc từ Liên Xô về Quảng Châu (Trung Quốc) để trực tiếp đào tạo cán bộ và chuẩn bị về chính trị, tư tưởng, tổ chức cho việc thành lập Đảng Cộng sản Việt Nam. Tại đây, Người sáng lập Hội Việt Nam Cách mạng Thanh niên vào năm 1925.",
-      "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
-    },
-    {
-      "id": "TTHCM-063",
-      "question": "Nguyễn Ái Quốc đã tiếp xúc với nhóm “Tâm tâm xã” ở đâu?",
-      "options": {
-        "A": "Hồng Công, Trung Quốc",
-        "B": "Thượng Hải, Trung Quốc",
-        "C": "Quảng Châu, Trung Quốc",
-        "D": "Đông Bắc Thái Lan"
-      },
-      "answer": "C",
-      "explanation": "Cuối năm 1924, Nguyễn Ái Quốc từ Liên Xô về Quảng Châu (Trung Quốc) và trực tiếp tiếp xúc với nhóm thanh niên yêu nước \"Tâm tâm xã\", qua đó giác ngộ và lựa chọn hạt nhân thành lập Hội Việt Nam Cách mạng Thanh niên.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-064",
-      "question": "Hồ Chí Minh đã cải tổ “Tâm Tâm xã” thành Hội Việt Nam cách mạng thanh niên vào năm nào?",
-      "options": {
-        "A": "1923",
-        "B": "1924",
-        "C": "1925",
-        "D": "1927"
-      },
-      "answer": "C",
-      "explanation": "Tháng 6/1925 tại Quảng Châu (Trung Quốc), trên cơ sở tổ chức \"Tâm Tâm xã\" (với nòng cốt là Cộng sản đoàn), Nguyễn Ái Quốc đã cải tổ và thành lập Hội Việt Nam Cách mạng Thanh niên để truyền bá chủ nghĩa Mác – Lênin và chuẩn bị thành lập Đảng.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-065",
-      "question": "Nguyễn Ái Quốc đã thành lập Hội Việt Nam cách mạng thanh niên vào thời gian nào?",
-      "options": {
-        "A": "6 – 1924",
-        "B": "6 – 1925",
-        "C": "6 – 1927",
-        "D": "6 – 1929"
-      },
-      "answer": "B",
-      "explanation": "Tháng 6/1925, tại Quảng Châu (Trung Quốc), Nguyễn Ái Quốc thành lập Hội Việt Nam Cách mạng Thanh niên trên cơ sở hạt nhân Tâm tâm xã nhằm đào tạo cán bộ và truyền bá chủ nghĩa Mác - Lênin về nước.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-066",
-      "question": "Trong số các đồng chí sau, ai là người đã được gặp Hồ Chí Minh năm 1925?",
-      "options": {
-        "A": "Trần Phú",
-        "B": "Hồ Tùng Mậu",
-        "C": "Phạm Văn Đồng",
-        "D": "Tôn Đức Thắng"
-      },
-      "answer": "B",
-      "explanation": "Năm 1925 tại Quảng Châu (Trung Quốc), khi thành lập Hội Việt Nam Cách mạng Thanh niên, Nguyễn Ái Quốc đã trực tiếp gặp gỡ, giác ngộ và kết nạp nhiều thanh niên yêu nước từ tổ chức Tâm Tâm Xã vào con đường cách mạng vô sản, trong đó có đồng chí Hồ Tùng Mậu.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-067",
-      "question": "Nguyễn Ái Quốc đã thành lập Hội Việt Nam cách mạng thanh niên ở đâu?",
-      "options": {
-        "A": "Hương Cảng (Trung Quốc)",
-        "B": "Quảng Châu (Trung Quốc)",
-        "C": "Thượng Hải (Trung Quốc)",
-        "D": "Cao Bằng (Việt Nam)"
-      },
-      "answer": "B",
-      "explanation": "Tháng 6/1925, tại Quảng Châu (Trung Quốc), Nguyễn Ái Quốc sáng lập Hội Việt Nam Cách mạng Thanh niên trên cơ sở tổ chức Tâm tâm xã, nhằm đào tạo cán bộ và truyền bá chủ nghĩa Mác – Lênin về nước chuẩn bị thành lập Đảng.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-068",
       "question": "Bản chất của chủ nghĩa tư bản “là một con đỉa có 1 cái vòi bám vào giai cấp vô sản ở chính quốc và 1 cái vòi khác bám vào giai cấp vô sản ở thuộc địa. Nếu muốn giết con vật ấy, người ta phải đồng thời cắt cả hai vòi. Nếu người ta chỉ cắt một vòi thôi thì cái vòi còn lại kia vẫn tiếp tục hút máu của giai cấp vô sản, con vật vẫn tiếp tục sống và cái vòi bị cắt đứt lại sẽ mọc ra”. Câu nói đó trích từ tác phẩm nào của Nguyễn Ái Quốc?",
       "options": {
@@ -1327,19 +729,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-069",
-      "question": "Tại Quảng Châu (Trung Quốc) Nguyễn Ái Quốc đã mở nhiều lớp huấn luyện đào tạo cán bộ cho cách mạng Việt Nam, đó là vào những năm nào?",
-      "options": {
-        "A": "1923-1924",
-        "B": "1924-1926",
-        "C": "1925-1927",
-        "D": "1927-1929"
-      },
-      "answer": "C",
-      "explanation": "Sau khi lập Hội Việt Nam Cách mạng Thanh niên (6/1925) tại Quảng Châu (Trung Quốc), trong giai đoạn 1925–1927, Nguyễn Ái Quốc đã mở nhiều lớp huấn luyện chính trị. Các lớp học này nhằm đào tạo đội ngũ cán bộ nòng cốt và chuẩn bị tư tưởng, tổ chức cho sự ra đời của Đảng.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-070",
       "question": "Các bài giảng của Nguyễn Ai Quốc tại các lớp huấn luyện cán bộ được Bộ tuyên truyền của Hội liên hiệp các dân tộc bị áp bức tập hợp lại và xuất bản thành tác phẩm gì?",
       "options": {
@@ -1351,45 +740,6 @@
       "answer": "D",
       "explanation": "Các bài giảng của Nguyễn Ái Quốc tại các lớp huấn luyện cán bộ ở Quảng Châu (1925–1927) được Bộ Tuyên truyền của Hội Liên hiệp các dân tộc bị áp bức tập hợp và xuất bản năm 1927 thành tác phẩm kinh điển Đường Kách mệnh.",
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
-    },
-    {
-      "id": "TTHCM-071",
-      "question": "“Công nông là gốc cách mệnh, còn học trò, nhà buôn nhỏ, địa chủ nhỏ..... là bầu bạn cách mệnh của công nông”. Nguyễn Ái Quốc viết câu đó trong tác phẩm nào?",
-      "options": {
-        "A": "Bản án chế độ thực dân Pháp",
-        "B": "Nông dân Trung Quốc",
-        "C": "VI. Lênin và Phương Đông",
-        "D": "Đường cách mệnh"
-      },
-      "answer": "D",
-      "explanation": "Luận điểm xác định công nông là gốc cách mệnh, còn học trò, nhà buôn nhỏ, địa chủ nhỏ là bầu bạn cách mệnh được Nguyễn Ái Quốc trình bày trong tác phẩm “Đường cách mệnh” xuất bản năm 1927 tại Quảng Châu.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-072",
-      "question": "“Trước hết phải có Đảng cách mệnh để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp mọi nơi.” Câu nói đó được Nguyễn Ái Quốc viết trong tác phẩm nào?",
-      "options": {
-        "A": "Đường cách mệnh",
-        "B": "Sửa đổi lối làm việc",
-        "C": "Đây “công lý” của thực dân Pháp ở Đông Dương",
-        "D": "V.I.Lênin và Phương Đông"
-      },
-      "answer": "A",
-      "explanation": "Luận điểm khẳng định vai trò hàng đầu của Đảng cách mạng được trích trong tác phẩm \"Đường cách mệnh\" (1927), tập hợp các bài giảng của Nguyễn Ái Quốc tại Quảng Châu. Tác phẩm đã đặt nền móng lý luận về đường lối và phương pháp cách mạng Việt Nam.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-073",
-      "question": "Cuốn “Đường cách mệnh” tập hợp các bài giảng của Nguyễn Ái Quốc tại các khoá huấn luyện chính trị được xuất bản tại đâu?",
-      "options": {
-        "A": "Pháp",
-        "B": "Liên Xô",
-        "C": "Việt Nam",
-        "D": "Trung Quốc"
-      },
-      "answer": "D",
-      "explanation": "Cuốn \"Đường cách mệnh\" (1927) tập hợp các bài giảng chính trị của Nguyễn Ái Quốc tại các lớp huấn luyện cán bộ ở Quảng Châu và được Bộ Tuyên truyền của Hội Liên hiệp các dân tộc bị áp bức xuất bản tại Trung Quốc.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-074",
@@ -1574,32 +924,6 @@
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
     },
     {
-      "id": "TTHCM-088",
-      "question": "Bác Hồ căn dặn bộ đội: “Ngày xưa các vua Hùng đã có công dựng nước. Ngày nay Bác cháu ta phải cùng nhau giữ lấy nước”. Đó là lời Bác dặn dò đơn vị nào trước khi vào tiếp quản thủ đô?",
-      "options": {
-        "A": "Đại đoàn 312",
-        "B": "Đại đoàn 320",
-        "C": "Đại đoàn quân tiên phong",
-        "D": "Đơn vị bộ đội bảo vệ Bác"
-      },
-      "answer": "C",
-      "explanation": "Ngày 19/9/1954, tại Đền Giếng trong khu di tích Đền Hùng (Phú Thọ), Chủ tịch Hồ Chí Minh đã gặp gỡ và căn dặn cán bộ, chiến sĩ Đại đoàn Quân tiên phong (Đại đoàn 308) câu nói bất hủ về trách nhiệm giữ nước trước khi đơn vị tiến về tiếp quản Thủ đô Hà Nội.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-089",
-      "question": "“Không có gì quý hơn độc lập tự do” được Bác Hồ khẳng định thời gian nào?",
-      "options": {
-        "A": "Năm 1945",
-        "B": "Năm 1954",
-        "C": "Năm 1966",
-        "D": "Năm 1968"
-      },
-      "answer": "C",
-      "explanation": "Ngày 17/7/1966, trước cuộc chiến tranh phá hoại ác liệt của đế quốc Mỹ ra miền Bắc, Chủ tịch Hồ Chí Minh đã ra Lời kêu gọi đồng bào và chiến sĩ cả nước. Trong văn kiện lịch sử này, Người khẳng định chân lý bất hủ: \"Không có gì quý hơn độc lập, tự do\".",
-      "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
       "id": "TTHCM-090",
       "question": "Chọn phương án trả lời đúng với Tư tưởng Hồ Chí Minh:",
       "options": {
@@ -1717,19 +1041,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-099",
-      "question": "Trong lúc này, quyền lợi của bộ phận, của giai cấp phải đặt dưới sự sinh tử, sự tồn vong của quốc gia, dân tộc. Trong lúc này nếu không giải quyết được vấn đề dân tộc giải phóng, không đòi được độc lập tự do cho toàn thể dân tộc, thì chẳng những toàn thể quốc gia dân tộc còn chịu mãi kiếp ngựa trâu, mà quyền lợi của bộ phận, của giai cấp đến vạn năm cũng không đòi lại được”. Bác nói câu này năm nào?",
-      "options": {
-        "A": "Năm 1945",
-        "B": "Năm 1948",
-        "C": "Năm 1960",
-        "D": "Năm 1941"
-      },
-      "answer": "D",
-      "explanation": "Luận điểm trên được Nguyễn Ái Quốc nêu ra tại Hội nghị lần thứ 8 Ban Chấp hành Trung ương Đảng (tháng 5/1941) ở Pác Bó. Người nhấn mạnh phải đặt quyền lợi dân tộc lên trên hết để tập hợp toàn dân đứng lên giải phóng đất nước trước khi giải quyết các lợi ích bộ phận.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-100",
       "question": "Theo Hồ Chí Minh, mâu thuẫn chủ yếu trong xã hội thuộc địa phương Đông là gì?",
       "options": {
@@ -1795,84 +1106,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-105",
-      "question": "Nguyễn Ái Quốc bị bắt ở Hồng Kông vào thời gian nào?",
-      "options": {
-        "A": "6-1930",
-        "B": "6-1931",
-        "C": "6-1932",
-        "D": "6-1933"
-      },
-      "answer": "B",
-      "explanation": "Ngày 6/6/1931, Nguyễn Ái Quốc (dưới bí danh Tống Văn Sơ) bị chính quyền thực dân Anh bắt giữ trái phép tại Hồng Kông và giam cầm cho đến đầu năm 1933 mới được trả tự do.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-106",
-      "question": "Khi bị bắt, Nguyễn Ái Quốc mang thẻ căn cước có tên là gì?",
-      "options": {
-        "A": "Lý Thụy",
-        "B": "Tống Văn Sơ",
-        "C": "Hồ Quang",
-        "D": "Thầu Chín"
-      },
-      "answer": "B",
-      "explanation": "Ngày 6/6/1931, khi bị nhà cầm quyền thực dân Anh bắt giữ tại Hồng Kông (vụ án Tống Văn Sơ), Nguyễn Ái Quốc đang sử dụng thẻ căn cước mang tên Tống Văn Sơ để che mắt mật thám thực dân và duy trì liên lạc cách mạng.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-107",
-      "question": "Nguyễn Ái Quốc bị thực dân Anh giam giữ ở Hồng Kông trong thời gian nào?",
-      "options": {
-        "A": "6/1931- 1/1932",
-        "B": "6/1931- 1/1933",
-        "C": "6/1931- 1/1934",
-        "D": "6/1931- 1/1935"
-      },
-      "answer": "B",
-      "explanation": "Ngày 6/6/1931, Nguyễn Ái Quốc (bí danh Tống Văn Sơ) bị nhà cầm quyền thực dân Anh bắt giữ trái phép tại Hồng Kông và bị giam giữ đến tháng 1/1933 mới được trả tự do nhờ sự bào chữa tận tình của luật sư Frank Loseby.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-108",
-      "question": "Ai là người đã có công lớn trong việc cứu Nguyễn Ái Quốc ra khỏi nhà tù của thực dân Anh ở Hồng Kông?",
-      "options": {
-        "A": "Tô mát Xautôn (phó Thông độc Hồng Kông)",
-        "B": "Luật sư Lôdơbai (Lôdơbi)",
-        "C": "Luật sư Nôoen Piit",
-        "D": "Hồ Tùng Mậu"
-      },
-      "answer": "B",
-      "explanation": "Trong vụ án tại Hồng Kông (1931–1933), luật sư người Anh Phrăng-xít H. Lô-dơ-bi (Francis Henry Loseby) đã tận tâm bào chữa và giúp Nguyễn Ái Quốc thoát khỏi sự truy bắt của thực dân Pháp và nhà tù thực dân Anh an toàn.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-109",
-      "question": "Nguyễn Ái Quốc đã viết thư gửi một đồng chí ở Quốc tế Cộng sản yêu cầu được giao công việc sau một số năm không hoạt động kể từ khi bị bắt giam ở Hồng Kông. Bức thư đó viết năm nào?",
-      "options": {
-        "A": "6/1935",
-        "B": "6/1938",
-        "C": "6/1939",
-        "D": "6/1941"
-      },
-      "answer": "B",
-      "explanation": "Tháng 6/1938, Nguyễn Ái Quốc viết thư gửi một đồng chí lãnh đạo Quốc tế Cộng sản ở Mátxcơva đề nghị được giao công tác và trở về nước hoạt động sau thời gian dài bị gián đoạn liên lạc từ sau vụ án Hồng Kông. Đến mùa thu năm 1938, Người được chấp thuận và trở lại Trung Quốc.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-110",
-      "question": "Hồ Chí Minh về nước trực tiếp lãnh đạo phong trào cách mạng từ ngày, tháng, năm nào?",
-      "options": {
-        "A": "15-1-1941",
-        "B": "20-2-1940",
-        "C": "28-1-1941",
-        "D": "8-2-1841"
-      },
-      "answer": "C",
-      "explanation": "Sau 30 năm bôn ba tìm đường cứu nước, ngày 28 tháng 1 năm 1941, Nguyễn Ái Quốc vượt qua cột mốc 108 biên giới Việt – Trung trở về Pác Bó (Cao Bằng) để trực tiếp lãnh đạo phong trào cách mạng trong nước.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-111",
       "question": "Hồ Chí Minh thí điểm xây dựng Mặt trận Việt Minh đầu tiên ở tỉnh nào?",
       "options": {
@@ -1897,58 +1130,6 @@
       "answer": "B",
       "explanation": "Hai câu thơ mở đầu nổi tiếng này thuộc tác phẩm \"Lịch sử nước ta\" do Nguyễn Ái Quốc sáng tác bằng thể thơ lục bát vào cuối năm 1941. Tác phẩm nhằm khơi dậy tinh thần yêu nước, niềm tự hào dân tộc để cổ vũ cao trào giải phóng dân tộc.",
       "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
-    },
-    {
-      "id": "TTHCM-113",
-      "question": "Tháng 12/1944, Hồ Chí Minh triệu tập một số cán bộ về Pác Bó (Cao Bằng) để phổ biến chủ trương thành lập Quân giải phóng. Ai là người đã được Hồ Chí Minh chỉ định đảm nhiệm công tác này?",
-      "options": {
-        "A": "Vũ Anh",
-        "B": "Hoàng Văn Thái",
-        "C": "Võ Nguyên Giáp",
-        "D": "Phùng Chí Kiên"
-      },
-      "answer": "C",
-      "explanation": "Tháng 12/1944, Hồ Chí Minh ra Chỉ thị thành lập Đội Việt Nam Tuyên truyền Giải phóng quân (tiền thân của Quân đội nhân dân Việt Nam) và trực tiếp giao cho đồng chí Võ Nguyên Giáp phụ trách tổ chức thực hiện.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-114",
-      "question": "Đội Việt Nam tuyên truyền giải phóng quân được thành lập lúc nào?",
-      "options": {
-        "A": "20/12/1944",
-        "B": "22/12/1944",
-        "C": "30/12/1944",
-        "D": "15/5/1945"
-      },
-      "answer": "B",
-      "explanation": "Thực hiện chỉ thị của Hồ Chí Minh, ngày 22/12/1944, Đội Việt Nam Tuyên truyền Giải phóng quân – tiền thân của Quân đội nhân dân Việt Nam – chính thức được thành lập tại khu rừng Trần Hưng Đạo (Cao Bằng) do đồng chí Võ Nguyên Giáp chỉ huy.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-115",
-      "question": "“Dù phải đốt cháy cả dãy Trường Sơn cũng phải giành cho được độc lập” Câu nói đó của Hồ Chí Minh vào thời gian nào?",
-      "options": {
-        "A": "Tháng 5 – 1941",
-        "B": "Tháng 8 – 1945",
-        "C": "Tháng 9 – 1945",
-        "D": "Tháng 12 – 1946"
-      },
-      "answer": "B",
-      "explanation": "Tháng 8/1945, tại lán Nà Nưa (Tân Trào, Tuyên Quang), dù đang ốm nặng trước giờ Tổng khởi nghĩa, Hồ Chí Minh vẫn căn dặn đồng chí Võ Nguyên Giáp rằng dù phải đốt cháy cả dãy Trường Sơn cũng phải giành cho được độc lập.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-116",
-      "question": "Cuối tháng 7/1945, tại lán Nà Lừa, Hồ Chí Minh đã chỉ thị: “Lúc này thời cơ thuận lợi đã tới, dù hy sinh tới đâu, dù phải đốt cháy cả dãy Trường Sơn cũng phải cương quyết giành cho được độc lập”. Ai đã được Bác trực tiếp truyền đạt chỉ thị này?",
-      "options": {
-        "A": "Phạm Văn Đồng",
-        "B": "Đặng Văn Cáp",
-        "C": "Võ Nguyên Giáp",
-        "D": "Hoàng Quốc Việt"
-      },
-      "answer": "C",
-      "explanation": "Cuối tháng 7/1945 tại lán Nà Lừa (Tân Trào, Tuyên Quang), dù đang ốm nặng, Hồ Chí Minh đã trực tiếp căn dặn đồng chí Võ Nguyên Giáp quyết tâm chớp thời cơ Tổng khởi nghĩa giành độc lập dân tộc dù phải \"đốt cháy cả dãy Trường Sơn\".",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-117",
@@ -2144,32 +1325,6 @@
       "answer": "D",
       "explanation": "Luận điểm kinh điển về quy luật ra đời đặc thù của Đảng Cộng sản Việt Nam từ ba yếu tố (chủ nghĩa Mác - Lênin, phong trào công nhân và phong trào yêu nước) được Hồ Chí Minh viết trong bài “Ba mươi năm hoạt động của Đảng” (1960).",
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
-    },
-    {
-      "id": "TTHCM-132",
-      "question": "Ai soạn thảo “Chánh cương văn tắt”, “Sách lược văn tắt”, “Chương trình, Điều lệ tóm tắt” của Đảng?",
-      "options": {
-        "A": "Trịnh Đỉnh Cửu",
-        "B": "Trần Phú",
-        "C": "Lê Hồng Phong",
-        "D": "Nguyễn Ái Quốc"
-      },
-      "answer": "D",
-      "explanation": "Tại Hội nghị thành lập Đảng đầu năm 1930, Nguyễn Ái Quốc là người trực tiếp soạn thảo \"Chánh cương vắn tắt\", \"Sách lược vắn tắt\" và \"Chương trình, Điều lệ tóm tắt\" của Đảng. Các văn kiện này hợp thành Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-133",
-      "question": "Ai chủ trì hội nghị hợp nhất 3 tổ chức cộng sản của nước ta?",
-      "options": {
-        "A": "Trịnh Đỉnh Cửu",
-        "B": "Trần Phú",
-        "C": "Nguyễn Ái Quốc",
-        "D": "Lê Hồng Phong"
-      },
-      "answer": "C",
-      "explanation": "Đầu năm 1930, với tư cách phái viên Quốc tế Cộng sản, Nguyễn Ái Quốc đã chủ trì Hội nghị hợp nhất ba tổ chức cộng sản tại Hương Cảng (Trung Quốc), thống nhất thành lập Đảng Cộng sản Việt Nam.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-134",
@@ -3225,19 +2380,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-215",
-      "question": "Bài thơ sau của tác giả nào: “Gạo đem vào giã bao đau đớn/ Gạo giã xong rồi trắng tựa bong/ Sống ở trên đời người cũng vậy/ Gian nam rèn luyện ắt thành công”",
-      "options": {
-        "A": "Sóng Hồng",
-        "B": "Lê Đức Thọ",
-        "C": "Xuân Thủy",
-        "D": "Hồ Chí Minh"
-      },
-      "answer": "D",
-      "explanation": "Đây là bản dịch bài thơ chữ Hán “Nghe tiếng giã gạo” trích trong tập thơ “Nhật ký trong tù” do Hồ Chí Minh sáng tác trong thời gian bị chính quyền Tưởng Giới Thạch giam giữ ở Quảng Tây (1942–1943).",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-216",
       "question": "“Những tư tưởng của Người là hiện thân của những khát vọng của các dân tộc trong việc khẳng định bản sắc dân tộc của mình và tiêu biểu cho việc thúc đẩy sự hiểu biết lẫn nhau”. Ai đã nhận định về Bác Hồ như vậy?",
       "options": {
@@ -3249,19 +2391,6 @@
       "answer": "C",
       "explanation": "Năm 1987, tại khóa họp lần thứ 24, Tổ chức Giáo dục, Khoa học và Văn hóa của Liên Hợp Quốc (UNESCO) đã thông qua nghị quyết tôn vinh Chủ tịch Hồ Chí Minh là Anh hùng giải phóng dân tộc, Nhà văn hóa kiệt xuất với đánh giá nêu trên.",
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
-    },
-    {
-      "id": "TTHCM-217",
-      "question": "“Nước mất mà không biết là BẤT TRI, biết mà không chiến đấu cứu nước là BẤT TRUNG, chiến đấu mà không quên mình vì nước là BẤT DŨNG”. Ai nói với Nguyễn Tất Thành câu trên?",
-      "options": {
-        "A": "Nguyễn Sinh Sắc",
-        "B": "Thầy giáo Vương Thúc Quý",
-        "C": "Thầy giáo Hoàng Thông",
-        "D": "Thầy Lê Văn Miến"
-      },
-      "answer": "D",
-      "explanation": "Trong thời gian Nguyễn Tất Thành học tại Trường Quốc học Huế (1908–1909), thầy giáo Lê Văn Miến là người đã nói câu trên để thức tỉnh tinh thần yêu nước và trách nhiệm cứu nước của học trò trước vận mệnh dân tộc.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
       "id": "TTHCM-218",
@@ -3342,19 +2471,6 @@
       "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
     },
     {
-      "id": "TTHCM-224",
-      "question": "Các định nghĩa dưới đây, định nghĩa nào không phải của Hồ Chí Minh?",
-      "options": {
-        "A": "Chữ ‘người” theo nghĩa hẹp là gia đình, anh em, họ hàng, bạn bè",
-        "B": "Chữ “người” theo nghĩa rộng là đồng bào cả nước",
-        "C": "Rộng hơn nữa là cả loài người",
-        "D": "Là tổng hòa các mối quan hệ xã hội"
-      },
-      "answer": "D",
-      "explanation": "Định nghĩa con người \"trong tính hiện thực của nó là tổng hòa những quan hệ xã hội\" là luận điểm nổi tiếng của C. Mác (trong *Luận cương về Phơbách*), còn cách hiểu chữ \"người\" theo nghĩa hẹp, nghĩa rộng và cả loài người là quan niệm của Hồ Chí Minh.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-225",
       "question": "“Việc gì có lợi cho dân, ta phải hết sức làm, việc gì có hại cho dân, ta phải hết sức tránh”. Câu trên trích từ bài viết nào của Hồ Chí Minh?",
       "options": {
@@ -3366,71 +2482,6 @@
       "answer": "D",
       "explanation": "Lời căn dặn “Việc gì có lợi cho dân, ta phải hết sức làm, việc gì có hại cho dân, ta phải hết sức tránh” trích trong “Thư gửi Ủy ban nhân dân các kỳ, tỉnh, huyện và làng” ngày 17/10/1945 của Chủ tịch Hồ Chí Minh.",
       "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
-    },
-    {
-      "id": "TTHCM-226",
-      "question": "Nguyễn Ái Quốc làm giảng viên ở trường đại học Phương Đông vào thời gian nào?",
-      "options": {
-        "A": "1 – 4 – 1936",
-        "B": "1 – 4 – 1937",
-        "C": "1 – 4 – 1938",
-        "D": "1 – 4 – 1939"
-      },
-      "answer": "B",
-      "explanation": "Theo các tư liệu biên niên về thời gian hoạt động tại Liên Xô, sau quá trình học tập và nghiên cứu lý luận, Nguyễn Ái Quốc được phân công làm giảng viên tại Trường Đại học Phương Đông từ ngày 1/4/1937.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-227",
-      "question": "Số thẻ học viên của Nguyễn Ái Quốc ở trường quốc tế Lê-Nin?",
-      "options": {
-        "A": "371",
-        "B": "372",
-        "C": "373",
-        "D": "375"
-      },
-      "answer": "D",
-      "explanation": "Khi theo học tại Trường Quốc tế Lênin ở Mátxcơva (Liên Xô) giai đoạn 1934–1935 dưới bí danh Lin, Nguyễn Ái Quốc được nhà trường cấp thẻ học viên mang số hiệu 375.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-228",
-      "question": "Chiếc máy chữ mà Bác Hồ dùng suốt đời do ai tặng?",
-      "options": {
-        "A": "Báo nhân dân",
-        "B": "Báo thanh niên",
-        "C": "Báo tiếng nói của chúng ta",
-        "D": "Báo chính luận"
-      },
-      "answer": "C",
-      "explanation": "Chiếc máy chữ nhãn hiệu Hermes Baby mà Chủ tịch Hồ Chí Minh sử dụng suốt những năm kháng chiến và xây dựng đất nước là món quà do báo 'Tiếng nói của chúng ta' (Our Voice - cơ quan của Việt kiều tại Mỹ) gửi tặng Người năm 1946.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-229",
-      "question": "Nguyễn Ái Quốc lấy tên là Hồ Chí Minh vào thời gian nào?",
-      "options": {
-        "A": "13 – 8 – 1941",
-        "B": "13 – 8 – 1942",
-        "C": "13 – 8 – 1942",
-        "D": "13 – 8 – 1943"
-      },
-      "answer": "B",
-      "explanation": "Ngày 13/8/1942, khi chuẩn bị từ Cao Bằng sang Trung Quốc để liên lạc với lực lượng Đồng minh và cách mạng quốc tế, Nguyễn Ái Quốc bắt đầu sử dụng tên gọi mới là Hồ Chí Minh trên giấy tờ công tác, tên gọi gắn liền với lịch sử dân tộc từ đó về sau.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-230",
-      "question": "“Tôi viết thơ trong thời gian bị giam ở các nhà tù của Tưởng Giới Thạch tại Trung Quốc. Nếu tôi dùng tiếng Việt để viết, bọn cai ngục khi nhìn thấy một thứ chữ mà chúng không hiểu,chắc chắn chúng sẽ tịch thu mất. Do đó tôi phải viết bằng chữ Hán”. Bác Hồ đã giải thích như thế với ai về tập thơ “Nhật kí trong tù”",
-      "options": {
-        "A": "Nhà thơ Tố Hữu",
-        "B": "Đimitrova – nhà thơ Bulgari",
-        "C": "Phelit Pita Rodriget - Nhà thơ Cuba",
-        "D": "Ebtusenco – nhà thơ Xô Viết"
-      },
-      "answer": "C",
-      "explanation": "Trong cuộc trò chuyện với nhà thơ Cuba Félix Pita Rodríguez (Phê-lít Pi-ta Rô-đri-ghét), Chủ tịch Hồ Chí Minh đã giải thích lý do viết tập thơ Nhật ký trong tù bằng chữ Hán là để tránh bị cai ngục Tưởng Giới Thạch nghi ngờ, tịch thu.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-231",
@@ -3459,19 +2510,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-233",
-      "question": "“Tiến quân ca” của Văn Cao chính thức thành quốc ca vào thời gian nào?",
-      "options": {
-        "A": "2-9-1945",
-        "B": "2-9-1955",
-        "C": "2-9-1960",
-        "D": "2-9-1975"
-      },
-      "answer": "A",
-      "explanation": "Bài hát \"Tiến quân ca\" của nhạc sĩ Văn Cao được Chủ tịch Hồ Chí Minh chọn làm Quốc ca của nước Việt Nam Dân chủ Cộng hòa và chính thức vang lên trong Lễ Tuyên ngôn Độc lập ngày 2/9/1945 tại Quảng trường Ba Đình.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-234",
       "question": "Theo Hồ Chí Minh, một bài quốc ca phải đạt những tiêu chuẩn nào?",
       "options": {
@@ -3498,45 +2536,6 @@
       "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
     },
     {
-      "id": "TTHCM-236",
-      "question": "Bác Hồ giải thích màu cờ đỏ sao vàng của nước ta cho một ông già làm vườn người Pháp thế nào ?",
-      "options": {
-        "A": "Màu đỏ của máu, màu vàng của lúa chín",
-        "B": "Màu đỏ của lý tường cách mạng, màu vàng của da người",
-        "C": "Máu đỏ da vàng",
-        "D": "Màu đỏ của hoa đào miền Bắc, màu vàng của hoa mai miền Nam"
-      },
-      "answer": "D",
-      "explanation": "Trong chuyến thăm Pháp năm 1946, khi trò chuyện cùng một ông lão làm vườn người Pháp về quốc kỳ Việt Nam, Chủ tịch Hồ Chí Minh đã giải thích đầy hình ảnh và tình cảm dân tộc rằng đó là màu đỏ hoa đào miền Bắc và màu vàng hoa mai miền Nam.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-237",
-      "question": "Chiếc mũ vải của Bác Hồ được tặng năm 1927, đến thập kỉ 60 Bác vẫn còn dùng mỗi khi đi công tác. Nay chiếc mũ vẫn được đặt trong nhà sàn Bác Hồ. Ai đã tặng Bác chiếc mũ ấy?",
-      "options": {
-        "A": "Rôja Lúc Xăm Bua – nữ chiến sĩ cách mạng Quốc tế, người Đức",
-        "B": "Bà Vê ra người Nga – làm việc cùng Bác trong quốc tế Cộng sản",
-        "C": "Đặng Dĩnh Siêu – vợ cố thủ tướng Trung Quốc Chu Ân Lai",
-        "D": "Tống Khánh Linh – nguyên phó chủ tịch nước Cộng hoà Nhân dân Trung Hoa"
-      },
-      "answer": "D",
-      "explanation": "Chiếc mũ vải giản dị hiện lưu giữ tại Nhà sàn Bác Hồ là kỷ vật do bà Tống Khánh Linh (nguyên Phó Chủ tịch nước Cộng hòa Nhân dân Trung Hoa) tặng Nguyễn Ái Quốc năm 1927 và được Người trân trọng sử dụng suốt nhiều năm.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-238",
-      "question": "Ai từng hướng dẫn Nguyễn Ái Quốc viết báo bằng tiếng Pháp?",
-      "options": {
-        "A": "Phan Chu Trinh",
-        "B": "Phan Văn Trường",
-        "C": "Nguyễn Thế Truyền",
-        "D": "Sác-lon-ghe chủ bút tờ nhân đạo (cháu ngoại của C.MAX)"
-      },
-      "answer": "D",
-      "explanation": "Trong thời gian hoạt động tại Pháp, Nguyễn Ái Quốc được Giăng Lông-ghê (cháu ngoại của C. Mác, chủ bút tờ báo Dân chúng và cộng sự báo Nhân đạo) tận tình chỉ dẫn cách viết báo ngắn gọn, sắc sảo bằng tiếng Pháp.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-239",
       "question": "“Dân tộc ta, non song đất nước ta, đã sinh ra Hồ chủ tịch – người anh hùng dân tộc vĩ đại. Và chính Người đã làm rạng rỡ dân tộc ta, non song đất nước ta. Câu trên trích từ văn kiện nào?",
       "options": {
@@ -3547,19 +2546,6 @@
       },
       "answer": "C",
       "explanation": "Lời ngợi ca Chủ tịch Hồ Chí Minh là anh hùng dân tộc vĩ đại, người làm rạng rỡ dân tộc và non sông đất nước được trích từ Điếu văn của Ban Chấp hành Trung ương Đảng Lao động Việt Nam đọc tại Lễ truy điệu Người ngày 9/9/1969.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-240",
-      "question": "“Không! Chúng ta thà hy sinh tất cả chứ không chịu mất nước, không chịu làm nô lệ”. Lời đanh thép trên trích từ “Lời kêu gọi toàn quốc kháng chiến”. Tác phẩm này được viết vào thời gian nào?",
-      "options": {
-        "A": "17 – 12 – 1946",
-        "B": "18 – 12 – 1946",
-        "C": "19 – 12 – 1946",
-        "D": "20 – 12 – 1946"
-      },
-      "answer": "C",
-      "explanation": "Tối ngày 19 tháng 12 năm 1946, trước hành động gây hấn và dã tâm xâm lược trở lại của thực dân Pháp, Chủ tịch Hồ Chí Minh viết và ra Lời kêu gọi toàn quốc kháng chiến, hiệu triệu toàn dân đứng lên bảo vệ độc lập dân tộc.",
       "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
@@ -3574,32 +2560,6 @@
       "answer": "D",
       "explanation": "Ngày 17/7/1966, giữa lúc không quân Mỹ leo thang đánh phá ác liệt miền Bắc nước ta (kể cả Hà Nội và Hải Phòng), Chủ tịch Hồ Chí Minh ra Lời kêu gọi chống Mỹ cứu nước với chân lý bất hủ: “Không có gì quý hơn độc lập, tự do”.",
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-242",
-      "question": "Ai là tác giả bài thơ “ Vầng trăng Ba Đình”?",
-      "options": {
-        "A": "Nguyễn Đình Thi",
-        "B": "Lâm Thị Mỹ Dạ",
-        "C": "Viễn Phương",
-        "D": "Lê Thị Mây"
-      },
-      "answer": "C",
-      "explanation": "Bài thơ \"Vầng trăng Ba Đình\" viết về Chủ tịch Hồ Chí Minh và Quảng trường Ba Đình là sáng tác của nhà thơ Viễn Phương. Ông cũng là tác giả bài thơ \"Viếng lăng Bác\" nổi tiếng thể hiện tình cảm sâu nặng của nhân dân miền Nam với Người.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-243",
-      "question": "“Thực tiễn không có lý luận hướng dẫn thì thành thực tiễn mù quáng, dễ mắc bệnh chủ quan, duy ý chí. Lý luận mà không liên hệ với thực tiễn là lý luận suông”. Ai nói câu trên?",
-      "options": {
-        "A": "Mác",
-        "B": "Hồ Chí Minh",
-        "C": "Mao Trạch Đông",
-        "D": "Stalin"
-      },
-      "answer": "B",
-      "explanation": "Câu nói trên là luận điểm kinh điển của Chủ tịch Hồ Chí Minh về mối quan hệ biện chứng giữa lý luận và thực tiễn, phê phán cả bệnh kinh nghiệm mù quáng lẫn bệnh giáo điều, lý luận suông xa rời thực tiễn.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-244",
@@ -3667,19 +2627,6 @@
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
     },
     {
-      "id": "TTHCM-249",
-      "question": "“Ôi sáng xuân nay, xuân bốn mốt/ Một trời biên giới nắng hoa mơ/ Bác về! im lặng con chim hót/ Thánh thót bờ lau. Vui ngẩn ngơ”. Ai là tác giả của đoạn thơ trên đây?",
-      "options": {
-        "A": "Tế Hanh",
-        "B": "Huy Cận",
-        "C": "Chế Lan Viên",
-        "D": "Tố Hữu"
-      },
-      "answer": "D",
-      "explanation": "Bốn câu thơ miêu tả sự kiện Nguyễn Ái Quốc trở về Tổ quốc đầu xuân năm 1941 (\"Ôi sáng xuân nay, xuân bốn mốt... Bác về!\") được trích từ tác phẩm trường ca \"Theo chân Bác\" của nhà thơ cách mạng Tố Hữu.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-250",
       "question": "Tư tưởng chính trị cốt lõi trong Tuyên ngôn độc lập của Hồ Chí Minh là vấn đề gì?",
       "options": {
@@ -3745,32 +2692,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-255",
-      "question": "Những cá nhân có thành tích xuất sắc thường được Bác Hồ tặng phần thưởng hiện vật mang hình ảnh Người. Đó là phần thưởng gì?",
-      "options": {
-        "A": "Huân chương",
-        "B": "Huy chương",
-        "C": "Giấy khen",
-        "D": "Huy hiệu Bác Hồ"
-      },
-      "answer": "D",
-      "explanation": "“Huy hiệu Bác Hồ” là phần thưởng hiện vật mang chân dung Chủ tịch Hồ Chí Minh, thường được Người trực tiếp gửi tặng nhằm biểu dương, khích lệ kịp thời các cá nhân lập thành tích xuất sắc trong chiến đấu, lao động và học tập.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-256",
-      "question": "Ai là người phát động phong trào “người tốt việc tốt”?",
-      "options": {
-        "A": "Tôn Đức Thắng",
-        "B": "Nguyễn Lương Bằng",
-        "C": "Phạm Văn Đồng",
-        "D": "Hồ Chí Minh"
-      },
-      "answer": "D",
-      "explanation": "Từ năm 1968, Chủ tịch Hồ Chí Minh đã trực tiếp quan tâm, chỉ đạo biên soạn tủ sách và phát động phong trào thi đua \"Người tốt, việc tốt\" nhằm biểu dương, nhân rộng những tấm gương đạo đức bình dị mà cao đẹp trong toàn dân.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-257",
       "question": "Vì sao Bác Hồ hoãn ngày nhận huân chương cao quý nhất mà nhà nước ta trao tặng?",
       "options": {
@@ -3782,45 +2703,6 @@
       "answer": "C",
       "explanation": "Năm 1963, khi Quốc hội khóa II quyết định trao tặng Huân chương Sao Vàng, Chủ tịch Hồ Chí Minh xin tạm hoãn vì muốn chờ đến ngày nước nhà thống nhất, đồng bào miền Nam trực tiếp trao phần thưởng cao quý đó cho Người.",
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
-    },
-    {
-      "id": "TTHCM-258",
-      "question": "Hồ Chí Minh ký sắc lệnh lấy ngày nào làm “ Ngày thương binh liệt sỹ”?",
-      "options": {
-        "A": "21 – 7 – 1947",
-        "B": "22 – 7 – 1947",
-        "C": "25 – 7 – 947",
-        "D": "27 – 7 – 1947"
-      },
-      "answer": "D",
-      "explanation": "Tháng 7/1947, theo chỉ thị của Chủ tịch Hồ Chí Minh và Chính phủ, Hội nghị tại Đại Từ (Thái Nguyên) đã quyết định chọn ngày 27/7/1947 làm 'Ngày Thương binh toàn quốc' (sau này là Ngày Thương binh - Liệt sĩ) để tri ân người có công.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-259",
-      "question": "Chiến dịch kết thúc cuộc kháng chiến chống Mỹ của nhân nhân ta mang tên ai?",
-      "options": {
-        "A": "Quang Trung",
-        "B": "Trần Hưng Đạo",
-        "C": "Lê Lợi",
-        "D": "Hồ Chí Minh"
-      },
-      "answer": "D",
-      "explanation": "Chiến dịch tiến công chiến lược giải phóng Sài Gòn – Gia Định tháng 4/1975, kết thúc thắng lợi hoàn toàn cuộc kháng chiến chống Mỹ, cứu nước và thống nhất đất nước, đã được Bộ Chính trị quyết định đặt tên là Chiến dịch Hồ Chí Minh.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-260",
-      "question": "Khi học ở trường quốc học Huế, Nguyễn Tất Thành đã đọc sách của các nhà tư tưởng tiến bộ người Pháp. Họ là ai?",
-      "options": {
-        "A": "Vôn-te",
-        "B": "Rút-xô",
-        "C": "Mon-tex-ki-xơ",
-        "D": "Cả 3 người trên"
-      },
-      "answer": "D",
-      "explanation": "Trong thời gian học tập tại Trường Quốc học Huế và quá trình tự nghiên cứu, Nguyễn Tất Thành đã sớm tiếp cận các tác phẩm của ba nhà tư tưởng Khai sáng Pháp tiêu biểu là Vôn-te (Voltaire), Rút-xô (Rousseau) và Mông-te-xki-ơ (Montesquieu).",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-261",
@@ -3849,19 +2731,6 @@
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
     },
     {
-      "id": "TTHCM-263",
-      "question": "Hồ Chí Minh nói: “Tôi chỉ có 1 ham muốn, ham muốn tột bậc, là làm sao cho nước ta được hoàn toàn độc lập, dân ta hoàn toàn tự do, đồng bào ta ai cũng có cơm ăn áo mặc, ai cũng được học hành” vào ngày tháng năm nào?",
-      "options": {
-        "A": "21/11/1946",
-        "B": "19/5/1954",
-        "C": "19/5/1960",
-        "D": "19/5/1969"
-      },
-      "answer": "A",
-      "explanation": "Lời bộc bạch nổi tiếng về \"ham muốn tột bậc\" được Chủ tịch Hồ Chí Minh trả lời các nhà báo nước ngoài vào ngày 21/1/1946 (trong bộ đề ghi 21/11/1946), thể hiện lý tưởng suốt đời vì độc lập, tự do và hạnh phúc của nhân dân.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-264",
       "question": "“Đồng bào Nam Bộ là dân nước Việt Nam, là máu thịt của Việt Nam. Sông có thể cạn, núi có thể mòn nhưng chân lý ấy không bao giờ thay đổi. Câu nói này của Hồ Chí Minh được trích ra từ văn kiện nào?",
       "options": {
@@ -3873,58 +2742,6 @@
       "answer": "B",
       "explanation": "Chân lý bất hủ khẳng định Nam Bộ là máu thịt không thể tách rời của Tổ quốc Việt Nam được Chủ tịch Hồ Chí Minh viết trong bức *Thư gửi đồng bào Nam Bộ* ngày 31/5/1946 trước khi Người lên đường sang Pháp đàm phán.",
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-265",
-      "question": "Hồ Chí Minh khẳng định: “Nay tuy châu chấu đấu voi/ Nhưng mai voi sẽ bị lòi ruột ra”. Điều khẳng định trên xuất hiện ở thời gian nào trong quá trình kháng chiến chống Pháp?",
-      "options": {
-        "A": "2/1951",
-        "B": "4/1953",
-        "C": "4/1952",
-        "D": "1/1954"
-      },
-      "answer": "A",
-      "explanation": "Hai câu thơ “Nay tuy châu chấu đấu voi / Nhưng mai voi sẽ bị lòi ruột ra” được Hồ Chí Minh nêu tại Đại hội đại biểu toàn quốc lần thứ II của Đảng vào tháng 2/1951, khẳng định niềm tin tất thắng trong kháng chiến chống Pháp.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-266",
-      "question": "Khi trao nhiệm vụ cho một vị tướng, ngày 1/1/1954, Hồ Chí Minh nói: “Trao cho chú toàn quyền quyết định, trận này quan trọng, phải đánh cho thắng. Chắc thắng mới đánh, không chắc thắng không đánh”. Vị tướng được trao nhiệm vụ đó là:",
-      "options": {
-        "A": "Nguyễn Chí Thanh",
-        "B": "Trần Văn Quang",
-        "C": "Võ Nguyên Giáp",
-        "D": "Nguyễn Sơn"
-      },
-      "answer": "C",
-      "explanation": "Ngày 1/1/1954, trước giờ Đại tướng Võ Nguyên Giáp lên đường chỉ huy Chiến dịch Điện Biên Phủ, Chủ tịch Hồ Chí Minh đã tin tưởng trao toàn quyền quyết định tại mặt trận kèm phương châm chiến lược \"chắc thắng mới đánh\".",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-267",
-      "question": "Hồ Chí Minh nói: “Trao cho chú toàn quyền quyết định , trận này quan trọng, phải đánh cho thắng. Chắc thắng mới đánh, không chắc thắng không đánh”. Trận đánh đó là chiến dịch nào?",
-      "options": {
-        "A": "Biên Giới",
-        "B": "Tây Bắc",
-        "C": "Thượng Lào",
-        "D": "Điện Biên Phủ"
-      },
-      "answer": "D",
-      "explanation": "Đây là lời căn dặn nổi tiếng của Chủ tịch Hồ Chí Minh giao toàn quyền cho Đại tướng Võ Nguyên Giáp trước khi lên đường chỉ huy Chiến dịch Điện Biên Phủ (1954), đặt cơ sở cho quyết định chuyển sang phương châm đánh chắc, tiến chắc.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-268",
-      "question": "Bác Hồ nói : “Ngày xưa các vua Hùng đã có công dựng nước, ngày nay Bác cháu ta phải cùng nhau giữ lấy nước”. Bác Hồ nói câu trên ở đâu?",
-      "options": {
-        "A": "Tân Trào",
-        "B": "Hà Nội",
-        "C": "Cổ Loa",
-        "D": "Đền Hùng"
-      },
-      "answer": "D",
-      "explanation": "Ngày 19/9/1954, tại Đền Giếng thuộc khu di tích lịch sử Đền Hùng (Phú Thọ), Chủ tịch Hồ Chí Minh đã nói chuyện với cán bộ, chiến sĩ Đại đoàn Quân tiên phong câu nói nổi tiếng về công lao dựng nước của các vua Hùng và nhiệm vụ giữ nước hôm nay.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-269",
@@ -4096,19 +2913,6 @@
       "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
-      "id": "TTHCM-282",
-      "question": "Chọn cụm từ điền vào dấu (...). Tháng 7 năm 1920, Hồ Chí Minh đọc.... của V.I. Lênin.",
-      "options": {
-        "A": "Tác phẩm “Làm gì”",
-        "B": "Sơ thảo lần thứ nhất luận cương về các vấn đề dân tộc",
-        "C": "Sơ thảo lần thứ nhất luận cương về các vấn đề dân tộc và các vấn đề thuộc địa",
-        "D": "Tác phẩm “Nhà nước và cách mạng”"
-      },
-      "answer": "C",
-      "explanation": "Tháng 7/1920, tại Paris, Hồ Chí Minh đã đọc \"Sơ thảo lần thứ nhất luận cương về các vấn đề dân tộc và các vấn đề thuộc địa\" của V.I. Lênin đăng trên báo Nhân Đạo. Tác phẩm giúp Người tìm thấy con đường cứu nước đúng đắn là cách mạng vô sản.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-283",
       "question": "Hồ Chí Minh được UNESCO ra Nghị quyết công nhận là anh hùng giải phóng dân tộc Việt Nam và danh nhân văn hóa kiệt xuất vào năm nào?",
       "options": {
@@ -4200,19 +3004,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-290",
-      "question": "Điều mong muốn cuối cùng của HCM được nêu lên trong Di chúc là gì ?",
-      "options": {
-        "A": "Xây dựng một nước VN giàu mạnh",
-        "B": "Làm cho mọi người dân hạnh phúc",
-        "C": "Xây dựng một nước VN hòa bình thống nhất, độc lập dân chủ giàu mạnh và góp phần xứng đáng vào sự nghiệp cách mạng thế giới",
-        "D": "Làm cho dân giàu nước mạnh."
-      },
-      "answer": "C",
-      "explanation": "Trong phần cuối Di chúc (1969), Chủ tịch Hồ Chí Minh căn dặn điều mong muốn cuối cùng là toàn Đảng, toàn dân đoàn kết phấn đấu xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ và giàu mạnh, góp phần xứng đáng vào cách mạng thế giới.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-291",
       "question": "Sức mạnh dân tộc bao gồm những yếu tố chủ yếu nào?",
       "options": {
@@ -4302,19 +3093,6 @@
       "answer": "B",
       "explanation": "Trong tác phẩm Sửa đổi lối làm việc (1947), Hồ Chí Minh khẳng định người cách mạng phải có đạo đức vì đạo đức là nền tảng, là cái gốc quyết định năng lực lãnh đạo và sức chiến đấu của người cách mạng.",
       "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
-    },
-    {
-      "id": "TTHCM-298",
-      "question": "Tìm một phương án sai trong đoạn sau đây: “Trong 10 năm đầu (1911 – 1920) của quá trình bôn ba tìm đường cứu nước, Nguyễn Ái Quốc đã:",
-      "options": {
-        "A": "Vượt qua 3 đại dương, 4 châu lục",
-        "B": "Đến khoảng gần 30 nước",
-        "C": "Sống, làm thuê và tự học tại các nước Mỹ, Anh, Pháp",
-        "D": "Đến Matxcova dự hội nghị Quốc tế nông dân"
-      },
-      "answer": "D",
-      "explanation": "Sự kiện Nguyễn Ái Quốc đến Mátxcơva (Liên Xô) dự Đại hội Quốc tế Nông dân diễn ra vào năm 1923 (giai đoạn 1921–1930), không thuộc khoảng thời gian 10 năm đầu bôn ba tìm đường cứu nước (1911–1920), nên D là phương án sai.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
       "id": "TTHCM-299",
@@ -4746,19 +3524,6 @@
       "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
     },
     {
-      "id": "TTHCM-332",
-      "question": "“Non sông Việt Nam có trở lên tươi đẹp hay không, dân tộc Việt Nam có bước tới đài vinh quang để sánh vai với các cường quốc năm châu được hay không chính là nhờ một phần lớn ở công học tập của các em”. Hồ Chí Minh viết đoạn văn này nhân dịp:",
-      "options": {
-        "A": "Khai giảng năm học đầu tiên của nước VNDCCH",
-        "B": "Đêm trung thu đầu tiên của nước VNDCCH",
-        "C": "Ngày khai trường đầu tiên của nước VNDCCH",
-        "D": "Phát động chống nạn thất học"
-      },
-      "answer": "C",
-      "explanation": "Đoạn văn trích từ bức \"Thư gửi các học sinh\" của Chủ tịch Hồ Chí Minh viết vào tháng 9/1945 nhân ngày khai trường đầu tiên của nước Việt Nam Dân chủ Cộng hòa. Bức thư gửi gắm kỳ vọng lớn lao vào thế hệ học sinh trong công cuộc dựng xây đất nước độc lập.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-333",
       "question": "“Trung với Đảng, hiếu với dân, nhiệm vụ nào cũng hoàn thành, khó khăn nào cũng vượt qua, kẻ thù nào cũng đánh thắng”, nội dung này được Hồ Chí Minh nói với lực lượng nào?",
       "options": {
@@ -5097,19 +3862,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-359",
-      "question": "Nghị quyết số 24C/18.65 về Kỷ niệm 100 năm Ngày sinh của Chủ tịch Hồ Chí Minh của UNESCO đã ghi nhận Chủ tịch Hồ Chí Minh là:",
-      "options": {
-        "A": "\"Anh hùng giải phóng dân tộc và nhà văn hoá kiệt xuất của Việt Nam\".",
-        "B": "\"Anh hùng giải phóng dân tộc và nhà văn hoá kiệt xuất của thế giới\".",
-        "C": "\"Anh hùng giải phóng dân tộc và nhà văn hoá của Việt Nam\".",
-        "D": "\"Anh hùng giải phóng dân tộc và nhà văn hoá của thế giới\"."
-      },
-      "answer": "A",
-      "explanation": "Tại khóa họp lần thứ 24 năm 1987, Tổ chức Giáo dục, Khoa học và Văn hóa của Liên hợp quốc (UNESCO) đã thông qua Nghị quyết số 24C/18.65 ghi nhận và tôn vinh Chủ tịch Hồ Chí Minh là \"Anh hùng giải phóng dân tộc và nhà văn hóa kiệt xuất của Việt Nam\".",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-360",
       "question": "Ý nghĩa của việc học tập môn học Tư tưởng Hồ Chí Minh là:",
       "options": {
@@ -5214,45 +3966,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-368",
-      "question": "“Đuổi hổ cửa trước, rước beo cửa sau” là nhận xét của Hồ Chí Minh về chủ trương cứu nước của nhà yêu nước nào?",
-      "options": {
-        "A": "Phan Bội Châu.",
-        "B": "Phan Chu Trinh.",
-        "C": "Hoàng Hoa Thám.",
-        "D": "Nguyễn Thái Học."
-      },
-      "answer": "A",
-      "explanation": "Hồ Chí Minh nhận xét chủ trương dựa vào Nhật Bản để đánh Pháp của cụ Phan Bội Châu chẳng khác nào 'đuổi hổ cửa trước, rước beo cửa sau', qua đó chỉ ra hạn chế khi cầu viện ngoại bang của các bậc tiền bối yêu nước đầu thế kỷ XX.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-369",
-      "question": "“Mang nặng cốt cách phong kiến” là nhận xét của Hồ Chí Minh về chủ trương cứu nước của nhà yêu nước nào?",
-      "options": {
-        "A": "Hoàng Hoa Thám.",
-        "B": "Phan Chu Trinh.",
-        "C": "Phan Bội Châu.",
-        "D": "Nguyễn Thái Học."
-      },
-      "answer": "A",
-      "explanation": "Khi nhận xét về con đường cứu nước của các bậc tiền bối yêu nước đầu thế kỷ XX, Hồ Chí Minh đánh giá cuộc khởi nghĩa nông dân Yên Thế do Hoàng Hoa Thám lãnh đạo tuy rất kiên cường nhưng đường lối vẫn \"mang nặng cốt cách phong kiến\".",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-370",
-      "question": "Hồ Chí Minh đã tiếp xúc với “Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa” của Lênin năm nào?",
-      "options": {
-        "A": "Năm 1920.",
-        "B": "Năm 1919.",
-        "C": "Năm 1918.",
-        "D": "Năm 1917."
-      },
-      "answer": "A",
-      "explanation": "Tháng 7 năm 1920, khi đọc Sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của V.I. Lênin đăng trên báo Nhân đạo, Hồ Chí Minh đã tìm thấy con đường cứu nước đúng đắn cho dân tộc.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-371",
       "question": "Các bài giảng của Hồ Chí Minh tại các lớp huấn luyện cán bộ được Bộ tuyên truyền của Hội Liên hiệp các dân tộc bị áp bức tập hợp lại và xuất bản thành tác phẩm gì?",
       "options": {
@@ -5277,32 +3990,6 @@
       "answer": "D",
       "explanation": "Đối với sự phát triển của cách mạng thế giới, tư tưởng Hồ Chí Minh vừa phản ánh khát vọng độc lập, tự do của thời đại, vừa tìm ra giải pháp giải phóng các nước thuộc địa và cổ vũ các dân tộc đấu tranh vì mục tiêu cao cả. Cả ba giá trị này khẳng định tầm vóc quốc tế của tư tưởng Người.",
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-373",
-      "question": "Hồ Chí Minh thành lập “Hội Liên hiệp các dân tộc bị áp bức” năm nào? Tại đâu?",
-      "options": {
-        "A": "Năm 1925, tại Quảng Châu (Trung Quốc).",
-        "B": "Năm 1923, tại Mátxcơva (Liên Xô)",
-        "C": "Năm 1926, tại Xiêm (Thái Lan).",
-        "D": "Năm 1920, tại Paris (Pháp)."
-      },
-      "answer": "A",
-      "explanation": "Tháng 7/1925, tại Quảng Châu (Trung Quốc), Nguyễn Ái Quốc cùng các nhà cách mạng châu Á sáng lập Hội Liên hiệp các dân tộc bị áp bức ở Á Đông nhằm liên kết phong trào đấu tranh chống chủ nghĩa thực dân đế quốc.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-374",
-      "question": "Hồ Chí Minh đã thành lập \"Hội Việt Nam Thanh niên Cách mạng\" năm nào? Tại đâu?",
-      "options": {
-        "A": "Năm 1925, tại Quảng Châu (Trung Quốc)",
-        "B": "Năm 1923, tại Mátxcơva (Liên Xô).",
-        "C": "Năm 1924, tại Hương Cảng (Trung Quốc)",
-        "D": "Năm 1920, tại Paris (Pháp)."
-      },
-      "answer": "A",
-      "explanation": "Tháng 6/1925, Nguyễn Ái Quốc đã thành lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu (Trung Quốc), mở các lớp huấn luyện chính trị và xuất bản báo *Thanh Niên* để chuẩn bị về chính trị, tư tưởng và tổ chức cho việc thành lập Đảng.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
       "id": "TTHCM-375",
@@ -5396,45 +4083,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-382",
-      "question": "Hồ Chí Minh ra nước ngoài tìm đường cứu nước vào thời gian nào? Tại đâu?",
-      "options": {
-        "A": "Ngày 5/6/1911, tại Bến cảng Nhà Rồng.",
-        "B": "Ngày 15/6/1911, tại Bến cảng Nhà Rồng.",
-        "C": "Ngày 25/6/1911, tại Bến cảng Nhà Rồng.",
-        "D": "Ngày 6/5/1911, tại Bến cảng Nhà Rồng."
-      },
-      "answer": "A",
-      "explanation": "Ngày 5/6/1911, tại Bến cảng Nhà Rồng (Sài Gòn), người thanh niên Nguyễn Tất Thành lên tàu Amiral Latouche-Tréville ra đi tìm đường cứu nước. Sự kiện lịch sử này mở đầu hành trình tìm ra con đường giải phóng dân tộc theo khuynh hướng vô sản.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-383",
-      "question": "Câu nói: “Quan trường thị nô lệ trung chi nô lệ, hựu nô lệ” là của ai?",
-      "options": {
-        "A": "Nguyễn Sinh Sắc.",
-        "B": "Phan Châu Trinh.",
-        "C": "Phan Bội Châu.",
-        "D": "Vương Thúc Qúy."
-      },
-      "answer": "A",
-      "explanation": "Câu nói \"Quan trường thị nô lệ trung chi nô lệ, hựu nô lệ\" (chốn quan trường là nô lệ trong những người nô lệ, lại càng nô lệ hơn) là lời phê phán chế độ phong kiến tay sai của cụ Nguyễn Sinh Sắc, thân phụ Hồ Chí Minh.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-384",
-      "question": "Sau những năm tháng bôn ba tìm đường cứu nước, Hồ Chí Minh đã trở về Việt Nam vào thời gian nào? Tại đâu?",
-      "options": {
-        "A": "Ngày 28/01/1941, tại Cao Bằng.",
-        "B": "Ngày 02/9/1945, tại Bắc Kạn.",
-        "C": "Ngày 06/6/1931, tại Thái Nguyên.",
-        "D": "Ngày 08/3/1943, tại Tuyên Quang."
-      },
-      "answer": "A",
-      "explanation": "Sau 30 năm bôn ba tìm đường cứu nước, ngày 28/01/1941, Nguyễn Ái Quốc vượt qua cột mốc 108 biên giới Việt – Trung về đến Pác Bó (Hà Quảng, Cao Bằng) để trực tiếp lãnh đạo phong trào cách mạng giải phóng dân tộc.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-385",
       "question": "Tác phẩm nào sau đây của Hồ Chí Minh xuất bản vào năm 1925?",
       "options": {
@@ -5459,19 +4107,6 @@
       "answer": "A",
       "explanation": "Tác phẩm \"Đường cách mệnh\" tập hợp các bài giảng lý luận cách mạng của Nguyễn Ái Quốc tại Quảng Châu (1925–1927), được xuất bản thành sách vào năm 1927 nhằm trang bị đường lối, phương pháp cách mạng cho thế hệ cán bộ đầu tiên.",
       "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
-    },
-    {
-      "id": "TTHCM-387",
-      "question": "Hồ Chí Minh dạy học ở trường Dục Thanh thời gian nào?",
-      "options": {
-        "A": "Từ 9/1910 đến 2/1911.",
-        "B": "Từ 9/1910 đến 5/1911.",
-        "C": "Từ 9/1910 đến 4/1911.",
-        "D": "Từ 9/1908 đến 9/1909."
-      },
-      "answer": "A",
-      "explanation": "Trên hành trình vào Nam tìm đường cứu nước, Nguyễn Tất Thành dừng chân tại Phan Thiết và giảng dạy tại Trường Dục Thanh từ tháng 9/1910 đến tháng 2/1911 trước khi vào Sài Gòn.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
       "id": "TTHCM-388",
@@ -5500,19 +4135,6 @@
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
     },
     {
-      "id": "TTHCM-390",
-      "question": "Hồ Chí Minh đã tham dự cuộc biểu tình chống thuế của nông dân tỉnh Thừa Thiên vào thời gian nào?",
-      "options": {
-        "A": "Tháng 5/1908.",
-        "B": "Tháng 5/1906.",
-        "C": "Tháng 5/1905.",
-        "D": "Tháng 5/1911."
-      },
-      "answer": "A",
-      "explanation": "Tháng 5 năm 1908, khi đang theo học tại Trường Quốc học Huế, Nguyễn Tất Thành đã trực tiếp tham gia cuộc biểu tình chống sưu thuế của nông dân tỉnh Thừa Thiên và làm thông dịch viên chuyển yêu sách của đồng bào tới viên Khâm sứ Pháp.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-391",
       "question": "Hồ Chí Minh ủng hộ phái tả trong Đảng Xã hội Pháp gia nhập Quốc tế III và trở thành một trong những người sáng lập Đảng Cộng sản Pháp, đồng thời là người đảng viên cộng sản đầu tiên của Việt Nam năm nào?",
       "options": {
@@ -5537,32 +4159,6 @@
       "answer": "D",
       "explanation": "Nhận định trên là của Paul Arnoux, Trưởng Ban Đông Dương thuộc Sở Mật thám Pháp, khi theo dõi hoạt động cách mạng của Nguyễn Ái Quốc tại Pháp. Lời đánh giá từ chính cơ quan mật thám thực dân đã cho thấy tầm ảnh hưởng và mối đe dọa lớn của Người đối với chế độ thực dân.",
       "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
-    },
-    {
-      "id": "TTHCM-393",
-      "question": "Ai là người có công lớn giúp Hồ Chí Minh thoát ra khỏi nhà tù của thực dân Anh ở Hồng Kông (1931 - 1933)?",
-      "options": {
-        "A": "Luật sư Francis Henry Loseby.",
-        "B": "Tống Khánh Linh.",
-        "C": "Thống đốc Hồng Kông William Peel.",
-        "D": "Tổ chức Cứu tế Đỏ quốc tế (Quốc tế Cộng sản)."
-      },
-      "answer": "A",
-      "explanation": "Trong vụ án Tống Văn Sơ tại Hồng Kông (1931–1933), luật sư người Anh Francis Henry Loseby đã tận tình bào chữa, giúp Nguyễn Ái Quốc thoát khỏi nguy cơ bị thực dân Anh trao trả cho thực dân Pháp và rời Hồng Kông an toàn.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-394",
-      "question": "“Di chúc” của Hồ Chí Minh bắt đầu được viết vào thời gian nào?",
-      "options": {
-        "A": "10/4/1965.",
-        "B": "15/5/1969.",
-        "C": "20/6/1969.",
-        "D": "10/5/1965."
-      },
-      "answer": "D",
-      "explanation": "Chủ tịch Hồ Chí Minh đặt bút viết những dòng đầu tiên của bản *Di chúc* lịch sử (với tiêu đề \"Tuyệt đối bí mật\") vào ngày 10/5/1965, và Người tiếp tục xem xét, chỉnh sửa, bổ sung vào dịp tháng 5 hằng năm cho đến năm 1969.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-395",
@@ -5643,19 +4239,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-401",
-      "question": "“Chúng ta cách mệnh thì cũng phải liên lạc tất cả những đảng cách mệnh trong thế giới để chống lại tư bản và đế quốc chủ nghĩa”. Luận điểm đó được Hồ Chí Minh viết trong tác phẩm nào?",
-      "options": {
-        "A": "Sách lược vắn tắt của Đảng.",
-        "B": "Chương trình tóm tắt của Đảng.",
-        "C": "Đường cách mệnh.",
-        "D": "Chánh cương vắn tắt của Đảng."
-      },
-      "answer": "C",
-      "explanation": "Luận điểm nhấn mạnh cách mạng Việt Nam phải liên lạc với tất cả các đảng cách mạng trên thế giới để chống lại chủ nghĩa tư bản và đế quốc được Nguyễn Ái Quốc viết trong tác phẩm “Đường cách mệnh” xuất bản năm 1927.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-402",
       "question": "Chủ trương “làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản” được ghi nhận trong văn kiện nào của Hồ Chí Minh?",
       "options": {
@@ -5706,19 +4289,6 @@
       "answer": "C",
       "explanation": "Trong “Thư kêu gọi tổng khởi nghĩa” tháng 8/1945, Hồ Chí Minh hiệu triệu toàn dân đứng lên chớp thời cơ ngàn năm có một với câu nói nổi tiếng: “Toàn quốc đồng bào hãy đứng dậy đem sức ta mà tự giải phóng cho ta”.",
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-406",
-      "question": "Điều mong muốn cuối cùng của Hồ Chí Minh được nêu trong Di chúc là gì?",
-      "options": {
-        "A": "Xây dựng một nước Việt Nam độc lập, tự do, hạnh phúc.",
-        "B": "Xây dựng một nước Việt Nam giàu mạnh, sánh vai với các cường quốc năm châu.",
-        "C": "Xây dựng một nước Việt Nam hoà bình, thống nhất, độc lập, dân chủ và giàu mạnh, và góp phần xứng đáng vào sự nghiệp cách mạng thế giới.",
-        "D": "Xây dựng một nước Việt Nam dân giàu, nước mạnh, dân chủ, công bằng, văn minh."
-      },
-      "answer": "C",
-      "explanation": "Trong phần kết bản Di chúc (1965–1969), Chủ tịch Hồ Chí Minh bày tỏ tâm nguyện cuối cùng là toàn Đảng, toàn dân đoàn kết xây dựng một nước Việt Nam hòa bình, thống nhất, độc lập, dân chủ, giàu mạnh và góp phần xứng đáng vào cách mạng thế giới.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-407",
@@ -6761,19 +5331,6 @@
       "topic": "Chương 4: Tư tưởng Hồ Chí Minh về Đảng Cộng sản Việt Nam và Nhà nước của nhân dân, do nhân dân, vì nhân dân"
     },
     {
-      "id": "TTHCM-487",
-      "question": "Điền vào chỗ trống trong câu nói sau của Hồ Chí Minh: \"Làm sao cách mệnh rồi thì quyền trao cho…. chớ để trong tay một bọn ít người\"?",
-      "options": {
-        "A": "Dân chúng số nhiều.",
-        "B": "Giai cấp tư sản dân tộc.",
-        "C": "Giai cấp công nhân.",
-        "D": "Giai cấp nông dân."
-      },
-      "answer": "D",
-      "explanation": "Đáp án của bộ đề đánh dấu phương án D (Giai cấp nông dân); về mặt văn bản học, nguyên văn câu trích trong tác phẩm Đường Kách Mệnh (1927) của Nguyễn Ái Quốc là “quyền giao cho dân chúng số nhiều, chớ để trong tay một bọn ít người” (phương án A).",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-488",
       "question": "Hồ Chí Minh ký sắc lệnh ấn định phạt tội đưa và nhận hối lộ mấy năm tù?",
       "options": {
@@ -7032,19 +5589,6 @@
       "answer": "A",
       "explanation": "Tháng 9/1955, tại Đại hội Mặt trận dân tộc thống nhất toàn quốc họp ở Hà Nội, Mặt trận Tổ quốc Việt Nam được thành lập nhằm tăng cường khối đại đoàn kết xây dựng miền Bắc và đấu tranh thống nhất đất nước.",
       "topic": "Chương 5: Tư tưởng Hồ Chí Minh về đại đoàn kết toàn dân tộc và đoàn kết quốc tế"
-    },
-    {
-      "id": "TTHCM-508",
-      "question": "Đánh giá sau đây của ai về vai trò và những cống hiến của Hồ Chí Minh cho cách mạng thế giới: “Bất cứ nơi nào chiến đấu cho độc lập tự do, ở đó có Hồ Chí Minh và ngọn cờ Hồ Chí Minh bay cao. Bất cứ ở đâu chiến đấu cho hòa bình và công lý, ở đó có Hồ Chí Minh và ngọn cờ Hồ Chí Minh bay cao. Ở bất cứ đâu nhân dân chiến đấu cho một thế giới mới, chống lại đói nghèo, ở đó có Hồ Chí Minh và ngọn cờ Hồ Chí Minh bay cao”.",
-      "options": {
-        "A": "G. Niêrêrê - Tổng thống nước Cộng hòa thống nhất Tandania.",
-        "B": "R. Chanđra - Nguyên Chủ tịch Hội đồng Hòa bình thế giới.",
-        "C": "H. Bumêđiên - Chủ tịch Hội đồng Bộ trưởng nước Cộng hòa Angiêri.",
-        "D": "X. Agienđê - Nguyên Tổng thống nước Cộng hòa Chilê."
-      },
-      "answer": "B",
-      "explanation": "Lời ca ngợi sâu sắc về tầm ảnh hưởng quốc tế của Hồ Chí Minh đối với phong trào giải phóng dân tộc, hòa bình và công lý thế giới là phát biểu của ông Rômét Chanđra (Romesh Chandra), nguyên Chủ tịch Hội đồng Hòa bình Thế giới.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-509",
@@ -8100,19 +6644,6 @@
       "topic": "Chương 6: Tư tưởng Hồ Chí Minh về văn hóa, đạo đức, con người"
     },
     {
-      "id": "TTHCM-590",
-      "question": "Câu nói: \"Con đường của thanh niên chỉ có thể là con đường cách mạng\" là của ai?",
-      "options": {
-        "A": "Lý Tự Trọng.",
-        "B": "Nguyễn Đức Cảnh.",
-        "C": "Lê Hồng Phong.",
-        "D": "Nguyễn Ái Quốc."
-      },
-      "answer": "D",
-      "explanation": "Theo đáp án quy định của bộ câu hỏi, phương án D được lựa chọn nhằm nhấn mạnh tư tưởng định hướng thanh niên đi theo con đường cách mạng của Nguyễn Ái Quốc (người trực tiếp đào tạo thế hệ thanh niên tiên phong, trong đó có Lý Tự Trọng – tác giả câu nói này năm 1931).",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-591",
       "question": "Theo Hồ Chí Minh, phẩm chất đạo đức nào sau đây là quan trọng nhất, bao trùm và chi phối các phẩm chất khác?",
       "options": {
@@ -8217,19 +6748,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-599",
-      "question": "Tìm một đáp án sai trong đoạn sau đây: Trong 10 năm đầu (1911 - 1920) của quá trình bôn ba tìm đường cứu nước, Nguyễn Aí Quốc đã:",
-      "options": {
-        "A": "Vượt qua 3 đại dương, 4 châu lục.",
-        "B": "Đến khoảng gần 30 nước.",
-        "C": "Sống, làm thuê và tự học tại các nước Mỹ, Anh, Pháp.",
-        "D": "Đến Matxcơva dự Hội nghị Quốc tế nông dân."
-      },
-      "answer": "D",
-      "explanation": "Trong 10 năm đầu tìm đường cứu nước (1911–1920), Nguyễn Ái Quốc đi qua 3 đại dương, 4 châu lục, gần 30 nước và sinh sống, làm thuê, tự học tại Mỹ, Anh, Pháp. Phải đến năm 1923 Người mới sang Liên Xô dự Hội nghị Quốc tế Nông dân tại Mátxcơva, nên phương án D là sai.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-600",
       "question": "Tìm một điểm nhầm lẫn trong đoạn viết dưới đây: Một trong những nguồn gốc của tư tưởng Hồ Chí Minh là tiếp thu văn hóa phương Đông. Cụ thể là:",
       "options": {
@@ -8266,45 +6784,6 @@
       },
       "answer": "C",
       "explanation": "Khi tiếp thu văn hóa phương Đông, Hồ Chí Minh chỉ kế thừa những yếu tố tích cực của Nho giáo (như tu dưỡng đạo đức, tinh thần hiếu học), chứ không tiếp thu tư tưởng bảo thủ của Khổng Tử về một xã hội bình yên bất biến. Vì vậy, phương án C là điểm nhầm lẫn cần loại trừ.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-603",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Hồ Chí Minh đã từng dạy học ở ngôi trường nào?",
-      "options": {
-        "A": "Trường tiểu học Pháp - Việt ở Vinh.",
-        "B": "Trường tiểu học Đông Ba ở Huế.",
-        "C": "Trường Quốc học Huế.",
-        "D": "Trường Dục Thanh ở Phan Thiết."
-      },
-      "answer": "D",
-      "explanation": "Trong hành trình từ Huế vào Nam tìm đường cứu nước, từ tháng 9/1910 đến đầu năm 1911, Nguyễn Tất Thành đã dừng chân và trực tiếp giảng dạy tại trường Dục Thanh (Phan Thiết, Bình Thuận) do các sĩ phu yêu nước sáng lập.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-604",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Tác phẩm Bản án chế độ thực dân Pháp của Nguyễn Ái Quốc được xuất bản lần đầu tiên vào năm nào?",
-      "options": {
-        "A": "1920.",
-        "B": "1922.",
-        "C": "1925.",
-        "D": "1927."
-      },
-      "answer": "C",
-      "explanation": "Tác phẩm *Bản án chế độ thực dân Pháp* (*Le Procès de la colonisation française*) do Nguyễn Ái Quốc viết bằng tiếng Pháp, tố cáo đanh thép tội ác của chủ nghĩa thực dân, được xuất bản lần đầu tiên tại Pari vào năm 1925.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-605",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Tác phẩm Đường kách mệnh của Nguyễn Ái Quốc được xuất bản lần đầu tiên vào năm nào?",
-      "options": {
-        "A": "1920.",
-        "B": "1925.",
-        "C": "1927.",
-        "D": "1930."
-      },
-      "answer": "C",
-      "explanation": "Tác phẩm “Đường kách mệnh” gồm các bài giảng chính trị của Nguyễn Ái Quốc cho cán bộ cách mạng tại Quảng Châu, được Hội Liên hiệp các dân tộc bị áp bức xuất bản lần đầu tiên vào đầu năm 1927.",
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
@@ -8347,110 +6826,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-609",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Hồ Chí Minh rời Tổ quốc đi tìm đường cứu nước vào năm nào?",
-      "options": {
-        "A": "Năm 1905",
-        "B": "Năm 1908",
-        "C": "Năm 1911",
-        "D": "Năm 1912"
-      },
-      "answer": "C",
-      "explanation": "Ngày 5/6/1911, từ bến cảng Nhà Rồng (Sài Gòn), người thanh niên Nguyễn Tất Thành lên tàu Amiran Latusơ Tơrêvin (Amiral Latouche-Tréville) sang phương Tây, chính thức bắt đầu hành trình 30 năm bôn ba tìm đường cứu nước.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-610",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Từ năm 1920 đến năm 1945, Hồ Chí Minh bị địch bắt và giam giữ mấy lần?",
-      "options": {
-        "A": "2 lần",
-        "B": "3 lần",
-        "C": "4 lần",
-        "D": "1 lần"
-      },
-      "answer": "A",
-      "explanation": "Từ năm 1920 đến năm 1945, Hồ Chí Minh bị bắt giam đúng 2 lần: lần thứ nhất ở Hương Cảng (Hồng Kông) do chính quyền thực dân Anh giam giữ (1931–1933) và lần thứ hai ở Quảng Tây (Trung Quốc) do chính quyền Tưởng Giới Thạch bắt giữ (1942–1943).",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-611",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Hồ Chí Minh bắt đầu viết bản Di chúc lịch sử vào thời gian nào?",
-      "options": {
-        "A": "Năm 1960",
-        "B": "Năm 1965",
-        "C": "Năm 1968",
-        "D": "Năm 1969"
-      },
-      "answer": "B",
-      "explanation": "Chủ tịch Hồ Chí Minh bắt đầu viết bản Di chúc lịch sử (tài liệu “Tuyệt đối bí mật”) vào tháng 5/1965 nhân dịp kỷ niệm 75 năm ngày sinh của Người, sau đó hằng năm đều xem xét và bổ sung cho đến tháng 5/1969.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-612",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Nguyễn Sinh Cung là người con thứ mấy trong gia đình?",
-      "options": {
-        "A": "1",
-        "B": "2",
-        "C": "3",
-        "D": "4"
-      },
-      "answer": "C",
-      "explanation": "Trong gia đình nhà nho yêu nước Nguyễn Sinh Sắc và Hoàng Thị Loan, Nguyễn Sinh Cung (tên thuở nhỏ của Hồ Chí Minh) là người con thứ ba, sau chị Nguyễn Thị Thanh và anh Nguyễn Sinh Khiêm. Truyền thống gia đình đã hun đúc tinh thần yêu nước của Người từ thuở thiếu thời.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-613",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Lần đầu tiên Nguyễn Tất Thành đặt chân lên đất Pháp tại địa danh nào?",
-      "options": {
-        "A": "Mác xây",
-        "B": "Lơ Havrơ",
-        "C": "Noóc măng đi",
-        "D": "Thủ đô Pari"
-      },
-      "answer": "A",
-      "explanation": "Rời bến cảng Nhà Rồng ngày 5/6/1911 trên con tàu Đô đốc Latouche-Tréville, sau hành trình vượt đại dương, ngày 6/7/1911 Nguyễn Tất Thành đã đặt chân lên đất Pháp lần đầu tiên tại cảng Mác-xây (Marseille).",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-614",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Nguyễn Tất Thành từ Anh trở lại Pháp vào năm nào?",
-      "options": {
-        "A": "Cuối năm 1915",
-        "B": "Cuối năm 1916",
-        "C": "Cuối năm 1917",
-        "D": "Cuối năm 1918"
-      },
-      "answer": "C",
-      "explanation": "Sau thời gian sống và lao động tại Anh để khảo sát xã hội tư bản, cuối năm 1917, Nguyễn Tất Thành trở lại Pháp (giữa lúc Cách mạng Tháng Mười Nga vừa thắng lợi) để trực tiếp tham gia phong trào yêu nước và phong trào công nhân.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-615",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Nguyễn Tất Thành vào Đảng xã hội Pháp năm nào?",
-      "options": {
-        "A": "Đầu năm 1917",
-        "B": "Đầu năm 1918",
-        "C": "Đầu năm 1919",
-        "D": "Đầu năm 1920"
-      },
-      "answer": "C",
-      "explanation": "Đầu năm 1919, Nguyễn Tất Thành gia nhập Đảng Xã hội Pháp vì nhận thấy đây là chính đảng tiến bộ ở Pháp lúc bấy giờ có lập trường bênh vực quyền lợi của nhân dân các nước thuộc địa.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-616",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Hồ Chí Minh vĩnh biệt chúng ta vào ngày tháng năm nào?",
-      "options": {
-        "A": "Ngày 1/9/1969",
-        "B": "Ngày 2/9/1969",
-        "C": "Ngày 3/9/1969",
-        "D": "Ngày 4/9/1969"
-      },
-      "answer": "B",
-      "explanation": "Chủ tịch Hồ Chí Minh vĩnh biệt dân tộc Việt Nam vào hồi 9 giờ 47 phút ngày 2/9/1969, đúng vào dịp kỷ niệm 24 năm ngày Người đọc Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-617",
       "question": "Chọn đáp án trả lời đúng cho câu hỏi: \"Đảng lấy chủ nghĩa Mác-Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng và kim chỉ nam cho mọi hành động cách mạng”. Câu nói trên được Đảng ta khẳng định lần đầu tiên tại Đại hội đại biểu toàn quốc lần thứ mấy?",
       "options": {
@@ -8462,19 +6837,6 @@
       "answer": "C",
       "explanation": "Tại Đại hội đại biểu toàn quốc lần thứ VII (tháng 6/1991), Đảng Cộng sản Việt Nam lần đầu tiên chính thức khẳng định lấy chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh làm nền tảng tư tưởng, kim chỉ nam cho mọi hành động.",
       "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-618",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Tư tưởng Hồ Chí Minh hình thành và phát triển qua mấy thời kỳ?",
-      "options": {
-        "A": "3",
-        "B": "4",
-        "C": "5",
-        "D": "6"
-      },
-      "answer": "C",
-      "explanation": "Theo giáo trình Tư tưởng Hồ Chí Minh, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh trải qua 5 thời kỳ: trước 1911, 1911–1920, 1921–1930, 1930–1941 và 1941–1969.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
       "id": "TTHCM-619",
@@ -8555,19 +6917,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-625",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Hồ Chí Minh lần đầu tiên đến Liên Xô vào thời gian nào?",
-      "options": {
-        "A": "Năm 1921",
-        "B": "Năm 1922",
-        "C": "Năm 1923",
-        "D": "Năm 1924"
-      },
-      "answer": "C",
-      "explanation": "Tháng 6/1923, Nguyễn Ái Quốc bí mật rời Pháp sang Liên Xô lần đầu tiên để tham dự các diễn đàn của Quốc tế Cộng sản, nghiên cứu thực tiễn Cách mạng Tháng Mười và công tác tại Ban Phương Đông.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-626",
       "question": "Chọn đáp án trả lời đúng với tư tưởng Hồ Chí Minh:",
       "options": {
@@ -8646,19 +6995,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-632",
-      "question": "Chọn cụm từ đúng điền vào dấu.... Tháng 7 năm 1920, Hồ Chí Minh đọc ... của V.I. Lênin.",
-      "options": {
-        "A": "Tác phẩm \"Nhà nước và cách mạng\".",
-        "B": "Tác phẩm “Những nhiệm vụ trước mắt của chính quyền xô viết”",
-        "C": "Sơ thảo lần thứ nhất Luận cương về các vấn đề dân tộc.",
-        "D": "Sơ thảo lần thứ nhất Luận cương về các vấn đề dân tộc và vấn đề thuộc địa."
-      },
-      "answer": "D",
-      "explanation": "Tháng 7/1920, Nguyễn Ái Quốc đọc \"Sơ thảo lần thứ nhất Luận cương về các vấn đề dân tộc và vấn đề thuộc địa\" của V.I. Lênin đăng trên báo L'Humanité. Văn kiện này giải đáp cho Người con đường giành độc lập dân tộc gắn liền với cách mạng vô sản.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-633",
       "question": "Chọn đáp án trả lời đúng cho câu hỏi: Hồ Chí Minh được Đại hội đồng UNESCO ra Nghị quyết công nhận là Anh hùng giải phóng dân tộc và Nhà văn hóa kiệt xuất của Việt Nam vào năm nào?",
       "options": {
@@ -8711,19 +7047,6 @@
       "topic": "Chương 5: Tư tưởng Hồ Chí Minh về đại đoàn kết toàn dân tộc và đoàn kết quốc tế"
     },
     {
-      "id": "TTHCM-637",
-      "question": "Chọn cụm từ đúng điền vào chỗ trống trong câu viết sau đây của Hồ Chí Minh: \"Toàn thể dân tộc Việt Nam quyết đem...... để giữ vững quyền tự do, độc lập ấy\".",
-      "options": {
-        "A": "Lòng dũng cảm và sự hy sinh",
-        "B": "Toàn bộ sức lực.",
-        "C": "Tất cả tinh thần và lực lượng.",
-        "D": "Tất cả tinh thần và lực lượng, tính mạng và của cải."
-      },
-      "answer": "D",
-      "explanation": "Đây là câu kết nổi tiếng trong bản Tuyên ngôn Độc lập ngày 2/9/1945 do Chủ tịch Hồ Chí Minh đọc tại Quảng trường Ba Đình, khẳng định quyết tâm sắt đá của toàn dân tộc đem tất cả tinh thần và lực lượng, tính mạng và của cải để giữ vững nền độc lập.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-638",
       "question": "Chọn đáp án trả lời đúng cho câu hỏi: Hồ Chí Minh viết Tuyên ngôn Độc lập vào năm nào?",
       "options": {
@@ -8735,45 +7058,6 @@
       "answer": "C",
       "explanation": "Cuối tháng 8/1945, tại ngôi nhà số 48 Hàng Ngang (Hà Nội), Chủ tịch Hồ Chí Minh đã soạn thảo bản 'Tuyên ngôn Độc lập' và đọc trước quốc dân đồng bào tại Quảng trường Ba Đình vào ngày 2/9/1945, khai sinh nước Việt Nam Dân chủ Cộng hòa.",
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-639",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Tác phẩm Bản án chế độ thực dân Pháp của Hồ Chí Minh được xuất bản lần đầu tiên ở đâu?",
-      "options": {
-        "A": "Mỹ.",
-        "B": "Anh.",
-        "C": "Pháp.",
-        "D": "Trung Quốc."
-      },
-      "answer": "C",
-      "explanation": "Tác phẩm \"Bản án chế độ thực dân Pháp\" được Nguyễn Ái Quốc viết bằng tiếng Pháp và xuất bản lần đầu tiên tại Pari (Pháp) vào năm 1925 bởi Thư quán Lao động, vạch trần bản chất tàn bạo của chủ nghĩa thực dân.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-640",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Hồ Chí Minh ra “Lời kêu gọi toàn quốc kháng chiến” chống thực dân Pháp vào thời gian nào?",
-      "options": {
-        "A": "19-12-1945.",
-        "B": "19-12-1946.",
-        "C": "19-12-1947.",
-        "D": "19-12-1948."
-      },
-      "answer": "B",
-      "explanation": "Ngày 19 tháng 12 năm 1946, trước hành động khiêu khích và dã tâm xâm lược trở lại Việt Nam của thực dân Pháp, Chủ tịch Hồ Chí Minh đã viết và ra Lời kêu gọi toàn quốc kháng chiến, mở đầu cuộc kháng chiến chống Pháp trường kỳ.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-641",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Chủ tịch Hồ Chí Minh lần đầu tiên từ nước ngoài trở về Tổ quốc vào thời gian nào?",
-      "options": {
-        "A": "Năm 1930",
-        "B": "Năm 1941",
-        "C": "Năm 1944",
-        "D": "Năm 1945"
-      },
-      "answer": "B",
-      "explanation": "Sau gần 30 năm bôn ba hoạt động ở nước ngoài kể từ tháng 6/1911, ngày 28/1/1941 Chủ tịch Hồ Chí Minh lần đầu tiên trở về Tổ quốc qua cột mốc 108 biên giới Việt - Trung tại Pác Bó (Cao Bằng) để trực tiếp lãnh đạo cách mạng.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
       "id": "TTHCM-642",
@@ -8932,32 +7216,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-654",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Trong lời kêu gọi của Hồ Chí Minh có câu \"Toàn quốc đồng bào hãy đứng dậy đem sức ta mà tự giải phóng cho ta” lời kêu gọi đó của Người vào thời gian nào?",
-      "options": {
-        "A": "3/1945",
-        "B": "8/1945",
-        "C": "9/1945",
-        "D": "12/1946"
-      },
-      "answer": "B",
-      "explanation": "Lời kêu gọi \"Toàn quốc đồng bào hãy đứng dậy đem sức ta mà tự giải phóng cho ta\" được Hồ Chí Minh viết trong *Thư kêu gọi Tổng khởi nghĩa* tháng 8/1945, ngay khi thời cơ lịch sử Cách mạng Tháng Tám chín muồi.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-655",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: \"Chúng ta thà hy sinh tất cả chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ\". Câu nói đó của Hồ Chí Minh vào thời gian nào?",
-      "options": {
-        "A": "Tháng 8 năm 1945",
-        "B": "Tháng 9 năm 1945",
-        "C": "Tháng 12 năm 1946",
-        "D": "Tháng 6 năm 1966"
-      },
-      "answer": "C",
-      "explanation": "Câu nói bất hủ “Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ” nằm trong “Lời kêu gọi toàn quốc kháng chiến” do Hồ Chí Minh viết đêm 19/12/1946.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-656",
       "question": "Chọn đáp án trả lời đúng cho câu hỏi: \"Chiến tranh có thể kéo dài 5 năm, 10 năm, 20 năm hoặc lâu hơn nữa..., song nhân dân Việt Nam quyết không sợ? Không có gì quý hơn độc lập tự do. Đến ngày thắng lợi nhân dân ta sẽ xây dựng lại đất nước ta đàng hoàng hơn, to đẹp hơn\". Câu nói đó của Hồ Chí Minh vào thời gian nào?",
       "options": {
@@ -8969,32 +7227,6 @@
       "answer": "B",
       "explanation": "Trước hành động leo thang chiến tranh phá hoại miền Bắc của đế quốc Mỹ, ngày 17/7/1966 Chủ tịch Hồ Chí Minh đã ra Lời kêu gọi lịch sử khẳng định ý chí sắt đá của toàn dân tộc và chân lý bất hủ: \"Không có gì quý hơn độc lập, tự do\".",
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-657",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Ai là người đã có công lớn trong việc cứu Hồ Chí Minh thoát khỏi nhà tù của thực dân Anh ở Hồng Kông:",
-      "options": {
-        "A": "Tô mát Xautôn (phó Thống đốc Hồng Kông)",
-        "B": "Luật sư Lôdơbai (Lôdơbi)",
-        "C": "Luật sư Nôoen Pri",
-        "D": "Đồng chí Hồ Tùng Mậu"
-      },
-      "answer": "B",
-      "explanation": "Trong vụ án Nguyễn Ái Quốc bị thực dân Anh giam giữ trái phép ở Hồng Kông (1931–1933), luật sư người Anh Lôdơbai (Francis Henry Loseby) đã tận tâm bào chữa, giúp Người thoát khỏi nguy cơ bị dẫn độ về Đông Dương.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-658",
-      "question": "Chọn đáp án trả lời đúng cho câu hỏi: Hội nghị Ban Chấp hành Trung ương Đảng lần thứ 8 được khai mạc ngày 10 – 5 – 1941 do ai làm chủ tọa?",
-      "options": {
-        "A": "Nguyễn Ái Quốc",
-        "B": "Trường Chinh",
-        "C": "Hoàng Quốc Việt",
-        "D": "Hoàng Văn Thụ"
-      },
-      "answer": "A",
-      "explanation": "Sau khi trở về nước đầu năm 1941, Nguyễn Ái Quốc trực tiếp triệu tập và làm chủ tọa Hội nghị Ban Chấp hành Trung ương Đảng lần thứ 8 (khai mạc ngày 10/5/1941 tại Pác Bó, Cao Bằng), hoàn chỉnh chủ trương chuyển hướng chỉ đạo chiến lược cách mạng.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
       "id": "TTHCM-659",
@@ -10297,32 +8529,6 @@
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
     },
     {
-      "id": "TTHCM-759",
-      "question": "Công nông là gốc cách mệnh. Học trò, nhà buôn nhỏ, điền chủ nhỏ là bầu bạn cách mệnh của công nông. Quan điểm đó của Nguyễn Ái Quốc viết trong tác phẩm nào?",
-      "options": {
-        "A": "Bản án chế độ thực dân Pháp",
-        "B": "Nông dân Trung Quốc",
-        "C": "V. I. Lênin và Phương Đông",
-        "D": "Đường cách mệnh"
-      },
-      "answer": "D",
-      "explanation": "Luận điểm xác định lực lượng động lực và đồng minh trong cách mạng giải phóng dân tộc (\"Công nông là gốc cách mệnh; học trò, nhà buôn nhỏ, điền chủ nhỏ là bầu bạn cách mệnh của công nông\") được Nguyễn Ái Quốc trình bày trong tác phẩm \"Đường cách mệnh\" (1927).",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-760",
-      "question": "\"Trước hết phải có Đảng cách mệnh để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp mọi nơi.” Câu nói đó đựơc Nguyễn ái Quốc viết trong tác phẩm nào?",
-      "options": {
-        "A": "Đường cách mệnh",
-        "B": "Sửa đổi lối làm việc",
-        "C": "Đây “công lý” của thực dân Pháp ở Đông Dương",
-        "D": "V. I. Lênin và Phương Đông"
-      },
-      "answer": "A",
-      "explanation": "Luận điểm kinh điển về sự cần thiết phải có Đảng cách mạng để trong thì tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và giai cấp vô sản mọi nơi được Nguyễn Ái Quốc trình bày ngay đầu tác phẩm Đường Kách mệnh (1927).",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-761",
       "question": "Hãy cho biết, Nguyễn Ái Quốc đọc tham luận tại Đại hội nào của Quốc tế Cộng sản?",
       "options": {
@@ -10373,45 +8579,6 @@
       "answer": "B",
       "explanation": "Nguyễn Ái Quốc gia nhập Đảng Xã hội Pháp đầu năm 1919 khi đảng này đã được thành lập từ năm 1905 nên không phải người sáng lập; trái lại, Người trực tiếp tham gia sáng lập Hội những người Việt Nam yêu nước, Đảng Cộng sản Pháp (1920) và Hội Liên hiệp thuộc địa (1921).",
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-765",
-      "question": "Các địa danh sau, địa danh nào chỉ đúng Quê hương Bác Hồ ?",
-      "options": {
-        "A": "Xã Kim Liên, Huyện Nam Đàn, Tỉnh Nghệ An.",
-        "B": "Làng Sen, Nam đàn, Nghệ An.",
-        "C": "Làng Sen, Kim Liên, Nghệ An.",
-        "D": "Kim Liên, Nam Đàn, Nghệ Tĩnh."
-      },
-      "answer": "A",
-      "explanation": "Theo đơn vị hành chính chính xác, quê hương Chủ tịch Hồ Chí Minh là xã Kim Liên (gồm làng Hoàng Trù quê ngoại và làng Sen quê nội), huyện Nam Đàn, tỉnh Nghệ An.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-766",
-      "question": "Địa danh quê ngoại Bác Hồ?",
-      "options": {
-        "A": "Kim Liên",
-        "B": "Hoàng Trù",
-        "C": "Làng Sen",
-        "D": "Nam Đàn"
-      },
-      "answer": "B",
-      "explanation": "Quê ngoại của Chủ tịch Hồ Chí Minh là làng Hoàng Trù (làng Chùa), xã Kim Liên, huyện Nam Đàn, tỉnh Nghệ An — quê hương của thân mẫu Người là bà Hoàng Thị Loan và cũng là nơi Người cất tiếng khóc chào đời năm 1890.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-767",
-      "question": "Năm 1901, Ông Nguyễn Sinh Sắc đưa vợ và hai con vào Huế với mục đích gì?",
-      "options": {
-        "A": "Lo cho các con ăn học",
-        "B": "Lo cuộc sống gia đình",
-        "C": "Làm quan trong triều đình",
-        "D": "Lo cho mình học để thi phó bảng"
-      },
-      "answer": "C",
-      "explanation": "Bộ câu hỏi đánh dấu phương án C (Làm quan trong triều đình) gắn với sự kiện cụ Nguyễn Sinh Sắc đỗ Phó bảng năm 1901 và ra làm quan triều Nguyễn tại Huế (về chi tiết lịch sử, gia đình cụ vào Huế lần đầu năm 1895 để dự thi và năm 1906 cụ mới nhận chức ở kinh đô).",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
       "id": "TTHCM-768",
@@ -10479,45 +8646,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-773",
-      "question": "Thân mẫu Bác Hồ làm nghề gì để nuôi gia đình những năm ở Huế?",
-      "options": {
-        "A": "Nghề nông",
-        "B": "Dạy học",
-        "C": "Nội trợ",
-        "D": "Dệt cửi"
-      },
-      "answer": "D",
-      "explanation": "Trong những năm gia đình sinh sống tại kinh đô Huế để cụ Nguyễn Sinh Sắc ôn thi, thân mẫu Bác Hồ là bà Hoàng Thị Loan đã làm nghề dệt cửi cần mẫn ngày đêm để nuôi chồng ăn học và chăm sóc các con.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-774",
-      "question": "Thân sinh của Bác Hồ mất tại đâu?",
-      "options": {
-        "A": "Nghệ An",
-        "B": "Huế",
-        "C": "Hà Nội",
-        "D": "Đồng tháp"
-      },
-      "answer": "D",
-      "explanation": "Thân sinh Chủ tịch Hồ Chí Minh là cụ Phó bảng Nguyễn Sinh Sắc (1862–1929), những năm cuối đời đã vào sinh sống, bốc thuốc chữa bệnh cho dân nghèo tại Cao Lãnh (tỉnh Đồng Tháp) và qua đời tại đây vào năm 1929.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-775",
-      "question": "Thân sinh Bác Hồ Vào Đồng Tháp năm 1911 với mục đích gì?",
-      "options": {
-        "A": "Hoạt động cách mạng",
-        "B": "Hoạt động trong phong trào cứu nước",
-        "C": "Làm nghề dạy học, chữa bệnh cứu người",
-        "D": "Cả 3 phương án trên"
-      },
-      "answer": "C",
-      "explanation": "Sau khi rời quan trường năm 1911, cụ Nguyễn Sinh Sắc vào Nam, về vùng Đồng Tháp sinh sống bằng nghề dạy học và bốc thuốc chữa bệnh cứu giúp nhân dân địa phương.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-776",
       "question": "Bác hồ lớn lên trong hoàn cảnh nước ta thế nào?",
       "options": {
@@ -10528,19 +8656,6 @@
       },
       "answer": "C",
       "explanation": "Theo đáp án của câu hỏi, Bác Hồ sinh ra và trưởng thành trong hoàn cảnh đất nước bị thực dân xâm lược, còn triều đình phong kiến nhà Nguyễn bảo thủ, phản động và đầu hàng thực dân, khiến đời sống nhân dân vô cùng cơ cực.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-777",
-      "question": "Yếu tố nào có ý nghĩa quyết định việc hình thành tư tưởng Hồ Chí Minh ?",
-      "options": {
-        "A": "Giá trị truyền thống dân tộc",
-        "B": "Tinh hoa văn hóa nhân loại",
-        "C": "Chủ nghĩa Mác – Lênin",
-        "D": "Phẩm chất cá nhân Hồ Chí Minh"
-      },
-      "answer": "D",
-      "explanation": "Trong các nguồn gốc hình thành tư tưởng Hồ Chí Minh, phẩm chất cá nhân của Người (tư duy độc lập, tự chủ, sáng tạo, ý chí kiên cường và lòng nhân ái) giữ vai trò quyết định trong việc tiếp thu, chắt lọc và phát triển các giá trị lý luận.",
       "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
@@ -10570,58 +8685,6 @@
       "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
-      "id": "TTHCM-780",
-      "question": "Những năm bôn ba tìm đường cứu nước, Bác Hồ đã phải rời xa Tổ quốc bao nhiêu năm?",
-      "options": {
-        "A": "30 năm",
-        "B": "40 năm",
-        "C": "50 năm",
-        "D": "60 năm"
-      },
-      "answer": "C",
-      "explanation": "Theo khóa đáp án của bộ câu hỏi này, phương án C (50 năm) được lựa chọn; tuy nhiên về mặt lịch sử chính xác, tính từ khi ra đi tìm đường cứu nước (5/6/1911) đến ngày trở về Tổ quốc (28/1/1941), Bác Hồ đã xa đất nước tròn 30 năm.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-781",
-      "question": "Những năm bôn ba tìm đường cứu nước, Bác Hồ từng đến bao nhiêu quốc gia trên thế giới?",
-      "options": {
-        "A": "20",
-        "B": "21",
-        "C": "30",
-        "D": "40"
-      },
-      "answer": "A",
-      "explanation": "Theo tài liệu thống kê trong hệ thống câu hỏi học phần, trong những năm bôn ba tìm đường cứu nước qua nhiều châu lục từ 1911 trở đi, Chủ tịch Hồ Chí Minh đã từng đặt chân đến khoảng 20 quốc gia trên thế giới để khảo sát thực tiễn.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-782",
-      "question": "Những năm bôn ba tìm đường cứu nước, Bác Hồ đã xa quê bao nhiêu năm?",
-      "options": {
-        "A": "30",
-        "B": "35",
-        "C": "40",
-        "D": "50"
-      },
-      "answer": "D",
-      "explanation": "Tính từ khi rời quê hương Nghệ An vào Huế cùng cha (năm 1906) cho đến lần đầu tiên Bác Hồ trở về thăm quê Kim Liên (năm 1957) là quãng thời gian hơn 50 năm xa quê. Hơn nửa thế kỷ ấy gắn liền với hành trình bôn ba tìm đường cứu nước và lãnh đạo cách mạng.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-783",
-      "question": "Vì sao các phong trào cứu nước Việt Nam cuối thế kỷ 19, đầu thế kỷ 20 đều thất bại?",
-      "options": {
-        "A": "Chưa huy động được sức mạnh toàn dân",
-        "B": "Chưa có đường lối đúng",
-        "C": "CNĐQ đã trở thành hệ thống thế giới",
-        "D": "Cả a,b,c"
-      },
-      "answer": "C",
-      "explanation": "Trong bối cảnh cuối thế kỷ XIX, đầu thế kỷ XX, chủ nghĩa đế quốc đã trở thành hệ thống thế giới với lực lượng áp đảo và sự cấu kết chặt chẽ nhằm đàn áp các nước thuộc địa, khiến các phong trào cứu nước theo khuynh hướng cũ đều thất bại.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
       "id": "TTHCM-784",
       "question": "Hạn chế của các phong trào cứu nước cuối thế kỷ 19 đầu thế kỷ 20 ?",
       "options": {
@@ -10632,97 +8695,6 @@
       },
       "answer": "B",
       "explanation": "Dù diễn ra sôi nổi và anh dũng, các phong trào cứu nước cuối thế kỷ XIX – đầu thế kỷ XX (từ phong trào Cần Vương đến khuynh hướng dân chủ tư sản) đều thất bại do hạn chế bao trùm nhất là sự khủng hoảng về đường lối cứu nước.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-785",
-      "question": "Khi tham gia phong trào chống thuế ở Huế, Bác đang làm gì ?",
-      "options": {
-        "A": "Công nhân",
-        "B": "Dệt cửi",
-        "C": "Học sinh",
-        "D": "Thày giáo"
-      },
-      "answer": "C",
-      "explanation": "Tháng 4/1908, khi tham gia làm người phiên dịch cho đoàn nông dân biểu tình chống sưu thuế ở Huế, Nguyễn Tất Thành (lúc ấy khoảng 18 tuổi) đang là học sinh theo học tại Trường Quốc học Huế.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-786",
-      "question": "Năm 1910, Bác vào phan Thiết với ý định gì?",
-      "options": {
-        "A": "Đi làm Cách mạng",
-        "B": "Tránh sự khủng bố của Mật thám",
-        "C": "Tìm đường vào Sài Gòn",
-        "D": "Tìm đường cứu nước"
-      },
-      "answer": "B",
-      "explanation": "Theo đáp án của câu hỏi, năm 1910 sau khi tham gia phong trào chống thuế ở Huế và bị mật thám thực dân theo dõi, Nguyễn Tất Thành đã vào Phan Thiết dạy học tại trường Dục Thanh để tránh sự khủng bố trước khi tiếp tục hành trình vào Sài Gòn.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-787",
-      "question": "Năm 1911, Bác sang Pháp với ý định gì?",
-      "options": {
-        "A": "Tìm đường cứu nước",
-        "B": "Xem họ làm thế nào để về giúp đồng bào",
-        "C": "Bôn ba nước ngoài",
-        "D": "Hoạt động cách mạng"
-      },
-      "answer": "B",
-      "explanation": "Khi trả lời về mục đích sang Pháp năm 1911, Nguyễn Tất Thành khẳng định ý chí giản dị mà sâu sắc là muốn ra đi để xem nước Pháp và các nước khác làm thế nào rồi trở về giúp đỡ đồng bào mình giành lại độc lập.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-788",
-      "question": "Trong thời kỳ bôn ba cứu nước, Bác từng trải qua những nghề nào?",
-      "options": {
-        "A": "Phụ bếp, viết câu đối",
-        "B": "Cào tuyết, thông dịch",
-        "C": "Rửa ảnh Làm báo",
-        "D": "Cả 3 phương án"
-      },
-      "answer": "D",
-      "explanation": "Trong hành trình bôn ba tìm đường cứu nước, Bác Hồ đã trải qua rất nhiều nghề mưu sinh khác nhau như phụ bếp, viết câu đối, cào tuyết, thông dịch, rửa ảnh và viết báo, giúp Người thấu hiểu sâu sắc thân phận người lao động và thực tiễn chủ nghĩa tư bản.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
-      "id": "TTHCM-789",
-      "question": "Bác từng hành nghề viết câu đối ở đâu?",
-      "options": {
-        "A": "Pháp",
-        "B": "Anh",
-        "C": "Mỹ",
-        "D": "Trung quốc"
-      },
-      "answer": "C",
-      "explanation": "Trong quá trình bôn ba tìm đường cứu nước, ở giai đoạn lưu lại và lao động tại Mỹ (1912–1913), Nguyễn Tất Thành từng trải qua nhiều công việc mưu sinh vất vả, trong đó có nghề viết câu đối thuê để kiếm sống và tìm hiểu đời sống người lao động sở tại.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-790",
-      "question": "Bác Hồ từng làm nghề thông dịch ở đâu?",
-      "options": {
-        "A": "Nga",
-        "B": "Pháp",
-        "C": "Anh",
-        "D": "Trung Quốc"
-      },
-      "answer": "B",
-      "explanation": "Trong quãng thời gian hoạt động sôi nổi tại Pháp (1917–1923), Nguyễn Ái Quốc từng trực tiếp viết báo, dịch thuật tài liệu và diễn thuyết truyền bá tư tưởng yêu nước bằng tiếng Pháp, nên phương án B được xác định là đáp án của câu hỏi.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-791",
-      "question": "“Mong manh áo vải hồn muôn trượng/ Hơn tượng đồng phới những lối mòn” Câu thơ này của tác giả nào?",
-      "options": {
-        "A": "Tố Hữu",
-        "B": "Chế Lan Viên",
-        "C": "Cù Huy Cận",
-        "D": "trường Chinh"
-      },
-      "answer": "A",
-      "explanation": "Hai câu thơ “Mong manh áo vải hồn muôn trượng / Hơn tượng đồng phơi những lối mòn” ca ngợi vẻ đẹp bình dị mà cao cả của Chủ tịch Hồ Chí Minh được trích từ bài thơ “Bác ơi!” do nhà thơ Tố Hữu sáng tác tháng 9/1969.",
       "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
@@ -10856,19 +8828,6 @@
       "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
     },
     {
-      "id": "TTHCM-802",
-      "question": "Bắt đầu thời kỳ nào, ở Bác hình thành tư tưởng yêu nước ?",
-      "options": {
-        "A": "Trước năm 1911",
-        "B": "1911 đến 1920",
-        "C": "1921 đến 1930",
-        "D": "Cả 3 phương án trên"
-      },
-      "answer": "B",
-      "explanation": "Theo phân kỳ của bộ câu hỏi trắc nghiệm này, giai đoạn 1911–1920 là thời kỳ Nguyễn Tất Thành bôn ba khảo sát thực tiễn các nước để phát triển tư tưởng yêu nước gắn với nhận thức chính trị mới, tiến tới tiếp nhận chủ nghĩa Mác - Lênin. Đây là bước chuyển hóa tư tưởng yêu nước truyền thống sang lập trường cách mạng vô sản.",
-      "topic": "Chương 2: Cơ sở, quá trình hình thành và phát triển tư tưởng Hồ Chí Minh"
-    },
-    {
       "id": "TTHCM-803",
       "question": "Bước vào thời kỳ nào, ở Bác hình thành chí hướng cách mạng?",
       "options": {
@@ -10918,19 +8877,6 @@
       },
       "answer": "A",
       "explanation": "Trong bài viết \"Con đường dẫn tôi đến chủ nghĩa Lênin\" (1960), Hồ Chí Minh kể lại rằng thuở ban đầu Người kính yêu Lênin trước hết vì Lênin là một nhà yêu nước vĩ đại đã giải phóng thành công đồng bào và dân tộc mình khỏi áp bức.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
-    },
-    {
-      "id": "TTHCM-807",
-      "question": "“…Phải nhìn cho rộng, suy cho kỹ/ Kiên quyết, không ngừng thế tấn công/ Lạc nước, hai xe đành bỏ phí/ Gặp thời, một tốt cũng thành công…”Ý trong bài thơ trên của Bác nói gì ?",
-      "options": {
-        "A": "Chiến lược, chiến thuật cách mạng",
-        "B": "Thế giới quan của người cách mạng",
-        "C": "Chiến thuật đánh cờ",
-        "D": "Cả 3 phương án"
-      },
-      "answer": "A",
-      "explanation": "Trích từ bài thơ Học đánh cờ trong tập Nhật ký trong tù, Chủ tịch Hồ Chí Minh mượn thế trận cờ tướng để đúc kết tư tưởng sâu sắc về chiến lược, chiến thuật cách mạng, tinh thần chủ động tiến công và nghệ thuật chớp thời cơ.",
       "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
@@ -11023,19 +8969,6 @@
       "answer": "A",
       "explanation": "Theo tư tưởng Hồ Chí Minh về vấn đề dân tộc thuộc địa, thực chất cốt lõi nhất của vấn đề dân tộc ở các nước thuộc địa là cuộc đấu tranh chống chủ nghĩa thực dân, đế quốc nhằm giải phóng dân tộc khỏi ách nô dịch.",
       "topic": "Chương 3: Tư tưởng Hồ Chí Minh về độc lập dân tộc và chủ nghĩa xã hội"
-    },
-    {
-      "id": "TTHCM-815",
-      "question": "“Trên đời ngàn vạn điều cay đắng, cay đắng chi bằng mất tự do” Câu thơ này Bác muốn nói luận điểm nào?",
-      "options": {
-        "A": "Độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm",
-        "B": "Độc lập, tự do là quyền của các dân tộc.",
-        "C": "Quyền tự quyết của các dân tộc.",
-        "D": "Cả 3 phương án"
-      },
-      "answer": "A",
-      "explanation": "Câu thơ “Trên đời ngàn vạn điều cay đắng / Cay đắng chi bằng mất tự do” trong tập “Nhật ký trong tù” thể hiện luận điểm cốt lõi của Hồ Chí Minh: độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của mỗi con người và dân tộc.",
-      "topic": "Chương 1: Khái niệm, đối tượng, phương pháp nghiên cứu và ý nghĩa học tập"
     },
     {
       "id": "TTHCM-816",
@@ -12166,5 +10099,162 @@
         }
       ]
     }
+  ],
+  "deletedQuestionKeys": [
+    "trong những cơ sở hình thành tư tưởng hồ chí minh cơ sở nào là quan trọng nhất",
+    "cách mệnh pháp cũng như cách mệnh mỹ nghĩa là cách mệnh tư bản cách mệnh không đến nơi tiếng là cộng hoà dân chủ kì thực trong thì nó tước lục công nông ngoài thì nó áp bức thuộc địa câu nói trên được trích trong tác phẩm nào",
+    "nguyễn ái quốc gửi bản yêu sách của nhân dân an nam tới hội nghị véc xây vào năm nào",
+    "luận cương của lênin theo người về quê việt đất nước còn xa nhưng hạnh phúc đã gần rồi ai là tác giả của những câu thơ trên",
+    "bác hồ thành lập hội những người việt nam yêu nước tại pháp năm nào",
+    "nguyễn ái quốc đọc bản sơ thảo lần thứ nhất những vấn đề về dân tộc và thuộc địa của lê nin vào thời gian nào",
+    "tác phẩm bản án chế độ thực dân pháp của bác hồ được viết năm nào",
+    "thân phụ hồ chí minh là nguyễn sinh sắc ông sinh năm nào",
+    "thân mẫu hồ chí minh là bà hoàng thị loan bà sinh năm nào",
+    "huyện bình khê nơi cụ nguyễn sinh sắc thân phụ của hồ chí minh có thời gian làm tri huyện thuộc tỉnh nào",
+    "thân phụ của hồ chí minh là ông nguyễn sinh sắc ông mất năm nào",
+    "thân mẫu của hồ chí minh là bà hoàng thị loan bà mất năm nào",
+    "thân mẫu của hồ chí minh là bà hoàng thị loan bà mất ở đâu",
+    "nguyễn tất thành học tại trường quốc học huế vào thời gian nào",
+    "nguyễn tất thành lần đầu tiếp xúc với khẩu hiệu tự do bình đẳng bác ái vào năm nào",
+    "nguyễn tất thành đã tham gia cuộc biểu tình chống thuế của nông dân tỉnh thừa thiên vào năm nào",
+    "nguyễn tất thành đến quy nhơn học thêm tiếng pháp từ thời gian nào",
+    "nguyễn tất thành dạy học ở trường dục thanh thời gian nào",
+    "nguyễn tất thành lúc ra đi tìm đường cứu nước bao nhiêu tuổi",
+    "nguyễn tất thành nói tôi muốn đi ra ngoài xem nước pháp và các nước khác làm như thế nào tôi sẽ trở về giúp đồng bào chúng ta câu nói đó vào thời gian nào",
+    "nguyễn tất thành ở mỹ thời gian nào",
+    "nguyễn tất thành ở anh thời gian nào",
+    "nguyễn ái quốc là người việt nam thứ mấy tham gia vào đảng cộng sản pháp trong thời gian từ tháng 12 1920 đến tháng 6 1923",
+    "những tri thức mà nguyễn tất thành có được về nền văn hoá pháp là do người đã từng đọc các tác phẩm của ai",
+    "nguyễn ái quốc vào đảng xã hội pháp vào năm nào",
+    "nguyễn tất thành lấy tên là nguyễn ái quốc khi đang ở đâu",
+    "nguyễn ái quốc tham dự đại hội lần thứ nhất của đảng cộng sản pháp vào năm nào",
+    "nguyễn ái quốc dự đại hội tua tán thành quốc tế 3 tham gia thành lập đảng cộng sản pháp khi nào",
+    "vở kịch con rồng tre được nguyễn ái quốc viết nhân dịp vua khải định sang pháp đó là năm nào",
+    "tác phẩm nào của nguyễn ái quốc viết về sự kiện khải định sang pháp năm 1922",
+    "nguyễn ái quốc là đại biểu duy nhất của nông dân thuộc địa tại quốc tế nông dân vào thời gian nào",
+    "nguyễn ái quốc đến liên xô lần đầu năm nào",
+    "để chuẩn bị thành lập đảng cộng sản việt nam nguyễn ái quốc đã từ liên xô về trung quốc năm nào",
+    "nguyễn ái quốc đã tiếp xúc với nhóm tâm tâm xã ở đâu",
+    "hồ chí minh đã cải tổ tâm tâm xã thành hội việt nam cách mạng thanh niên vào năm nào",
+    "nguyễn ái quốc đã thành lập hội việt nam cách mạng thanh niên vào thời gian nào",
+    "trong số các đồng chí sau ai là người đã được gặp hồ chí minh năm 1925",
+    "nguyễn ái quốc đã thành lập hội việt nam cách mạng thanh niên ở đâu",
+    "tại quảng châu trung quốc nguyễn ái quốc đã mở nhiều lớp huấn luyện đào tạo cán bộ cho cách mạng việt nam đó là vào những năm nào",
+    "công nông là gốc cách mệnh còn học trò nhà buôn nhỏ địa chủ nhỏ là bầu bạn cách mệnh của công nông nguyễn ái quốc viết câu đó trong tác phẩm nào",
+    "trước hết phải có đảng cách mệnh để trong thì vận động và tổ chức dân chúng ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp mọi nơi câu nói đó được nguyễn ái quốc viết trong tác phẩm nào",
+    "cuốn đường cách mệnh tập hợp các bài giảng của nguyễn ái quốc tại các khoá huấn luyện chính trị được xuất bản tại đâu",
+    "bác hồ căn dặn bộ đội ngày xưa các vua hùng đã có công dựng nước ngày nay bác cháu ta phải cùng nhau giữ lấy nước đó là lời bác dặn dò đơn vị nào trước khi vào tiếp quản thủ đô",
+    "không có gì quý hơn độc lập tự do được bác hồ khẳng định thời gian nào",
+    "khi bị bắt nguyễn ái quốc mang thẻ căn cước có tên là gì",
+    "đội việt nam tuyên truyền giải phóng quân được thành lập lúc nào",
+    "cuối tháng 7 1945 tại lán nà lừa hồ chí minh đã chỉ thị lúc này thời cơ thuận lợi đã tới dù hy sinh tới đâu dù phải đốt cháy cả dãy trường sơn cũng phải cương quyết giành cho được độc lập ai đã được bác trực tiếp truyền đạt chỉ thị này",
+    "ai soạn thảo chánh cương văn tắt sách lược văn tắt chương trình điều lệ tóm tắt của đảng",
+    "ai chủ trì hội nghị hợp nhất 3 tổ chức cộng sản của nước ta",
+    "bài thơ sau của tác giả nào gạo đem vào giã bao đau đớn gạo giã xong rồi trắng tựa bong sống ở trên đời người cũng vậy gian nam rèn luyện ắt thành công",
+    "số thẻ học viên của nguyễn ái quốc ở trường quốc tế lê nin",
+    "chiếc máy chữ mà bác hồ dùng suốt đời do ai tặng",
+    "các định nghĩa dưới đây định nghĩa nào không phải của hồ chí minh",
+    "tôi viết thơ trong thời gian bị giam ở các nhà tù của tưởng giới thạch tại trung quốc nếu tôi dùng tiếng việt để viết bọn cai ngục khi nhìn thấy một thứ chữ mà chúng không hiểu chắc chắn chúng sẽ tịch thu mất do đó tôi phải viết bằng chữ hán bác hồ đã giải thích như thế với ai về tập thơ nhật kí trong tù",
+    "tiến quân ca của văn cao chính thức thành quốc ca vào thời gian nào",
+    "bác hồ giải thích màu cờ đỏ sao vàng của nước ta cho một ông già làm vườn người pháp thế nào",
+    "chiếc mũ vải của bác hồ được tặng năm 1927 đến thập kỉ 60 bác vẫn còn dùng mỗi khi đi công tác nay chiếc mũ vẫn được đặt trong nhà sàn bác hồ ai đã tặng bác chiếc mũ ấy",
+    "không chúng ta thà hy sinh tất cả chứ không chịu mất nước không chịu làm nô lệ lời đanh thép trên trích từ lời kêu gọi toàn quốc kháng chiến tác phẩm này được viết vào thời gian nào",
+    "ai là tác giả bài thơ vầng trăng ba đình",
+    "thực tiễn không có lý luận hướng dẫn thì thành thực tiễn mù quáng dễ mắc bệnh chủ quan duy ý chí lý luận mà không liên hệ với thực tiễn là lý luận suông ai nói câu trên",
+    "ôi sáng xuân nay xuân bốn mốt một trời biên giới nắng hoa mơ bác về im lặng con chim hót thánh thót bờ lau vui ngẩn ngơ ai là tác giả của đoạn thơ trên đây",
+    "những cá nhân có thành tích xuất sắc thường được bác hồ tặng phần thưởng hiện vật mang hình ảnh người đó là phần thưởng gì",
+    "ai là người phát động phong trào người tốt việc tốt",
+    "hồ chí minh ký sắc lệnh lấy ngày nào làm ngày thương binh liệt sỹ",
+    "chiến dịch kết thúc cuộc kháng chiến chống mỹ của nhân nhân ta mang tên ai",
+    "khi học ở trường quốc học huế nguyễn tất thành đã đọc sách của các nhà tư tưởng tiến bộ người pháp họ là ai",
+    "hồ chí minh nói tôi chỉ có 1 ham muốn ham muốn tột bậc là làm sao cho nước ta được hoàn toàn độc lập dân ta hoàn toàn tự do đồng bào ta ai cũng có cơm ăn áo mặc ai cũng được học hành vào ngày tháng năm nào",
+    "hồ chí minh khẳng định nay tuy châu chấu đấu voi nhưng mai voi sẽ bị lòi ruột ra điều khẳng định trên xuất hiện ở thời gian nào trong quá trình kháng chiến chống pháp",
+    "khi trao nhiệm vụ cho một vị tướng ngày 1 1 1954 hồ chí minh nói trao cho chú toàn quyền quyết định trận này quan trọng phải đánh cho thắng chắc thắng mới đánh không chắc thắng không đánh vị tướng được trao nhiệm vụ đó là",
+    "hồ chí minh nói trao cho chú toàn quyền quyết định trận này quan trọng phải đánh cho thắng chắc thắng mới đánh không chắc thắng không đánh trận đánh đó là chiến dịch nào",
+    "bác hồ nói ngày xưa các vua hùng đã có công dựng nước ngày nay bác cháu ta phải cùng nhau giữ lấy nước bác hồ nói câu trên ở đâu",
+    "điều mong muốn cuối cùng của hcm được nêu lên trong di chúc là gì",
+    "non sông việt nam có trở lên tươi đẹp hay không dân tộc việt nam có bước tới đài vinh quang để sánh vai với các cường quốc năm châu được hay không chính là nhờ một phần lớn ở công học tập của các em hồ chí minh viết đoạn văn này nhân dịp",
+    "nghị quyết số 24c 18 65 về kỷ niệm 100 năm ngày sinh của chủ tịch hồ chí minh của unesco đã ghi nhận chủ tịch hồ chí minh là",
+    "di chúc của hồ chí minh bắt đầu được viết vào thời gian nào",
+    "chúng ta cách mệnh thì cũng phải liên lạc tất cả những đảng cách mệnh trong thế giới để chống lại tư bản và đế quốc chủ nghĩa luận điểm đó được hồ chí minh viết trong tác phẩm nào",
+    "điều mong muốn cuối cùng của hồ chí minh được nêu trong di chúc là gì",
+    "điền vào chỗ trống trong câu nói sau của hồ chí minh làm sao cách mệnh rồi thì quyền trao cho chớ để trong tay một bọn ít người",
+    "đánh giá sau đây của ai về vai trò và những cống hiến của hồ chí minh cho cách mạng thế giới bất cứ nơi nào chiến đấu cho độc lập tự do ở đó có hồ chí minh và ngọn cờ hồ chí minh bay cao bất cứ ở đâu chiến đấu cho hòa bình và công lý ở đó có hồ chí minh và ngọn cờ hồ chí minh bay cao ở bất cứ đâu nhân dân chiến đấu cho một thế giới mới chống lại đói nghèo ở đó có hồ chí minh và ngọn cờ hồ chí minh bay cao",
+    "câu nói con đường của thanh niên chỉ có thể là con đường cách mạng là của ai",
+    "chọn đáp án trả lời đúng cho câu hỏi hồ chí minh bắt đầu viết bản di chúc lịch sử vào thời gian nào",
+    "chọn đáp án trả lời đúng cho câu hỏi nguyễn sinh cung là người con thứ mấy trong gia đình",
+    "chọn đáp án trả lời đúng cho câu hỏi lần đầu tiên nguyễn tất thành đặt chân lên đất pháp tại địa danh nào",
+    "chọn đáp án trả lời đúng cho câu hỏi nguyễn tất thành từ anh trở lại pháp vào năm nào",
+    "chọn đáp án trả lời đúng cho câu hỏi hồ chí minh vĩnh biệt chúng ta vào ngày tháng năm nào",
+    "chọn đáp án trả lời đúng cho câu hỏi hồ chí minh lần đầu tiên đến liên xô vào thời gian nào",
+    "chọn đáp án trả lời đúng cho câu hỏi hồ chí minh ra lời kêu gọi toàn quốc kháng chiến chống thực dân pháp vào thời gian nào",
+    "chọn cụm từ đúng điền vào chỗ trống trong câu viết sau đây của hồ chí minh toàn thể dân tộc việt nam quyết đem để giữ vững quyền tự do độc lập ấy",
+    "chọn đáp án trả lời đúng cho câu hỏi trong lời kêu gọi của hồ chí minh có câu toàn quốc đồng bào hãy đứng dậy đem sức ta mà tự giải phóng cho ta lời kêu gọi đó của người vào thời gian nào",
+    "chọn đáp án trả lời đúng cho câu hỏi chúng ta thà hy sinh tất cả chứ nhất định không chịu mất nước nhất định không chịu làm nô lệ câu nói đó của hồ chí minh vào thời gian nào",
+    "các địa danh sau địa danh nào chỉ đúng quê hương bác hồ",
+    "địa danh quê ngoại bác hồ",
+    "thân mẫu bác hồ làm nghề gì để nuôi gia đình những năm ở huế",
+    "thân sinh của bác hồ mất tại đâu",
+    "yếu tố nào có ý nghĩa quyết định việc hình thành tư tưởng hồ chí minh",
+    "khi tham gia phong trào chống thuế ở huế bác đang làm gì",
+    "năm 1910 bác vào phan thiết với ý định gì",
+    "bác từng hành nghề viết câu đối ở đâu",
+    "bác hồ từng làm nghề thông dịch ở đâu",
+    "mong manh áo vải hồn muôn trượng hơn tượng đồng phới những lối mòn câu thơ này của tác giả nào",
+    "phải nhìn cho rộng suy cho kỹ kiên quyết không ngừng thế tấn công lạc nước hai xe đành bỏ phí gặp thời một tốt cũng thành công ý trong bài thơ trên của bác nói gì",
+    "trên đời ngàn vạn điều cay đắng cay đắng chi bằng mất tự do câu thơ này bác muốn nói luận điểm nào",
+    "vì sao các phong trào cứu nước việt nam cuối thế kỷ 19 đầu thế kỷ 20 đều thất bại",
+    "ỷ pháp cầu tiến bộ là câu bác hồ nói về chủ trương cứu nước của ai",
+    "mốc thời gian nào đánh dấu mốc nguyễn ái quốc trở về tổ quốc sau ba mươi năm hoạt độngở nước ngoài",
+    "nguyễn ái quốc bị bắt ở hồng kông vào thời gian nào",
+    "trong lúc này quyền lợi của bộ phận của giai cấp phải đặt dưới sự sinh tử sự tồn vong của quốc gia dân tộc trong lúc này nếu không giải quyết được vấn đề dân tộc giải phóng không đòi được độc lập tự do cho toàn thể dân tộc thì chẳng những toàn thể quốc gia dân tộc còn chịu mãi kiếp ngựa trâu mà quyền lợi của bộ phận của giai cấp đến vạn năm cũng không đòi lại được bác nói câu này năm nào",
+    "luận cương của v i lênin làm cho tôi rất cảm động phấn khởi sáng tỏ tin tưởng biết bao tôi vui mừng đến phát khóc lên ngồi một mình trong buồng mà tôi nói to lên như đang nói trước quần chúng đông đảo hỡi đồng bào bị đọa đày đau khổ đây là cái cần thiết cho chúng ta đây là con đường giải phóng của chúng ta nguyễn ái quốc nói câu ấy khi đang ở đâu",
+    "nguyễn ái quốc bị thực dân anh giam giữ ở hồng kông trong thời gian nào",
+    "nguyễn tất thành lấy tên là nguyễn ái quốc vào thời gian nào",
+    "ai là người đã có công lớn trong việc cứu nguyễn ái quốc ra khỏi nhà tù của thực dân anh ở hồng kông",
+    "nguyễn ái quốc đã viết thư gửi một đồng chí ở quốc tế cộng sản yêu cầu được giao công việc sau một số năm không hoạt động kể từ khi bị bắt giam ở hồng kông bức thư đó viết năm nào",
+    "hồ chí minh về nước trực tiếp lãnh đạo phong trào cách mạng từ ngày tháng năm nào",
+    "tháng 12 1944 hồ chí minh triệu tập một số cán bộ về pác bó cao bằng để phổ biến chủ trương thành lập quân giải phóng ai là người đã được hồ chí minh chỉ định đảm nhiệm công tác này",
+    "dù phải đốt cháy cả dãy trường sơn cũng phải giành cho được độc lập câu nói đó của hồ chí minh vào thời gian nào",
+    "nước mất mà không biết là bất tri biết mà không chiến đấu cứu nước là bất trung chiến đấu mà không quên mình vì nước là bất dũng ai nói với nguyễn tất thành câu trên",
+    "nguyễn ái quốc làm giảng viên ở trường đại học phương đông vào thời gian nào",
+    "nguyễn ái quốc lấy tên là hồ chí minh vào thời gian nào",
+    "ai từng hướng dẫn nguyễn ái quốc viết báo bằng tiếng pháp",
+    "chọn cụm từ điền vào dấu tháng 7 năm 1920 hồ chí minh đọc của v i lênin",
+    "tìm một phương án sai trong đoạn sau đây trong 10 năm đầu 1911 1920 của quá trình bôn ba tìm đường cứu nước nguyễn ái quốc đã",
+    "đuổi hổ cửa trước rước beo cửa sau là nhận xét của hồ chí minh về chủ trương cứu nước của nhà yêu nước nào",
+    "mang nặng cốt cách phong kiến là nhận xét của hồ chí minh về chủ trương cứu nước của nhà yêu nước nào",
+    "hồ chí minh đã tiếp xúc với sơ thảo lần thứ nhất những luận cương về vấn đề dân tộc và vấn đề thuộc địa của lênin năm nào",
+    "hồ chí minh thành lập hội liên hiệp các dân tộc bị áp bức năm nào tại đâu",
+    "hồ chí minh đã thành lập hội việt nam thanh niên cách mạng năm nào tại đâu",
+    "hồ chí minh ra nước ngoài tìm đường cứu nước vào thời gian nào tại đâu",
+    "câu nói quan trường thị nô lệ trung chi nô lệ hựu nô lệ là của ai",
+    "sau những năm tháng bôn ba tìm đường cứu nước hồ chí minh đã trở về việt nam vào thời gian nào tại đâu",
+    "hồ chí minh dạy học ở trường dục thanh thời gian nào",
+    "hồ chí minh đã tham dự cuộc biểu tình chống thuế của nông dân tỉnh thừa thiên vào thời gian nào",
+    "ai là người có công lớn giúp hồ chí minh thoát ra khỏi nhà tù của thực dân anh ở hồng kông 1931 1933",
+    "tìm một đáp án sai trong đoạn sau đây trong 10 năm đầu 1911 1920 của quá trình bôn ba tìm đường cứu nước nguyễn aí quốc đã",
+    "chọn đáp án trả lời đúng cho câu hỏi hồ chí minh đã từng dạy học ở ngôi trường nào",
+    "chọn đáp án trả lời đúng cho câu hỏi tác phẩm bản án chế độ thực dân pháp của nguyễn ái quốc được xuất bản lần đầu tiên vào năm nào",
+    "chọn đáp án trả lời đúng cho câu hỏi tác phẩm đường kách mệnh của nguyễn ái quốc được xuất bản lần đầu tiên vào năm nào",
+    "chọn đáp án trả lời đúng cho câu hỏi hồ chí minh rời tổ quốc đi tìm đường cứu nước vào năm nào",
+    "chọn đáp án trả lời đúng cho câu hỏi từ năm 1920 đến năm 1945 hồ chí minh bị địch bắt và giam giữ mấy lần",
+    "chọn đáp án trả lời đúng cho câu hỏi nguyễn tất thành vào đảng xã hội pháp năm nào",
+    "chọn đáp án trả lời đúng cho câu hỏi tư tưởng hồ chí minh hình thành và phát triển qua mấy thời kỳ",
+    "chọn cụm từ đúng điền vào dấu tháng 7 năm 1920 hồ chí minh đọc của v i lênin",
+    "chọn đáp án trả lời đúng cho câu hỏi tác phẩm bản án chế độ thực dân pháp của hồ chí minh được xuất bản lần đầu tiên ở đâu",
+    "chọn đáp án trả lời đúng cho câu hỏi chủ tịch hồ chí minh lần đầu tiên từ nước ngoài trở về tổ quốc vào thời gian nào",
+    "chọn đáp án trả lời đúng cho câu hỏi ai là người đã có công lớn trong việc cứu hồ chí minh thoát khỏi nhà tù của thực dân anh ở hồng kông",
+    "chọn đáp án trả lời đúng cho câu hỏi hội nghị ban chấp hành trung ương đảng lần thứ 8 được khai mạc ngày 10 5 1941 do ai làm chủ tọa",
+    "công nông là gốc cách mệnh học trò nhà buôn nhỏ điền chủ nhỏ là bầu bạn cách mệnh của công nông quan điểm đó của nguyễn ái quốc viết trong tác phẩm nào",
+    "trước hết phải có đảng cách mệnh để trong thì vận động và tổ chức dân chúng ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp mọi nơi câu nói đó đựơc nguyễn ái quốc viết trong tác phẩm nào",
+    "năm 1901 ông nguyễn sinh sắc đưa vợ và hai con vào huế với mục đích gì",
+    "thân sinh bác hồ vào đồng tháp năm 1911 với mục đích gì",
+    "những năm bôn ba tìm đường cứu nước bác hồ từng đến bao nhiêu quốc gia trên thế giới",
+    "những năm bôn ba tìm đường cứu nước bác hồ đã phải rời xa tổ quốc bao nhiêu năm",
+    "những năm bôn ba tìm đường cứu nước bác hồ đã xa quê bao nhiêu năm",
+    "năm 1911 bác sang pháp với ý định gì",
+    "trong thời kỳ bôn ba cứu nước bác từng trải qua những nghề nào",
+    "bắt đầu thời kỳ nào ở bác hình thành tư tưởng yêu nước"
   ]
 }

@@ -1,11 +1,11 @@
 {
   "subjects": [
     {
-      "code": "TTHCM",
+      "code": "SP1037",
       "name": "Tư tưởng Hồ Chí Minh",
-      "description": "Ôn tập kiến thức trọng tâm, tài liệu học và ngân hàng câu hỏi trắc nghiệm theo 6 chương môn Tư tưởng Hồ Chí Minh.",
+      "description": "Ôn tập kiến thức, tài liệu học và câu hỏi trắc nghiệm 6 chương môn Tư tưởng Hồ Chí Minh.",
       "dataFile": "data/tthcm.json",
-      "questionCount": 828,
+      "questionCount": 669,
       "chapterCount": 6,
       "hasStudyMaterials": true
     },
