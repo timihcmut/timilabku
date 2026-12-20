@@ -186,16 +186,18 @@ def run_static_checks(report: CheckReport) -> Dict[str, Any]:
             "; ".join(q_errs[:3]),
         )
 
-        if code == "TTHCM":
+        if rel_file.replace("\\", "/").endswith("data/tthcm.json"):
+            meta["tthcm_code"] = code
+            meta["tthcm_count"] = len(qs)
             mats = bank.get("studyMaterials", [])
             valid_topics = {m.get("topic") for m in mats if isinstance(m, dict) and m.get("topic")}
-            report.check(len(mats) == 6, "TTHCM co du 6 chuong ly thuyet", f"{len(mats)} chuong")
+            report.check(len(mats) == 6, f"{code} co du 6 chuong ly thuyet", f"{len(mats)} chuong")
 
             esets = bank.get("examSets", [])
             es_map = {e.get("id"): e for e in esets if isinstance(e, dict)}
             report.check(
                 {"TTHCM-HK232", "TTHCM-HK241"}.issubset(set(es_map.keys())),
-                "TTHCM co du 2 examSets (HK232 & HK241)",
+                f"{code} co du 2 examSets (HK232 & HK241)",
                 f"ids={sorted(es_map.keys())}",
             )
             for eid, expected_n in (("TTHCM-HK232", 32), ("TTHCM-HK241", 40)):
@@ -517,8 +519,11 @@ def collect_browser_issues(cdp: CDPClient, allow_api_status_404: bool = True) ->
 # 4. E2E Tests
 # ============================================================================
 
-def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
+def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
     safe_print("\n=== 2. KIEM THU TUONG TAC TRINH DUYET (HEADLESS EDGE/CHROME) ===")
+    admin_cfg = meta.get("admin_cfg", {})
+    tthcm_code = meta.get("tthcm_code", "SP1037")
+    tthcm_count = int(meta.get("tthcm_count", 617))
     browser_path = find_browser()
     if not browser_path:
         report.fail("Tim trinh duyet Edge/Chrome", "Khong tim thay msedge.exe/chrome.exe")
@@ -546,60 +551,100 @@ def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
                 str(home_info),
             )
 
-            # Test 2: #exam/TTHCM (clean)
-            cdp.eval_js("window.location.hash = '#exam/TTHCM'")
+            # Test 2: #exam/<tthcm_code> (clean)
+            cdp.eval_js(f"window.location.hash = '#exam/{tthcm_code}'")
             exam_ok = cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=10)
-            exam_info = cdp.eval_js("""(async () => {
+            exam_info = cdp.eval_js(f"""(async () => {{
                 const cards = Array.from(document.querySelectorAll('#view-exam .exam-set-card'));
-                const titles = cards.map(c => (c.querySelector('.exam-set-title') || {}).textContent || '');
+                const titles = cards.map(c => (c.querySelector('.exam-set-title') || {{}}).textContent || '');
                 const pdfLinks = Array.from(document.querySelectorAll('#view-exam .exam-set-card a[href]')).map(a => a.href);
                 const pdfStatuses = [];
-                for (const href of pdfLinks) {
-                    const r = await fetch(href, { method: 'HEAD' });
-                    pdfStatuses.push({ href, status: r.status });
-                }
-                return { count: cards.length, titles, pdfStatuses, bodyHas828: document.getElementById('view-exam').textContent.includes('828') };
-            })()""")
+                for (const href of pdfLinks) {{
+                    const r = await fetch(href, {{ method: 'HEAD' }});
+                    pdfStatuses.push({{ href, status: r.status }});
+                }}
+                return {{ count: cards.length, titles, pdfStatuses, bodyHasCount: document.getElementById('view-exam').textContent.includes('{tthcm_count}') }};
+            }})()""")
             pdfs_ok = len(exam_info.get("pdfStatuses", [])) == 2 and all(p["status"] == 200 for p in exam_info["pdfStatuses"])
             report.check(
                 exam_ok
                 and any("HK232" in t for t in exam_info["titles"])
                 and any("HK241" in t for t in exam_info["titles"])
-                and exam_info["bodyHas828"]
+                and exam_info["bodyHasCount"]
                 and pdfs_ok,
-                "E2E #exam/TTHCM (sach): hien HK232, HK241 & PDF HTTP 200",
+                f"E2E #exam/{tthcm_code} (sach): hien {tthcm_count} cau, HK232, HK241 & PDF HTTP 200",
                 f"titles={exam_info['titles']}, pdfs={[p['status'] for p in exam_info['pdfStatuses']]}",
                 str(exam_info),
             )
 
-            # Test 3: Stale localStorage Admin Override regression!
-            stale_ok = cdp.eval_js("""(async () => {
-                const bank = QuizApp.DataLoader.getCachedSubjectData('TTHCM');
-                const stale = {
-                    subjects: null,
-                    banks: {
-                        TTHCM: {
-                            subjectCode: 'TTHCM',
-                            subjectName: bank.subjectName,
-                            dataFile: 'data/tthcm.json',
-                            studyMaterials: bank.studyMaterials,
-                            questions: bank.questions
-                        }
-                    },
-                    deletedFiles: []
-                };
-                localStorage.setItem('quiz_app_admin_overrides_v1', JSON.stringify(stale));
+            # Test 3: Active Admin Override without examSets still merges HK232 & HK241 from disk
+            stale_ok = cdp.eval_js(f"""(async () => {{
+                const bank = QuizApp.DataLoader.getCachedSubjectData({json.dumps(tthcm_code)});
+                const withoutSets = {{
+                    subjectCode: {json.dumps(tthcm_code)},
+                    subjectName: bank.subjectName,
+                    studyMaterials: bank.studyMaterials,
+                    examSets: [],
+                    questions: bank.questions
+                }};
+                QuizApp.DataLoader.saveAdminBankOverride({json.dumps(tthcm_code)}, withoutSets, 'data/tthcm.json');
                 return true;
-            })()""")
-            cdp.call("Page.navigate", {"url": f"{base_url}/#exam/TTHCM"})
+            }})()""")
+            cdp.call("Page.navigate", {"url": f"{base_url}/#exam/{tthcm_code}"})
             merged_ok = cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=10)
             merged_titles = cdp.eval_js("Array.from(document.querySelectorAll('#view-exam .exam-set-card .exam-set-title')).map(el => el.textContent)")
             cdp.eval_js("localStorage.removeItem('quiz_app_admin_overrides_v1'); QuizApp.DataLoader.invalidateCache();")
             report.check(
                 bool(stale_ok) and merged_ok and len(merged_titles) == 2,
-                "E2E Hoi quy override cu: van tu gop examSets HK232 & HK241",
+                "E2E Hoi quy override thieu examSets: van tu gop HK232 & HK241",
                 str(merged_titles),
             )
+
+            # Test 3B: Stale pre-push localStorage override (TTHCM 828, no baseSignature) auto-clears on #home reload
+            cdp.eval_js("""(() => {
+                const legacy = {
+                    subjects: [
+                        { code: 'TTHCM', name: 'Tư tưởng Hồ Chí Minh', description: 'old', dataFile: 'data/tthcm.json', questionCount: 828, chapterCount: 6, hasStudyMaterials: true }
+                    ],
+                    banks: {
+                        TTHCM: {
+                            subjectCode: 'TTHCM',
+                            subjectName: 'Tư tưởng Hồ Chí Minh',
+                            dataFile: 'data/tthcm.json',
+                            studyMaterials: [],
+                            questions: Array.from({ length: 5 }, (_, i) => ({
+                                id: 'OLD-' + i,
+                                question: 'Old Q ' + i,
+                                options: { A: '1', B: '2', C: '3', D: '4' },
+                                answer: 'A',
+                                explanation: '',
+                                topic: 'Old'
+                            }))
+                        }
+                    },
+                    deletedFiles: []
+                };
+                localStorage.setItem('quiz_app_admin_overrides_v1', JSON.stringify(legacy));
+            })()""")
+            cdp.call("Page.navigate", {"url": f"{base_url}/#home"})
+            cdp.call("Page.reload", {"ignoreCache": True})
+            auto_clear_ok = cdp.wait_for(
+                f"document.getElementById('view-home') && document.getElementById('view-home').textContent.includes({json.dumps(tthcm_code)}) && document.getElementById('view-home').textContent.includes('{tthcm_count}')",
+                timeout=10,
+            )
+            ov_after = cdp.eval_js("localStorage.getItem('quiz_app_admin_overrides_v1')")
+            home_txt = cdp.eval_js("document.getElementById('view-home') ? document.getElementById('view-home').textContent.slice(0, 300) : 'NULL'")
+            home_txt_has_old = cdp.eval_js("Boolean(document.getElementById('view-home') && document.getElementById('view-home').textContent.includes('828'))")
+            report.check(
+                auto_clear_ok and ov_after is None and not home_txt_has_old,
+                f"E2E Hoi quy ban nhap cu TTHCM 828: tu xoa & hien {tthcm_code} ({tthcm_count} cau)",
+                f"overrideCleared={ov_after is None}, has828={home_txt_has_old}",
+                f"auto_clear_ok={auto_clear_ok}, overrideCleared={ov_after is None}, has828={home_txt_has_old}, home_txt={home_txt!r}",
+            )
+
+            # Re-open #exam/<tthcm_code> for Test 4
+            cdp.eval_js(f"QuizApp.App.navigate('exam', {json.dumps(tthcm_code)})")
+            cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=10)
 
             # Test 4: HK232 real exam -> select A on Q1 -> submit -> confirm -> retry wrong -> history detail
             cdp.eval_js("""(() => {
@@ -634,8 +679,8 @@ def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
             retry_started = cdp.wait_for("document.querySelectorAll('#view-exam .nav-q-btn').length >= 1", timeout=8)
             report.check(retry_started, "E2E HK232: mo phien Lam lai cau sai thanh cong")
 
-            # Return to #exam/TTHCM -> open history detail
-            cdp.eval_js("QuizApp.App.navigate('exam', 'TTHCM')")
+            # Return to #exam/<tthcm_code> -> open history detail
+            cdp.eval_js(f"QuizApp.App.navigate('exam', {json.dumps(tthcm_code)})")
             hist_ready = cdp.wait_for("Array.from(document.querySelectorAll('#view-exam button')).some(b => b.textContent.trim() === 'Xem chi tiết')", timeout=10)
             if hist_ready:
                 cdp.eval_js("""(() => {
@@ -646,25 +691,25 @@ def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
             has_detail_retry = cdp.eval_js("Array.from(document.querySelectorAll('#view-exam button')).some(b => b.textContent.includes('Làm lại'))")
             report.check(detail_ok and bool(has_detail_retry), "E2E Lich su thi: Xem chi tiet lan thi cu & nut Lam lai")
 
-            # Test 5: Study View (#study/TTHCM) -> answer wrong -> retry banner -> enter & exit
-            cdp.eval_js("QuizApp.App.navigate('study', 'TTHCM')")
+            # Test 5: Study View (#study/<tthcm_code>) -> answer wrong -> retry banner -> enter & exit
+            cdp.eval_js(f"QuizApp.App.navigate('study', {json.dumps(tthcm_code)})")
             study_ready = cdp.wait_for("document.querySelectorAll('#view-study .option-btn').length === 4", timeout=10)
             wrong_clicked = False
             if study_ready:
-                wrong_clicked = bool(cdp.eval_js("""(() => {
-                    const bank = QuizApp.DataLoader.getCachedSubjectData('TTHCM');
-                    const stem = (document.querySelector('#view-study .question-stem') || {}).textContent || '';
+                wrong_clicked = bool(cdp.eval_js(f"""(() => {{
+                    const bank = QuizApp.DataLoader.getCachedSubjectData({json.dumps(tthcm_code)});
+                    const stem = (document.querySelector('#view-study .question-stem') || {{}}).textContent || '';
                     const match = bank.questions.find(q => q.question.trim() === stem.trim());
                     const buttons = Array.from(document.querySelectorAll('#view-study .option-btn'));
-                    for (const btn of buttons) {
-                        const txt = (btn.querySelector('.option-text') || {}).textContent || '';
-                        if (!match || txt.trim() !== (match.options[match.answer] || '').trim()) {
+                    for (const btn of buttons) {{
+                        const txt = (btn.querySelector('.option-text') || {{}}).textContent || '';
+                        if (!match || txt.trim() !== (match.options[match.answer] || '').trim()) {{
                             btn.click();
                             return true;
-                        }
-                    }
+                        }}
+                    }}
                     return false;
-                })()"""))
+                }})()"""))
             banner_ok = cdp.wait_for("Boolean(document.querySelector('#view-study .study-session-banner')) && Array.from(document.querySelectorAll('#view-study .study-session-banner button')).some(b => b.textContent.includes('Làm lại'))", timeout=8)
             if banner_ok:
                 cdp.eval_js("""(() => {
@@ -677,10 +722,10 @@ def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
                     const b = Array.from(document.querySelectorAll('#view-study .study-session-banner button')).find(x => x.textContent.includes('Thoát làm lại'));
                     if (b) b.click();
                 })()""")
-            report.check(study_ready and wrong_clicked and banner_ok and exit_ok, "E2E #study/TTHCM: lam sai -> banner lam lai -> thoat lam lai")
+            report.check(study_ready and wrong_clicked and banner_ok and exit_ok, f"E2E #study/{tthcm_code}: lam sai -> banner lam lai -> thoat lam lai")
 
-            # Test 6: Theory View (#theory/TTHCM)
-            cdp.eval_js("QuizApp.App.navigate('theory', 'TTHCM')")
+            # Test 6: Theory View (#theory/<tthcm_code>)
+            cdp.eval_js(f"QuizApp.App.navigate('theory', {json.dumps(tthcm_code)})")
             theory_ok = cdp.wait_for("document.querySelectorAll('#view-theory .theory-chapter-item').length === 6", timeout=10)
             theory_info = cdp.eval_js("""(() => {
                 const first = document.querySelector('#view-theory .theory-chapter-item');
@@ -691,7 +736,7 @@ def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
             })()""")
             report.check(
                 theory_ok and theory_info["hasHeading"] and theory_info["hasExerciseBtn"],
-                "E2E #theory/TTHCM: 6 chuong, noi dung ly thuyet & nut bai tap",
+                f"E2E #theory/{tthcm_code}: 6 chuong, noi dung ly thuyet & nut bai tap",
                 str(theory_info),
             )
 
@@ -781,13 +826,13 @@ def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
                 if (tab) tab.click();
             })()""")
             reloaded_q_ok = cdp.wait_for(f"(() => {{ const tab = Array.from(document.querySelectorAll('#view-admin .tab-btn')).find(b => b.textContent.includes('Câu hỏi trắc nghiệm')); const m = tab ? tab.textContent.match(/\\((\\d+)\\)/) : null; return m && Number(m[1]) === {before_count - 1}; }})()", timeout=8)
-            has_del_key = cdp.eval_js("""(() => {
+            has_del_key = cdp.eval_js(f"""(() => {{
                 const raw = localStorage.getItem('quiz_app_admin_overrides_v1');
                 if (!raw) return false;
                 const parsed = JSON.parse(raw);
-                const bank = parsed && parsed.banks && parsed.banks.TTHCM;
+                const bank = parsed && parsed.banks && parsed.banks[{json.dumps(tthcm_code)}];
                 return Boolean(bank && Array.isArray(bank.deletedQuestionKeys) && bank.deletedQuestionKeys.length >= 1);
-            })()""")
+            }})()""")
             cdp.eval_js("localStorage.removeItem('quiz_app_admin_overrides_v1'); QuizApp.DataLoader.invalidateCache();")
             report.check(
                 del_again_ok and reloaded_admin and reloaded_q_ok and bool(has_del_key),
@@ -835,8 +880,17 @@ def run_remote_url_check(report: CheckReport, target_url: str) -> None:
         cdp: Optional[CDPClient] = None
         try:
             proc, cdp = launch_browser_cdp(browser_path, td)
-            cdp.call("Page.navigate", {"url": f"{base}/#exam/TTHCM"})
-            ok = cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=15)
+            cdp.call("Page.navigate", {"url": f"{base}/#home"})
+            home_ok = cdp.wait_for("document.querySelectorAll('#view-home .subject-card').length >= 1", timeout=15)
+            clicked = cdp.eval_js("""(() => {
+                const cards = Array.from(document.querySelectorAll('#view-home .subject-card'));
+                const card = cards.find(c => c.textContent.includes('Tư tưởng Hồ Chí Minh'));
+                if (!card) return false;
+                const btn = Array.from(card.querySelectorAll('button')).find(b => b.textContent.trim() === 'Ôn thi');
+                if (btn) { btn.click(); return true; }
+                return false;
+            })()""")
+            ok = home_ok and clicked and cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=15)
             info = cdp.eval_js("""(async () => {
                 const cards = Array.from(document.querySelectorAll('#view-exam .exam-set-card'));
                 const titles = cards.map(c => (c.querySelector('.exam-set-title') || {}).textContent || '');
@@ -846,7 +900,9 @@ def run_remote_url_check(report: CheckReport, target_url: str) -> None:
                     const r = await fetch(h, { method: 'HEAD' });
                     statuses.push({ href: h, status: r.status });
                 }
-                return { count: cards.length, titles, statuses };
+                const headerText = (document.getElementById('view-exam') || {}).textContent || '';
+                const m = headerText.match(/Ngân hàng hiện có\\s+(\\d+)\\s+câu hỏi/);
+                return { count: cards.length, titles, questionCount: m ? Number(m[1]) : -1, statuses };
             })()""")
             report.check(ok and info["count"] == 2, "Live site hien du 2 de HK232 & HK241", str(info))
             js_exc, con_err, http_err = collect_browser_issues(cdp, allow_api_status_404=True)
@@ -876,7 +932,7 @@ def main() -> int:
     else:
         meta = run_static_checks(report)
         if not args.skip_browser:
-            run_local_e2e(report, meta.get("admin_cfg", {}))
+            run_local_e2e(report, meta)
 
     safe_print("\n===========================================")
     safe_print(f"TONG KET: {report.passed} PASS | {report.failed} FAIL")

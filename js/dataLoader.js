@@ -9,6 +9,24 @@
   var subjectBankCache = new Map();
   var memoryAdminOverrides = null;
   var lastAdminSaveError = null;
+  var lastServerSubjectsSignature = '';
+
+  function computeSubjectsSignature(rawSubjects) {
+    if (!Array.isArray(rawSubjects)) return '';
+    var parts = [];
+    for (var i = 0; i < rawSubjects.length; i += 1) {
+      var s = rawSubjects[i];
+      if (!s || typeof s !== 'object') continue;
+      parts.push([
+        String(s.code || '').trim(),
+        String(s.name || '').trim(),
+        String(s.dataFile || '').trim(),
+        String(Number(s.questionCount) || 0),
+        String(Number(s.chapterCount) || 0)
+      ].join('|'));
+    }
+    return parts.join(';;');
+  }
 
   function sanitizeDeletedQuestionKeys(rawKeys) {
     if (!Array.isArray(rawKeys)) return [];
@@ -87,6 +105,7 @@
       }
     }
     return {
+      baseSignature: typeof overrides.baseSignature === 'string' ? overrides.baseSignature : '',
       subjects: Array.isArray(overrides.subjects) ? overrides.subjects : null,
       banks: banksOut,
       deletedFiles: Array.isArray(overrides.deletedFiles) ? overrides.deletedFiles : []
@@ -109,6 +128,7 @@
 
   function createEmptyOverrides() {
     return {
+      baseSignature: '',
       subjects: null,
       banks: {},
       deletedFiles: []
@@ -127,6 +147,7 @@
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') return createEmptyOverrides();
       return {
+        baseSignature: typeof parsed.baseSignature === 'string' ? parsed.baseSignature : '',
         subjects: Array.isArray(parsed.subjects) ? parsed.subjects : null,
         banks: parsed.banks && typeof parsed.banks === 'object' && !Array.isArray(parsed.banks)
           ? parsed.banks
@@ -158,6 +179,11 @@
       }
       return { ok: true };
     }
+
+    var nextSig = (typeof overrides.baseSignature === 'string' && overrides.baseSignature)
+      ? overrides.baseSignature
+      : lastServerSubjectsSignature;
+    overrides.baseSignature = nextSig || '';
 
     var toStore = buildStorageFriendlyOverrides(overrides);
     var serialized = JSON.stringify(toStore);
@@ -498,25 +524,22 @@
   }
 
   function loadSubjects() {
-    var overrides = getAdminOverrides();
-    if (Array.isArray(overrides.subjects)) {
-      var fromOverride = overrides.subjects.map(function (item, idx) {
-        var meta = normalizeSubjectMeta(item, idx);
-        if (overrides.banks && overrides.banks[meta.code]) {
-          var ovBank = buildNormalizedBank(overrides.banks[meta.code], meta.code, meta.name);
-          applyBankSummaryToSubjectMeta(meta, ovBank);
-        }
-        return meta;
-      });
-      return Promise.resolve(fromOverride);
-    }
-
     return fetchJson(SUBJECTS_INDEX_URL, 'danh sách môn học (data/subjects.json)')
       .then(function (data) {
         if (!data || !Array.isArray(data.subjects)) {
           throw new Error('Tệp data/subjects.json thiếu trường mảng "subjects".');
         }
-        return data.subjects.map(function (item, idx) {
+        var serverSig = computeSubjectsSignature(data.subjects);
+        lastServerSubjectsSignature = serverSig;
+
+        var overrides = getAdminOverrides();
+        if (hasAdminOverrides() && (!overrides.baseSignature || overrides.baseSignature !== serverSig)) {
+          clearAdminOverrides();
+          overrides = createEmptyOverrides();
+        }
+
+        var sourceList = Array.isArray(overrides.subjects) ? overrides.subjects : data.subjects;
+        return sourceList.map(function (item, idx) {
           var meta = normalizeSubjectMeta(item, idx);
           if (overrides.banks && overrides.banks[meta.code]) {
             var ovBank = buildNormalizedBank(overrides.banks[meta.code], meta.code, meta.name);
@@ -524,6 +547,20 @@
           }
           return meta;
         });
+      })
+      .catch(function (err) {
+        var fallbackOv = getAdminOverrides();
+        if (Array.isArray(fallbackOv.subjects)) {
+          return fallbackOv.subjects.map(function (item, idx) {
+            var meta = normalizeSubjectMeta(item, idx);
+            if (fallbackOv.banks && fallbackOv.banks[meta.code]) {
+              var ovBank = buildNormalizedBank(fallbackOv.banks[meta.code], meta.code, meta.name);
+              applyBankSummaryToSubjectMeta(meta, ovBank);
+            }
+            return meta;
+          });
+        }
+        throw err;
       });
   }
 
@@ -619,6 +656,7 @@
 
   function saveAdminSubjectsOverride(subjectsList) {
     var overrides = getAdminOverrides();
+    overrides.baseSignature = lastServerSubjectsSignature || overrides.baseSignature || '';
     overrides.subjects = Array.isArray(subjectsList)
       ? subjectsList.map(function (s, idx) {
           var meta = normalizeSubjectMeta(s, idx);
@@ -643,6 +681,7 @@
     if (!code) return null;
     var normalizedBank = buildNormalizedBank(bankPayload || {}, code, bankPayload && bankPayload.subjectName);
     var overrides = getAdminOverrides();
+    overrides.baseSignature = lastServerSubjectsSignature || overrides.baseSignature || '';
     overrides.banks[code] = {
       subjectCode: normalizedBank.subjectCode,
       subjectName: normalizedBank.subjectName,
@@ -675,6 +714,7 @@
     var toCode = String(newCode || '').trim();
     if (!fromCode || !toCode) return null;
     var overrides = getAdminOverrides();
+    overrides.baseSignature = lastServerSubjectsSignature || overrides.baseSignature || '';
     if (fromCode !== toCode && overrides.banks && overrides.banks[fromCode]) {
       delete overrides.banks[fromCode];
     }
@@ -714,6 +754,7 @@
     var code = String(subjectCode || '').trim();
     if (!code) return;
     var overrides = getAdminOverrides();
+    overrides.baseSignature = lastServerSubjectsSignature || overrides.baseSignature || '';
     if (overrides.banks && overrides.banks[code]) {
       delete overrides.banks[code];
     }
