@@ -725,7 +725,7 @@ def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
             renamed_ok = cdp.wait_for("Array.from(document.querySelectorAll('#view-admin .admin-row-card .badge-code')).some(b => b.textContent.trim() === 'IT102')", timeout=8)
             report.check(admin_ready and clicked_edit and code_editable and renamed_ok, "E2E Admin: sua va doi ma mon IT101 -> IT102")
 
-            # Switch to Questions tab -> immediate delete -> Undo 5s banner -> restore
+            # Switch to Questions tab -> scroll down -> immediate delete -> floating Undo 5s banner in viewport -> restore
             cdp.eval_js("""(() => {
                 const tab = Array.from(document.querySelectorAll('#view-admin .tab-btn')).find(b => b.textContent.includes('Câu hỏi trắc nghiệm'));
                 if (tab) tab.click();
@@ -737,11 +737,19 @@ def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
                 return m ? Number(m[1]) : 0;
             })()""")
             cdp.eval_js("""(() => {
-                const firstRow = document.querySelector('#view-admin .admin-row-card');
-                const delBtn = Array.from(firstRow.querySelectorAll('button')).find(b => b.textContent.trim() === 'Xóa');
+                window.scrollTo(0, 1200);
+                const rows = Array.from(document.querySelectorAll('#view-admin .admin-row-card'));
+                const targetRow = rows[Math.min(5, rows.length - 1)];
+                const delBtn = Array.from(targetRow.querySelectorAll('button')).find(b => b.textContent.trim() === 'Xóa');
                 if (delBtn) delBtn.click();
             })()""")
-            undo_banner_ok = cdp.wait_for("Boolean(document.querySelector('#view-admin .admin-undo-banner'))", timeout=5)
+            undo_banner_ok = cdp.wait_for("Boolean(document.querySelector('#admin-undo-floating-host .admin-undo-banner'))", timeout=5)
+            banner_in_viewport = cdp.eval_js("""(() => {
+                const b = document.querySelector('#admin-undo-floating-host .admin-undo-banner');
+                if (!b) return false;
+                const r = b.getBoundingClientRect();
+                return r.top >= 0 && r.bottom <= window.innerHeight && r.width > 100;
+            })()""")
             after_del_count = cdp.eval_js("""(() => {
                 const tab = Array.from(document.querySelectorAll('#view-admin .tab-btn')).find(b => b.textContent.includes('Câu hỏi trắc nghiệm'));
                 const m = tab ? tab.textContent.match(/\\((\\d+)\\)/) : null;
@@ -749,14 +757,42 @@ def run_local_e2e(report: CheckReport, admin_cfg: Dict[str, Any]) -> None:
             })()""")
             if undo_banner_ok:
                 cdp.eval_js("""(() => {
-                    const b = Array.from(document.querySelectorAll('#view-admin .admin-undo-banner button')).find(x => x.textContent.includes('Hoàn tác'));
+                    const b = Array.from(document.querySelectorAll('#admin-undo-floating-host .admin-undo-banner button')).find(x => x.textContent.includes('Hoàn tác'));
                     if (b) b.click();
                 })()""")
             restored_ok = cdp.wait_for(f"(() => {{ const tab = Array.from(document.querySelectorAll('#view-admin .tab-btn')).find(b => b.textContent.includes('Câu hỏi trắc nghiệm')); const m = tab ? tab.textContent.match(/\\((\\d+)\\)/) : null; return m && Number(m[1]) === {before_count}; }})()", timeout=6)
             report.check(
-                q_ready and before_count > 0 and undo_banner_ok and after_del_count == before_count - 1 and restored_ok,
-                "E2E Admin: xoa cau hoi -> Undo 5s -> khoi phuc dung so luong",
-                f"{before_count} -> {after_del_count} -> {before_count}",
+                q_ready and before_count > 0 and undo_banner_ok and bool(banner_in_viewport) and after_del_count == before_count - 1 and restored_ok,
+                "E2E Admin: cuon trang -> xoa -> Undo 5s noi trong man hinh -> khoi phuc",
+                f"{before_count} -> {after_del_count} -> {before_count}, inViewport={banner_in_viewport}",
+            )
+
+            # Delete again WITHOUT undoing -> reload page -> verify deletion persists!
+            cdp.eval_js("""(() => {
+                const firstRow = document.querySelector('#view-admin .admin-row-card');
+                const delBtn = Array.from(firstRow.querySelectorAll('button')).find(b => b.textContent.trim() === 'Xóa');
+                if (delBtn) delBtn.click();
+            })()""")
+            del_again_ok = cdp.wait_for(f"(() => {{ const tab = Array.from(document.querySelectorAll('#view-admin .tab-btn')).find(b => b.textContent.includes('Câu hỏi trắc nghiệm')); const m = tab ? tab.textContent.match(/\\((\\d+)\\)/) : null; return m && Number(m[1]) === {before_count - 1}; }})()", timeout=6)
+            cdp.call("Page.reload", {"ignoreCache": True})
+            reloaded_admin = cdp.wait_for("document.querySelectorAll('#view-admin .tab-btn').length >= 3", timeout=10)
+            cdp.eval_js("""(() => {
+                const tab = Array.from(document.querySelectorAll('#view-admin .tab-btn')).find(b => b.textContent.includes('Câu hỏi trắc nghiệm'));
+                if (tab) tab.click();
+            })()""")
+            reloaded_q_ok = cdp.wait_for(f"(() => {{ const tab = Array.from(document.querySelectorAll('#view-admin .tab-btn')).find(b => b.textContent.includes('Câu hỏi trắc nghiệm')); const m = tab ? tab.textContent.match(/\\((\\d+)\\)/) : null; return m && Number(m[1]) === {before_count - 1}; }})()", timeout=8)
+            has_del_key = cdp.eval_js("""(() => {
+                const raw = localStorage.getItem('quiz_app_admin_overrides_v1');
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                const bank = parsed && parsed.banks && parsed.banks.TTHCM;
+                return Boolean(bank && Array.isArray(bank.deletedQuestionKeys) && bank.deletedQuestionKeys.length >= 1);
+            })()""")
+            cdp.eval_js("localStorage.removeItem('quiz_app_admin_overrides_v1'); QuizApp.DataLoader.invalidateCache();")
+            report.check(
+                del_again_ok and reloaded_admin and reloaded_q_ok and bool(has_del_key),
+                "E2E Admin: xoa cau hoi -> F5 tai lai trang -> giu nguyen & luu deletedQuestionKeys",
+                f"expected={before_count - 1}, hasDelKey={has_del_key}",
             )
 
             # Test 8: Theme toggle

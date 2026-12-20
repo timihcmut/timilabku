@@ -1331,17 +1331,38 @@ def sync_subject(subj_cfg: Dict[str, Any], ai_cache: Optional[Dict[str, Any]] = 
             pdf_candidates.extend(qs)
             file_stats.append(st)
 
+    # Load previously deleted question keys from Admin so sync does not resurrect them.
+    existing_deleted_keys_list: List[str] = []
+    existing_deleted_keys_set = set()
+    if data_file.exists():
+        try:
+            existing_for_del = json.loads(data_file.read_text(encoding="utf-8"))
+            raw_del = existing_for_del.get("deletedQuestionKeys")
+            if isinstance(raw_del, list):
+                for dk in raw_del:
+                    norm_dk = normalize_for_dedup(dk) if isinstance(dk, str) else ""
+                    if norm_dk and norm_dk not in existing_deleted_keys_set:
+                        existing_deleted_keys_set.add(norm_dk)
+                        existing_deleted_keys_list.append(norm_dk)
+        except Exception:
+            pass
+
     # Deduplicate:
     # First seed establishes baseline IDs (TTHCM-001..050), custom overrides matching questions,
     # then docx and pdf add only non-duplicate questions.
     merged: List[Dict[str, Any]] = []
     key_to_index: Dict[str, int] = {}
     dup_counts: Counter = Counter()
+    skipped_deleted = 0
 
     def add_batch(items: List[Dict[str, Any]], allow_override: bool) -> None:
+        nonlocal skipped_deleted
         for item in items:
             norm_q = normalize_for_dedup(item["question"])
             if not norm_q:
+                continue
+            if norm_q in existing_deleted_keys_set:
+                skipped_deleted += 1
                 continue
             if norm_q in key_to_index:
                 if allow_override:
@@ -1491,6 +1512,11 @@ def sync_subject(subj_cfg: Dict[str, Any], ai_cache: Optional[Dict[str, Any]] = 
     }
     if existing_exam_sets:
         output_payload["examSets"] = existing_exam_sets
+    if existing_deleted_keys_list:
+        output_payload["deletedQuestionKeys"] = existing_deleted_keys_list
+        material_notes.append(
+            f"Đã giữ nguyên {len(existing_deleted_keys_list)} câu hỏi đã xóa từ trang Admin (lọc bỏ {skipped_deleted} lần khớp khi đồng bộ)."
+        )
     data_file.write_text(json.dumps(output_payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # Build report lines

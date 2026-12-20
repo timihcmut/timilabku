@@ -7,6 +7,91 @@
   var VALID_OPTION_KEYS = ['A', 'B', 'C', 'D'];
   var DATA_BUST_TOKEN = String(Date.now());
   var subjectBankCache = new Map();
+  var memoryAdminOverrides = null;
+  var lastAdminSaveError = null;
+
+  function sanitizeDeletedQuestionKeys(rawKeys) {
+    if (!Array.isArray(rawKeys)) return [];
+    var seen = new Set();
+    var out = [];
+    for (var i = 0; i < rawKeys.length; i += 1) {
+      var val = typeof rawKeys[i] === 'string' ? rawKeys[i].trim() : '';
+      if (val && !seen.has(val)) {
+        seen.add(val);
+        out.push(val);
+      }
+    }
+    return out;
+  }
+
+  function cloneOverridesSnapshot(src) {
+    return JSON.parse(JSON.stringify(src));
+  }
+
+  function freeSpaceByTrimmingHistory(ls) {
+    if (!ls || typeof ls.length !== 'number') return false;
+    var freed = false;
+    var keys = [];
+    for (var i = 0; i < ls.length; i += 1) {
+      var k = ls.key(i);
+      if (k && k.indexOf('quiz_app_subject_') === 0) {
+        keys.push(k);
+      }
+    }
+    for (var j = 0; j < keys.length; j += 1) {
+      try {
+        var raw = ls.getItem(keys[j]);
+        if (!raw) continue;
+        var parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.history)) continue;
+        var changed = false;
+        for (var h = parsed.history.length - 1; h >= 0; h -= 1) {
+          var entry = parsed.history[h];
+          if (entry && Array.isArray(entry.reviewItems) && entry.reviewItems.length > 0) {
+            entry.reviewItems = [];
+            changed = true;
+          }
+        }
+        if (changed) {
+          ls.setItem(keys[j], JSON.stringify(parsed));
+          freed = true;
+        }
+      } catch (err) {
+        // Skip malformed progress key
+      }
+    }
+    return freed;
+  }
+
+  function buildStorageFriendlyOverrides(overrides) {
+    var banksOut = {};
+    if (overrides.banks && typeof overrides.banks === 'object') {
+      var codes = Object.keys(overrides.banks);
+      for (var i = 0; i < codes.length; i += 1) {
+        var code = codes[i];
+        var b = overrides.banks[code];
+        if (!b || typeof b !== 'object') continue;
+        var copy = {
+          subjectCode: b.subjectCode,
+          subjectName: b.subjectName,
+          dataFile: b.dataFile || '',
+          studyMaterials: Array.isArray(b.studyMaterials) ? b.studyMaterials : [],
+          questions: Array.isArray(b.questions) ? b.questions : []
+        };
+        var delKeys = sanitizeDeletedQuestionKeys(b.deletedQuestionKeys);
+        if (delKeys.length > 0) {
+          copy.deletedQuestionKeys = delKeys;
+        }
+        // Omit examSets from localStorage override to save quota; loadSubjectQuestions merges them from disk.
+        banksOut[code] = copy;
+      }
+    }
+    return {
+      subjects: Array.isArray(overrides.subjects) ? overrides.subjects : null,
+      banks: banksOut,
+      deletedFiles: Array.isArray(overrides.deletedFiles) ? overrides.deletedFiles : []
+    };
+  }
 
   function getSafeLocalStorage() {
     try {
@@ -31,6 +116,9 @@
   }
 
   function getAdminOverrides() {
+    if (memoryAdminOverrides) {
+      return cloneOverridesSnapshot(memoryAdminOverrides);
+    }
     var ls = getSafeLocalStorage();
     if (!ls) return createEmptyOverrides();
     try {
@@ -53,20 +141,54 @@
   }
 
   function persistAdminOverrides(overrides) {
+    var hasSubs = Array.isArray(overrides.subjects);
+    var hasBanks = overrides.banks && Object.keys(overrides.banks).length > 0;
+    var hasDels = Array.isArray(overrides.deletedFiles) && overrides.deletedFiles.length > 0;
     var ls = getSafeLocalStorage();
-    if (!ls) return;
-    try {
-      var hasSubs = Array.isArray(overrides.subjects);
-      var hasBanks = overrides.banks && Object.keys(overrides.banks).length > 0;
-      var hasDels = Array.isArray(overrides.deletedFiles) && overrides.deletedFiles.length > 0;
-      if (!hasSubs && !hasBanks && !hasDels) {
-        ls.removeItem(ADMIN_OVERRIDES_KEY);
-      } else {
-        ls.setItem(ADMIN_OVERRIDES_KEY, JSON.stringify(overrides));
+
+    if (!hasSubs && !hasBanks && !hasDels) {
+      memoryAdminOverrides = null;
+      lastAdminSaveError = null;
+      if (ls) {
+        try {
+          ls.removeItem(ADMIN_OVERRIDES_KEY);
+        } catch (err) {
+          // Ignore removal errors
+        }
       }
-    } catch (err) {
-      // Ignore storage quota/access errors
+      return { ok: true };
     }
+
+    var toStore = buildStorageFriendlyOverrides(overrides);
+    var serialized = JSON.stringify(toStore);
+
+    if (ls) {
+      try {
+        ls.setItem(ADMIN_OVERRIDES_KEY, serialized);
+        memoryAdminOverrides = null;
+        lastAdminSaveError = null;
+        return { ok: true };
+      } catch (err) {
+        if (freeSpaceByTrimmingHistory(ls)) {
+          try {
+            ls.setItem(ADMIN_OVERRIDES_KEY, serialized);
+            memoryAdminOverrides = null;
+            lastAdminSaveError = null;
+            return { ok: true };
+          } catch (retryErr) {
+            // Fall through to memory fallback
+          }
+        }
+      }
+    }
+
+    memoryAdminOverrides = cloneOverridesSnapshot(overrides);
+    lastAdminSaveError = 'Bộ nhớ trình duyệt đã đầy; thay đổi chỉ đang giữ tạm trong phiên này. Hãy bấm "Lưu trực tiếp vào data/" hoặc "Xuất JSON" ngay để không bị mất.';
+    return { ok: false, error: lastAdminSaveError };
+  }
+
+  function getLastAdminSaveError() {
+    return lastAdminSaveError;
   }
 
   function hasAdminOverrides() {
@@ -345,6 +467,7 @@
         : (fallbackName || subjectCode),
       studyMaterials: normalizeStudyMaterials(data && data.studyMaterials),
       examSets: normalizeExamSets(data && data.examSets, subjectCode),
+      deletedQuestionKeys: sanitizeDeletedQuestionKeys(data && data.deletedQuestionKeys),
       questions: normalizedQuestions
     };
   }
@@ -430,8 +553,6 @@
               var diskExamSets = normalizeExamSets(diskData && diskData.examSets, subjectCode);
               if (diskExamSets.length > 0) {
                 overriddenBank.examSets = diskExamSets;
-                overrides.banks[subjectCode].examSets = diskExamSets;
-                persistAdminOverrides(overrides);
               }
               subjectBankCache.set(subjectCode, overriddenBank);
               subjectMeta.questionCount = overriddenBank.questions.length;
@@ -528,6 +649,7 @@
       dataFile: typeof dataFile === 'string' && dataFile.trim() ? dataFile.trim() : '',
       studyMaterials: normalizedBank.studyMaterials,
       examSets: normalizedBank.examSets,
+      deletedQuestionKeys: normalizedBank.deletedQuestionKeys,
       questions: normalizedBank.questions
     };
 
@@ -567,6 +689,7 @@
       dataFile: typeof dataFile === 'string' && dataFile.trim() ? dataFile.trim() : '',
       studyMaterials: normalizedBank.studyMaterials,
       examSets: normalizedBank.examSets,
+      deletedQuestionKeys: normalizedBank.deletedQuestionKeys,
       questions: normalizedBank.questions
     };
     if (Array.isArray(overrides.subjects)) {
@@ -626,6 +749,7 @@
     invalidateCache: invalidateCache,
     loadAdminConfig: loadAdminConfig,
     getAdminOverrides: getAdminOverrides,
+    getLastAdminSaveError: getLastAdminSaveError,
     hasAdminOverrides: hasAdminOverrides,
     saveAdminSubjectsOverride: saveAdminSubjectsOverride,
     saveAdminBankOverride: saveAdminBankOverride,

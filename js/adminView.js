@@ -100,6 +100,54 @@
     return JSON.parse(JSON.stringify(obj));
   }
 
+  function normalizeQuestionKey(text) {
+    if (typeof text !== 'string') return '';
+    return text
+      .replace(/^\s*(?:câu|cau|question|bài)\s*\d+\s*[:.)\-–—]\s*/i, '')
+      .toLowerCase()
+      .replace(/[“”"'‘’`]/g, '')
+      .replace(/[.,;:?!…()\[\]{}\-–—/\\]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function warnIfStorageError() {
+    var DataLoader = QuizApp.DataLoader;
+    if (DataLoader && typeof DataLoader.getLastAdminSaveError === 'function') {
+      var errMsg = DataLoader.getLastAdminSaveError();
+      if (errMsg) {
+        notifyToast(errMsg, 'error');
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function getFloatingUndoHost() {
+    var host = document.getElementById('admin-undo-floating-host');
+    if (!host && document.body) {
+      host = document.createElement('div');
+      host.id = 'admin-undo-floating-host';
+      host.className = 'admin-undo-floating-host';
+      document.body.appendChild(host);
+    }
+    return host;
+  }
+
+  function clearFloatingUndoHost() {
+    var host = document.getElementById('admin-undo-floating-host');
+    if (host) {
+      host.textContent = '';
+    }
+  }
+
+  function removeFloatingUndoHost() {
+    var host = document.getElementById('admin-undo-floating-host');
+    if (host && host.parentNode) {
+      host.parentNode.removeChild(host);
+    }
+  }
+
   function normalizeSearchText(str) {
     if (typeof str !== 'string') return '';
     return str
@@ -404,6 +452,7 @@
       dataFile: meta.dataFile,
       studyMaterials: cloneJson(Array.isArray(bank.studyMaterials) ? bank.studyMaterials : []),
       examSets: cloneJson(Array.isArray(bank.examSets) ? bank.examSets : []),
+      deletedQuestionKeys: cloneJson(Array.isArray(bank.deletedQuestionKeys) ? bank.deletedQuestionKeys : []),
       questions: cloneJson(Array.isArray(bank.questions) ? bank.questions : [])
     };
     state.banksByCode[subjectCode] = copy;
@@ -411,17 +460,23 @@
   }
 
   function clearPendingUndo(state) {
-    if (!state || !state.pendingUndo) return;
+    if (!state || !state.pendingUndo) {
+      clearFloatingUndoHost();
+      return;
+    }
     if (state.pendingUndo.timerId) {
       clearInterval(state.pendingUndo.timerId);
     }
     state.pendingUndo = null;
+    clearFloatingUndoHost();
   }
 
-  function renderUndoBanner(container, state, bank, undoHost) {
+  function renderUndoBanner(container, state, bank) {
+    var undoHost = getFloatingUndoHost();
+    if (!undoHost) return;
     undoHost.textContent = '';
     var pending = state.pendingUndo;
-    if (!pending || pending.subjectCode !== state.selectedSubjectCode) {
+    if (!pending || pending.subjectCode !== state.selectedSubjectCode || !bank) {
       return;
     }
 
@@ -453,22 +508,30 @@
     undoBtn.type = 'button';
     undoBtn.addEventListener('click', function () {
       if (state !== activeState || !state.pendingUndo) return;
+      var savedScrollY = root.scrollY || 0;
       var restoreData = state.pendingUndo;
       clearPendingUndo(state);
       var insertAt = Math.min(Math.max(0, restoreData.index), bank.questions.length);
       bank.questions.splice(insertAt, 0, restoreData.question);
+      if (restoreData.addedDeletedKey && restoreData.deletedKey && Array.isArray(bank.deletedQuestionKeys)) {
+        bank.deletedQuestionKeys = bank.deletedQuestionKeys.filter(function (k) {
+          return k !== restoreData.deletedKey;
+        });
+      }
+      if (state.dirtyBankCodes) state.dirtyBankCodes.add(restoreData.subjectCode);
       syncSubjectSummaryFromBank(state, restoreData.subjectCode);
       QuizApp.DataLoader.saveAdminBankOverride(restoreData.subjectCode, bank, bank.dataFile);
       QuizApp.DataLoader.saveAdminSubjectsOverride(state.subjects);
+      warnIfStorageError();
       notifyToast('Đã khôi phục câu hỏi ' + restoreData.question.id, 'success');
       renderDashboard(container, state);
+      root.scrollTo(0, savedScrollY);
     });
 
     var dismissBtn = el('button', 'btn btn-ghost btn-sm', 'Đóng');
     dismissBtn.type = 'button';
     dismissBtn.addEventListener('click', function () {
       clearPendingUndo(state);
-      undoHost.textContent = '';
     });
 
     actionsWrap.appendChild(undoBtn);
@@ -754,9 +817,25 @@
 
     var DataLoader = QuizApp.DataLoader;
     var overrides = DataLoader.getAdminOverrides();
+    var mergedBanks = Object.assign({}, overrides.banks || {});
+    if (state.dirtyBankCodes) {
+      state.dirtyBankCodes.forEach(function (code) {
+        var memBank = state.banksByCode[code];
+        if (!memBank) return;
+        mergedBanks[code] = {
+          subjectCode: memBank.subjectCode || code,
+          subjectName: memBank.subjectName || code,
+          dataFile: memBank.dataFile || '',
+          studyMaterials: Array.isArray(memBank.studyMaterials) ? memBank.studyMaterials : [],
+          examSets: Array.isArray(memBank.examSets) ? memBank.examSets : [],
+          deletedQuestionKeys: Array.isArray(memBank.deletedQuestionKeys) ? memBank.deletedQuestionKeys : [],
+          questions: Array.isArray(memBank.questions) ? memBank.questions : []
+        };
+      });
+    }
     var payload = {
       subjects: state.subjects,
-      banks: overrides.banks || {},
+      banks: mergedBanks,
       deletedFiles: overrides.deletedFiles || []
     };
 
@@ -780,6 +859,7 @@
         return;
       }
 
+      if (state.dirtyBankCodes) state.dirtyBankCodes.clear();
       DataLoader.clearAdminOverrides();
       state.banksByCode = {};
       await loadAllSubjectsAndBanks(state);
@@ -861,6 +941,9 @@
       if (Array.isArray(bank.examSets) && bank.examSets.length > 0) {
         exportPayload.examSets = bank.examSets;
       }
+      if (Array.isArray(bank.deletedQuestionKeys) && bank.deletedQuestionKeys.length > 0) {
+        exportPayload.deletedQuestionKeys = bank.deletedQuestionKeys;
+      }
       downloadJsonFile(filename, exportPayload);
       notifyToast('Đã tải xuống ' + filename, 'success');
     });
@@ -878,6 +961,7 @@
       });
       if (!ok || state !== activeState) return;
       clearPendingUndo(state);
+      if (state.dirtyBankCodes) state.dirtyBankCodes.clear();
       DataLoader.clearAdminOverrides();
       state.banksByCode = {};
       state.editingSubjectCode = null;
@@ -955,6 +1039,12 @@
       renderChaptersTab(container, tabHost, state);
     } else {
       renderQuestionsTab(container, tabHost, state);
+    }
+
+    if (state.pendingUndo) {
+      renderUndoBanner(container, state, selectedBank);
+    } else {
+      clearFloatingUndoHost();
     }
   }
 
@@ -1108,6 +1198,10 @@
           state.pendingUndo.subjectCode = newCode;
         }
 
+        if (state.dirtyBankCodes) {
+          state.dirtyBankCodes.delete(oldCode);
+          state.dirtyBankCodes.add(newCode);
+        }
         QuizApp.DataLoader.renameAdminSubjectOverride(oldCode, newCode, oldBank, dataFile);
         if (QuizApp.Storage && typeof QuizApp.Storage.renameSubjectProgress === 'function') {
           QuizApp.Storage.renameSubjectProgress(oldCode, newCode);
@@ -1120,6 +1214,7 @@
         if (state.banksByCode[oldCode]) {
           state.banksByCode[oldCode].subjectName = name;
           state.banksByCode[oldCode].dataFile = dataFile;
+          if (state.dirtyBankCodes) state.dirtyBankCodes.add(oldCode);
           QuizApp.DataLoader.saveAdminBankOverride(oldCode, state.banksByCode[oldCode], dataFile);
         }
         notifyToast('Đã cập nhật môn học ' + oldCode, 'success');
@@ -1140,15 +1235,18 @@
           dataFile: dataFile,
           studyMaterials: [],
           examSets: [],
+          deletedQuestionKeys: [],
           questions: []
         };
         state.banksByCode[newCode] = newBank;
         state.selectedSubjectCode = newCode;
+        if (state.dirtyBankCodes) state.dirtyBankCodes.add(newCode);
         QuizApp.DataLoader.saveAdminBankOverride(newCode, newBank, dataFile);
         notifyToast('Đã thêm môn học mới ' + newCode, 'success');
       }
 
       QuizApp.DataLoader.saveAdminSubjectsOverride(state.subjects);
+      warnIfStorageError();
       state.editingSubjectCode = null;
       renderDashboard(container, state);
     });
@@ -1395,9 +1493,11 @@
           });
           if (!ok || state !== activeState) return;
           bank.studyMaterials.splice(idx, 1);
+          if (state.dirtyBankCodes) state.dirtyBankCodes.add(state.selectedSubjectCode);
           syncSubjectSummaryFromBank(state, state.selectedSubjectCode);
           QuizApp.DataLoader.saveAdminBankOverride(state.selectedSubjectCode, bank, bank.dataFile);
           QuizApp.DataLoader.saveAdminSubjectsOverride(state.subjects);
+          warnIfStorageError();
           state.editingChapterIndex = null;
           notifyToast('Đã xóa chương lý thuyết.', 'info');
           renderDashboard(container, state);
@@ -1625,9 +1725,11 @@
         return (Number(a.chapterNumber) || 0) - (Number(b.chapterNumber) || 0);
       });
 
+      if (state.dirtyBankCodes) state.dirtyBankCodes.add(state.selectedSubjectCode);
       syncSubjectSummaryFromBank(state, state.selectedSubjectCode);
       QuizApp.DataLoader.saveAdminBankOverride(state.selectedSubjectCode, bank, bank.dataFile);
       QuizApp.DataLoader.saveAdminSubjectsOverride(state.subjects);
+      warnIfStorageError();
       state.editingChapterIndex = null;
       notifyToast('Đã lưu nội dung lý thuyết chương!', 'success');
       renderDashboard(container, state);
@@ -1893,9 +1995,11 @@
         }
       }
 
+      if (state.dirtyBankCodes) state.dirtyBankCodes.add(state.selectedSubjectCode);
       syncSubjectSummaryFromBank(state, state.selectedSubjectCode);
       QuizApp.DataLoader.saveAdminBankOverride(state.selectedSubjectCode, bank, bank.dataFile);
       QuizApp.DataLoader.saveAdminSubjectsOverride(state.subjects);
+      warnIfStorageError();
       state.editingQuestionId = null;
       notifyToast(isNew ? 'Đã thêm câu hỏi ' + qId : 'Đã cập nhật câu hỏi ' + qId, 'success');
       renderDashboard(container, state);
@@ -1907,10 +2011,6 @@
 
   function renderQuestionListBody(container, state, bank, host) {
     host.textContent = '';
-
-    var undoHost = document.createElement('div');
-    host.appendChild(undoHost);
-    renderUndoBanner(container, state, bank, undoHost);
 
     var normQuery = normalizeSearchText(state.questionSearchQuery || '');
     var filtered = bank.questions.filter(function (q) {
@@ -1985,17 +2085,33 @@
         var origIndex = bank.questions.indexOf(q);
         if (origIndex === -1) return;
 
+        var savedScrollY = root.scrollY || 0;
         clearPendingUndo(state);
         bank.questions.splice(origIndex, 1);
+
+        var delKey = normalizeQuestionKey(q.question);
+        var addedDeletedKey = false;
+        if (!Array.isArray(bank.deletedQuestionKeys)) {
+          bank.deletedQuestionKeys = [];
+        }
+        if (delKey && bank.deletedQuestionKeys.indexOf(delKey) === -1) {
+          bank.deletedQuestionKeys.push(delKey);
+          addedDeletedKey = true;
+        }
+
+        if (state.dirtyBankCodes) state.dirtyBankCodes.add(state.selectedSubjectCode);
         syncSubjectSummaryFromBank(state, state.selectedSubjectCode);
         QuizApp.DataLoader.saveAdminBankOverride(state.selectedSubjectCode, bank, bank.dataFile);
         QuizApp.DataLoader.saveAdminSubjectsOverride(state.subjects);
+        warnIfStorageError();
         if (state.editingQuestionId === q.id) state.editingQuestionId = null;
 
         var pending = {
           subjectCode: state.selectedSubjectCode,
           question: q,
           index: origIndex,
+          deletedKey: delKey,
+          addedDeletedKey: addedDeletedKey,
           remainingSec: 5,
           timerId: null,
           updateUi: null
@@ -2008,10 +2124,6 @@
           pending.remainingSec -= 1;
           if (pending.remainingSec <= 0) {
             clearPendingUndo(state);
-            var activeBanner = container.querySelector('.admin-undo-banner');
-            if (activeBanner && activeBanner.parentNode) {
-              activeBanner.parentNode.textContent = '';
-            }
             return;
           }
           if (typeof pending.updateUi === 'function') {
@@ -2021,6 +2133,7 @@
 
         state.pendingUndo = pending;
         renderDashboard(container, state);
+        root.scrollTo(0, savedScrollY);
       });
 
       rowActions.appendChild(editBtn);
@@ -2149,6 +2262,7 @@
       questionFilterTopic: '',
       questionSearchQuery: '',
       questionPage: 1,
+      dirtyBankCodes: new Set(),
       pendingUndo: null
     };
 
@@ -2180,6 +2294,7 @@
   function cleanup() {
     renderToken += 1;
     clearPendingUndo(activeState);
+    removeFloatingUndoHost();
     activeState = null;
   }
 

@@ -257,6 +257,17 @@ class AdminRequestHandler(SimpleHTTPRequestHandler):
                 }
                 if isinstance(bank_payload.get("examSets"), list) and len(bank_payload.get("examSets")) > 0:
                     clean_payload["examSets"] = bank_payload["examSets"]
+                raw_deleted_keys = bank_payload.get("deletedQuestionKeys")
+                if isinstance(raw_deleted_keys, list) and len(raw_deleted_keys) > 0:
+                    seen_keys = set()
+                    clean_deleted_keys: List[str] = []
+                    for dk in raw_deleted_keys:
+                        val = str(dk).strip() if isinstance(dk, str) else ""
+                        if val and val not in seen_keys:
+                            seen_keys.add(val)
+                            clean_deleted_keys.append(val)
+                    if clean_deleted_keys:
+                        clean_payload["deletedQuestionKeys"] = clean_deleted_keys
                 target_path.write_text(
                     json.dumps(clean_payload, ensure_ascii=False, indent=2) + "\n",
                     encoding="utf-8",
