@@ -69,13 +69,69 @@
       QuizApp.App.navigate(viewName, subjectCode, options);
     } else if (viewName === 'exam' && subjectCode) {
       var hash = '#exam/' + encodeURIComponent(subjectCode);
-      if (options && options.topic) {
-        hash += '?topic=' + encodeURIComponent(options.topic);
+      if (options && options.mode) {
+        hash += '?mode=' + encodeURIComponent(options.mode);
       }
       root.location.hash = hash;
+    } else if (viewName === 'subject' && subjectCode) {
+      root.location.hash = '#subject/' + encodeURIComponent(subjectCode);
     } else {
       root.location.hash = '#home';
     }
+  }
+
+  function syncUrlHash(state) {
+    if (!state || !state.subjectMeta || !state.subjectMeta.code) return;
+    try {
+      var params = new URLSearchParams();
+      if (state.scopeMode === 'chapter') {
+        params.set('mode', 'chapter');
+        if (state.selectedTopic) {
+          params.set('topic', state.selectedTopic);
+        }
+      } else if (state.selectedTopic) {
+        params.set('topic', state.selectedTopic);
+      }
+      var qs = params.toString();
+      var targetHash = '#study/' + encodeURIComponent(state.subjectMeta.code) + (qs ? '?' + qs : '');
+      if (root.location && root.location.hash !== targetHash && root.history && typeof root.history.replaceState === 'function') {
+        root.history.replaceState(null, '', targetHash);
+      }
+    } catch (err) {
+      // Ignore history errors
+    }
+  }
+
+  function persistStudySession(state) {
+    if (!state || !state.subjectMeta || !state.subjectMeta.code) return;
+    var Storage = QuizApp.Storage;
+    if (!Storage || typeof Storage.saveActiveStudySession !== 'function') return;
+
+    var answersObj = {};
+    state.sessionAnswers.forEach(function (val, qId) {
+      if (val && val.selectedKey) {
+        answersObj[qId] = {
+          selectedKey: val.selectedKey,
+          isCorrect: Boolean(val.isCorrect)
+        };
+      }
+    });
+
+    var currentQ = Array.isArray(state.displayedQuestions) && state.displayedQuestions[state.currentIndex]
+      ? state.displayedQuestions[state.currentIndex]
+      : null;
+
+    Storage.saveActiveStudySession(state.subjectMeta.code, {
+      version: 1,
+      subjectCode: state.subjectMeta.code,
+      scopeMode: state.scopeMode === 'chapter' ? 'chapter' : 'all',
+      selectedTopic: state.selectedTopic || null,
+      activeTab: state.activeTab || 'all',
+      currentIndex: state.currentIndex || 0,
+      currentQuestionId: currentQ ? currentQ.id : null,
+      retryWrongIds: state.retryWrongIds ? Array.from(state.retryWrongIds) : null,
+      sessionAnswers: answersObj
+    });
   }
 
   function notifyToast(message, type) {
@@ -270,6 +326,7 @@
     renderSessionBanner(state);
     renderQuestionArea(state);
     renderNavigatorStrip(state);
+    persistStudySession(state);
     notifyToast('Bắt đầu làm lại ' + wrongIds.length + ' câu làm sai trong lượt này.', 'info');
   }
 
@@ -340,6 +397,7 @@
         renderSessionBanner(state);
         renderQuestionArea(state);
         renderNavigatorStrip(state);
+        persistStudySession(state);
       });
       actions.appendChild(exitBtn);
     }
@@ -560,6 +618,7 @@
           refreshDisplayedQuestions(state, targetId);
           renderQuestionArea(state);
           renderNavigatorStrip(state);
+          persistStudySession(state);
         });
 
         grid.appendChild(btn);
@@ -610,11 +669,13 @@
       }
       refreshDisplayedQuestions(state);
       syncScopeControls(state);
+      syncUrlHash(state);
       updateSummaryAndTabCounts(state);
       renderStudyProgressBar(state);
       renderQuestionArea(state);
       renderNavigatorStrip(state);
       renderStudyMaterialsPanel(state);
+      persistStudySession(state);
     });
 
     box.appendChild(title);
@@ -755,6 +816,7 @@
           renderSessionBanner(state);
           renderQuestionArea(state);
           renderNavigatorStrip(state);
+          persistStudySession(state);
         });
 
         optionsList.appendChild(optBtn);
@@ -811,6 +873,7 @@
       state.sessionAnswers.delete(q.id);
       renderQuestionArea(state);
       renderNavigatorStrip(state);
+      persistStudySession(state);
     });
     actionsLeft.appendChild(retryCardBtn);
 
@@ -854,6 +917,7 @@
       refreshDisplayedQuestions(state, prevQuestion ? prevQuestion.id : null);
       renderQuestionArea(state);
       renderNavigatorStrip(state);
+      persistStudySession(state);
     });
 
     var nextBtn = document.createElement('button');
@@ -870,6 +934,7 @@
       refreshDisplayedQuestions(state, nextQuestion ? nextQuestion.id : null);
       renderQuestionArea(state);
       renderNavigatorStrip(state);
+      persistStudySession(state);
     });
 
     actionsRight.appendChild(prevBtn);
@@ -931,25 +996,24 @@
     titleWrap.appendChild(title);
     titleWrap.appendChild(badgesRow);
 
-    var switchExamBtn = document.createElement('button');
-    switchExamBtn.type = 'button';
-    switchExamBtn.className = 'btn btn-secondary';
-    switchExamBtn.appendChild(createSvgIcon('exam'));
-    var switchText = document.createElement('span');
-    switchText.textContent = state.selectedTopic ? 'Kiểm tra chương này' : 'Chuyển sang Ôn thi';
-    switchExamBtn.appendChild(switchText);
-    state.refs.switchExamText = switchText;
-    switchExamBtn.addEventListener('click', function () {
-      var navOpts = state.selectedTopic ? { topic: state.selectedTopic } : null;
-      navigateTo('exam', state.subjectMeta.code, navOpts);
-    });
-
     var headerActions = document.createElement('div');
     headerActions.className = 'row-wrap';
 
+    var backSubjectBtn = document.createElement('button');
+    backSubjectBtn.type = 'button';
+    backSubjectBtn.className = 'btn btn-outline btn-sm';
+    backSubjectBtn.appendChild(createSvgIcon('arrow-left'));
+    var backSubjectText = document.createElement('span');
+    backSubjectText.textContent = '← Về trang môn';
+    backSubjectBtn.appendChild(backSubjectText);
+    backSubjectBtn.addEventListener('click', function () {
+      navigateTo('subject', state.subjectMeta.code);
+    });
+    headerActions.appendChild(backSubjectBtn);
+
     var goTheoryBtn = document.createElement('button');
     goTheoryBtn.type = 'button';
-    goTheoryBtn.className = 'btn btn-outline';
+    goTheoryBtn.className = 'btn btn-outline btn-sm';
     goTheoryBtn.textContent = 'Học lý thuyết theo chương';
     goTheoryBtn.addEventListener('click', function () {
       var navOpts = state.selectedTopic ? { topic: state.selectedTopic } : null;
@@ -960,7 +1024,7 @@
     if (state.studyMaterials && state.studyMaterials.length > 0) {
       var toggleMatBtn = document.createElement('button');
       toggleMatBtn.type = 'button';
-      toggleMatBtn.className = 'btn btn-outline';
+      toggleMatBtn.className = 'btn btn-outline btn-sm';
       toggleMatBtn.setAttribute('aria-expanded', String(state.showMaterials));
       toggleMatBtn.textContent = state.showMaterials ? 'Ẩn tài liệu học' : 'Tài liệu học (' + state.studyMaterials.length + ' chương)';
       state.refs.toggleMaterialsBtn = toggleMatBtn;
@@ -974,7 +1038,49 @@
       headerActions.appendChild(toggleMatBtn);
     }
 
-    headerActions.appendChild(switchExamBtn);
+    var resetSessionBtn = document.createElement('button');
+    resetSessionBtn.type = 'button';
+    resetSessionBtn.className = 'btn btn-outline btn-sm';
+    resetSessionBtn.appendChild(createSvgIcon('rotate-ccw'));
+    var resetSessionText = document.createElement('span');
+    resetSessionText.textContent = 'Làm mới lượt luyện';
+    resetSessionBtn.appendChild(resetSessionText);
+    resetSessionBtn.addEventListener('click', function () {
+      if (state !== activeState) return;
+      state.sessionAnswers.clear();
+      state.retryWrongIds = null;
+      state.currentIndex = 0;
+      if (QuizApp.Storage && typeof QuizApp.Storage.clearActiveStudySession === 'function') {
+        QuizApp.Storage.clearActiveStudySession(state.subjectMeta.code);
+      }
+      refreshDisplayedQuestions(state);
+      renderSessionBanner(state);
+      renderQuestionArea(state);
+      renderNavigatorStrip(state);
+      notifyToast('Đã làm mới lượt luyện tập hiện tại.', 'info');
+    });
+    headerActions.appendChild(resetSessionBtn);
+
+    var goSetsBtn = document.createElement('button');
+    goSetsBtn.type = 'button';
+    goSetsBtn.className = 'btn btn-secondary btn-sm';
+    goSetsBtn.appendChild(createSvgIcon('exam'));
+    var goSetsText = document.createElement('span');
+    goSetsText.textContent = 'Luyện đề';
+    goSetsBtn.appendChild(goSetsText);
+    goSetsBtn.addEventListener('click', function () {
+      navigateTo('exam', state.subjectMeta.code, { mode: 'sets' });
+    });
+    headerActions.appendChild(goSetsBtn);
+
+    var goMockBtn = document.createElement('button');
+    goMockBtn.type = 'button';
+    goMockBtn.className = 'btn btn-outline btn-sm';
+    goMockBtn.textContent = 'Thi thử';
+    goMockBtn.addEventListener('click', function () {
+      navigateTo('exam', state.subjectMeta.code, { mode: 'mock' });
+    });
+    headerActions.appendChild(goMockBtn);
 
     headerBar.appendChild(titleWrap);
     headerBar.appendChild(headerActions);
@@ -1018,17 +1124,6 @@
       scopeSwitch.appendChild(btnScopeChap);
       scopeBar.appendChild(scopeSwitch);
 
-      var chapterQuizBtn = document.createElement('button');
-      chapterQuizBtn.type = 'button';
-      chapterQuizBtn.className = 'btn btn-secondary btn-sm';
-      chapterQuizBtn.textContent = 'Kiểm tra chương này';
-      chapterQuizBtn.addEventListener('click', function () {
-        var opts = state.selectedTopic ? { topic: state.selectedTopic } : null;
-        navigateTo('exam', state.subjectMeta.code, opts);
-      });
-      state.refs.chapterQuizBtn = chapterQuizBtn;
-      scopeBar.appendChild(chapterQuizBtn);
-
       var chapterPillsHost = document.createElement('div');
       chapterPillsHost.className = 'chapter-pills-grid';
       state.refs.chapterPillsHost = chapterPillsHost;
@@ -1046,12 +1141,14 @@
         }
         refreshDisplayedQuestions(state);
         syncScopeControls(state);
+        syncUrlHash(state);
         updateSummaryAndTabCounts(state);
         renderStudyProgressBar(state);
         renderSessionBanner(state);
         renderQuestionArea(state);
         renderNavigatorStrip(state);
         renderStudyMaterialsPanel(state);
+        persistStudySession(state);
       });
 
       btnScopeChap.addEventListener('click', function () {
@@ -1067,12 +1164,14 @@
         }
         refreshDisplayedQuestions(state);
         syncScopeControls(state);
+        syncUrlHash(state);
         updateSummaryAndTabCounts(state);
         renderStudyProgressBar(state);
         renderSessionBanner(state);
         renderQuestionArea(state);
         renderNavigatorStrip(state);
         renderStudyMaterialsPanel(state);
+        persistStudySession(state);
       });
 
       controlsCard.appendChild(scopeBar);
@@ -1121,6 +1220,7 @@
           renderSessionBanner(state);
           renderQuestionArea(state);
           renderNavigatorStrip(state);
+          persistStudySession(state);
         });
 
         state.refs.tabButtons[def.key] = tabBtn;
@@ -1163,11 +1263,13 @@
       state.currentIndex = 0;
       refreshDisplayedQuestions(state);
       syncScopeControls(state);
+      syncUrlHash(state);
       renderStudyProgressBar(state);
       renderSessionBanner(state);
       renderQuestionArea(state);
       renderNavigatorStrip(state);
       renderStudyMaterialsPanel(state);
+      persistStudySession(state);
     });
 
     state.refs.topicSelect = topicSelect;
@@ -1277,6 +1379,7 @@
 
         pill.addEventListener('click', function () {
           if (state !== activeState) return;
+          state.retryWrongIds = null;
           state.scopeMode = 'chapter';
           state.selectedTopic = topicName;
           state.currentIndex = 0;
@@ -1285,10 +1388,13 @@
           }
           refreshDisplayedQuestions(state);
           syncScopeControls(state);
+          syncUrlHash(state);
           renderStudyProgressBar(state);
+          renderSessionBanner(state);
           renderQuestionArea(state);
           renderNavigatorStrip(state);
           renderStudyMaterialsPanel(state);
+          persistStudySession(state);
         });
 
         pillsHost.appendChild(pill);
@@ -1458,6 +1564,10 @@
   async function render(container, subjectMeta, options) {
     if (!container) return;
 
+    if (activeState && activeState.pagehideHandler) {
+      root.removeEventListener('pagehide', activeState.pagehideHandler);
+      activeState.pagehideHandler = null;
+    }
     var token = ++renderToken;
     activeState = null;
 
@@ -1503,11 +1613,87 @@
 
     var progress = QuizApp.Storage.getSubjectProgress(subjectMeta.code);
     var topics = collectDistinctTopics(questions);
-    var initialTopic = '';
+    var validQuestionIds = new Set();
+    for (var qIdx = 0; qIdx < questions.length; qIdx += 1) {
+      if (questions[qIdx] && questions[qIdx].id) {
+        validQuestionIds.add(questions[qIdx].id);
+      }
+    }
+
+    var saved = typeof QuizApp.Storage.getActiveStudySession === 'function'
+      ? QuizApp.Storage.getActiveStudySession(subjectMeta.code)
+      : null;
+
+    var requestedTopic = '';
     if (options && typeof options.topic === 'string' && options.topic.trim()) {
       var candidate = options.topic.trim();
       if (topics.indexOf(candidate) !== -1) {
-        initialTopic = candidate;
+        requestedTopic = candidate;
+      }
+    }
+    var forcedChapterMode = Boolean(options && options.mode === 'chapter');
+
+    var initialScopeMode = 'all';
+    var initialTopic = '';
+    var initialTab = 'all';
+    var initialIndex = 0;
+    var initialTargetId = null;
+    var initialRetryWrongIds = null;
+    var initialSessionAnswers = new Map();
+
+    var canRestoreFromSaved = Boolean(saved) && (!requestedTopic || saved.selectedTopic === requestedTopic);
+
+    if (canRestoreFromSaved) {
+      var savedTopic = saved.selectedTopic && topics.indexOf(saved.selectedTopic) !== -1
+        ? saved.selectedTopic
+        : '';
+
+      if (forcedChapterMode) {
+        initialScopeMode = 'chapter';
+        initialTopic = requestedTopic || savedTopic || (topics.length > 0 ? topics[0] : '');
+      } else if (requestedTopic) {
+        initialScopeMode = 'chapter';
+        initialTopic = requestedTopic;
+      } else {
+        initialScopeMode = saved.scopeMode === 'chapter' && savedTopic ? 'chapter' : 'all';
+        initialTopic = initialScopeMode === 'chapter' ? savedTopic : '';
+      }
+
+      if (saved.activeTab === 'wrong' || saved.activeTab === 'flagged' || saved.activeTab === 'all') {
+        initialTab = saved.activeTab;
+      }
+      initialIndex = Math.max(0, Number(saved.currentIndex) || 0);
+      initialTargetId = saved.currentQuestionId && validQuestionIds.has(saved.currentQuestionId)
+        ? saved.currentQuestionId
+        : null;
+
+      if (Array.isArray(saved.retryWrongIds)) {
+        var validRetry = saved.retryWrongIds.filter(function (id) { return validQuestionIds.has(id); });
+        if (validRetry.length > 0) {
+          initialRetryWrongIds = new Set(validRetry);
+        }
+      }
+
+      if (saved.sessionAnswers && typeof saved.sessionAnswers === 'object') {
+        Object.keys(saved.sessionAnswers).forEach(function (qId) {
+          if (validQuestionIds.has(qId)) {
+            var entry = saved.sessionAnswers[qId];
+            if (entry && entry.selectedKey) {
+              initialSessionAnswers.set(qId, {
+                selectedKey: entry.selectedKey,
+                isCorrect: Boolean(entry.isCorrect)
+              });
+            }
+          }
+        });
+      }
+    } else {
+      if (requestedTopic) {
+        initialScopeMode = 'chapter';
+        initialTopic = requestedTopic;
+      } else if (forcedChapterMode) {
+        initialScopeMode = 'chapter';
+        initialTopic = topics.length > 0 ? topics[0] : '';
       }
     }
 
@@ -1516,15 +1702,15 @@
       questions: questions,
       studyMaterials: Array.isArray(bank.studyMaterials) ? bank.studyMaterials : [],
       progress: progress,
-      scopeMode: initialTopic ? 'chapter' : 'all',
+      scopeMode: initialScopeMode,
       showMaterials: false,
-      activeTab: 'all',
+      activeTab: initialTab,
       selectedTopic: initialTopic,
       displayedQuestions: [],
-      currentIndex: 0,
-      // Fresh unrevealed session on enter/reload while localStorage progress remains persisted
-      sessionAnswers: new Map(),
-      retryWrongIds: null,
+      currentIndex: initialIndex,
+      sessionAnswers: initialSessionAnswers,
+      retryWrongIds: initialRetryWrongIds,
+      pagehideHandler: null,
       refs: {
         studiedBadge: null,
         toggleMaterialsBtn: null,
@@ -1546,20 +1732,41 @@
       }
     };
 
+    if (activeState && activeState.pagehideHandler) {
+      root.removeEventListener('pagehide', activeState.pagehideHandler);
+    }
+    state.pagehideHandler = function () {
+      if (activeState === state) {
+        persistStudySession(state);
+      }
+    };
+    root.addEventListener('pagehide', state.pagehideHandler);
+
     activeState = state;
-    refreshDisplayedQuestions(state);
+    refreshDisplayedQuestions(state, initialTargetId);
     buildStudyShell(container, state);
     syncScopeControls(state);
+    syncUrlHash(state);
     updateSummaryAndTabCounts(state);
     renderStudyProgressBar(state);
     renderSessionBanner(state);
     renderStudyMaterialsPanel(state);
     renderQuestionArea(state);
     renderNavigatorStrip(state);
+    if (canRestoreFromSaved || initialSessionAnswers.size > 0 || forcedChapterMode) {
+      persistStudySession(state);
+    }
   }
 
   function cleanup() {
     renderToken += 1;
+    if (activeState) {
+      if (activeState.pagehideHandler) {
+        root.removeEventListener('pagehide', activeState.pagehideHandler);
+        activeState.pagehideHandler = null;
+      }
+      persistStudySession(activeState);
+    }
     activeState = null;
   }
 

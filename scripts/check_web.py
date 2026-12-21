@@ -17,6 +17,7 @@ import base64
 import functools
 import hashlib
 import http.server
+import io
 import json
 import os
 import py_compile
@@ -28,10 +29,17 @@ import sys
 import tempfile
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -261,6 +269,25 @@ def run_static_checks(report: CheckReport) -> Dict[str, Any]:
         except Exception as exc:
             py_errs.append(f"{py_file.name}: {exc}")
     report.check(len(py_errs) == 0, "Bien dich cu phap scripts/*.py", f"{len(list(SCRIPTS_DIR.glob('*.py')))} tep OK", str(py_errs))
+
+    # 1.6 HUONG_DAN_THEM_BOT_MON_HOC.txt at root (UTF-8 BOM + CRLF)
+    guide_path = ROOT_DIR / "HUONG_DAN_THEM_BOT_MON_HOC.txt"
+    if report.check(guide_path.exists(), "Ton tai HUONG_DAN_THEM_BOT_MON_HOC.txt o thu muc goc"):
+        raw_guide = guide_path.read_bytes()
+        has_bom = raw_guide.startswith(b"\xef\xbb\xbf")
+        has_crlf = b"\r\n" in raw_guide
+        bare_lf = b"\n" in raw_guide.replace(b"\r\n", b"")
+        guide_txt = guide_path.read_text(encoding="utf-8-sig")
+        has_sections = all(
+            kw in guide_txt
+            for kw in ("TTHCM/", "sources_config.json", "cap_nhat_bo_de.bat", "mo_web_admin.bat", "kiem_tra_web.bat")
+        )
+        report.check(
+            has_bom and has_crlf and not bare_lf and has_sections and len(guide_txt) > 500,
+            "HUONG_DAN_THEM_BOT_MON_HOC.txt chuan UTF-8 BOM + CRLF cho Windows Notepad",
+            f"{len(raw_guide)} bytes",
+            f"bom={has_bom}, crlf={has_crlf}, bare_lf={bare_lf}, has_sections={has_sections}",
+        )
 
     return meta
 
@@ -519,40 +546,267 @@ def collect_browser_issues(cdp: CDPClient, allow_api_status_404: bool = True) ->
 # 4. E2E Tests
 # ============================================================================
 
+def start_admin_test_server() -> Tuple[http.server.ThreadingHTTPServer, str]:
+    if str(SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS_DIR))
+    import admin_server  # noqa: E402
+
+    handler = functools.partial(admin_server.AdminRequestHandler, directory=str(ROOT_DIR))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    t = threading.Thread(target=server.serve_forever, daemon=True)
+    t.start()
+    return server, f"http://127.0.0.1:{port}"
+
+
+def build_sample_docx_bytes(paragraphs: List[str]) -> bytes:
+    body_xml = "".join(
+        f"<w:p><w:r><w:t>{p}</w:t></w:r></w:p>"
+        for p in paragraphs
+    )
+    doc_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        f"<w:body>{body_xml}</w:body></w:document>"
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/></Types>')
+        zf.writestr("word/document.xml", doc_xml.encode("utf-8"))
+    return buf.getvalue()
+
+
+def build_sample_pdf_bytes(lines: List[str]) -> Optional[bytes]:
+    if pymupdf is None:
+        return None
+    doc = pymupdf.open()
+    page = doc.new_page()
+    y = 60
+    for ln in lines:
+        page.insert_text((50, y), ln, fontsize=11)
+        y += 20
+    data = doc.tobytes()
+    doc.close()
+    return data
+
+
+def http_json_request(url: str, payload: Optional[Dict[str, Any]] = None) -> Tuple[int, Dict[str, Any]]:
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {"Content-Type": "application/json"} if payload is not None else {}
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST" if payload is not None else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        raw = err.read().decode("utf-8", errors="replace")
+        try:
+            return err.code, json.loads(raw)
+        except Exception:
+            return err.code, {"ok": False, "error": raw}
+
+
+def run_lecture_upload_server_checks(report: CheckReport, admin_base_url: str, tthcm_code: str) -> None:
+    st_code, st_json = http_json_request(f"{admin_base_url}/api/admin/status")
+    report.check(
+        st_code == 200 and bool(st_json.get("ok")) and bool(st_json.get("flashcardUpload")),
+        "Server API GET /api/admin/status ho tro flashcardUpload",
+        str(st_json),
+    )
+
+    txt_content = (
+        "Chuong 1: Khai niem va phuong phap nghien cuu.\n"
+        "Tu tuong Ho Chi Minh la he thong quan diem toan dien va sau sac ve nhung van de co ban cua cach mang Viet Nam.\n"
+        "Ket qua cua su van dung va phat trien sang tao chu nghia Mac - Lenin vao dieu kien cu the cua nuoc ta.\n"
+        "Nguyen tac phuong phap luan: thong nhat tinh dang va tinh khoa hoc, thong nhat ly luan va thuc tien.\n"
+    ).encode("utf-8")
+    code_txt, res_txt = http_json_request(
+        f"{admin_base_url}/api/flashcards/generate",
+        {
+            "filename": "bai_giang_test.txt",
+            "fileBase64": base64.b64encode(txt_content).decode("ascii"),
+            "subjectCode": tthcm_code,
+            "subjectName": "Tư tưởng Hồ Chí Minh",
+            "deckTitle": "Bài giảng TXT Test",
+            "aiConfig": {"provider": "basic"},
+        },
+    )
+    cards_txt = (res_txt.get("deck") or {}).get("cards") or []
+    report.check(
+        code_txt == 200 and res_txt.get("ok") is True and res_txt.get("generatorMode") == "basic" and len(cards_txt) >= 2,
+        "Server API /api/flashcards/generate (.txt basic)",
+        f"mode={res_txt.get('generatorMode')}, cards={len(cards_txt)}",
+        f"http={code_txt}, res={res_txt}",
+    )
+
+    docx_bytes = build_sample_docx_bytes([
+        "Chuong 2: Co so hinh thanh tu tuong Ho Chi Minh",
+        "Co so thuc tien: Xa hoi Viet Nam cuoi the ky XIX dau the ky XX khung hoang ve duong loi cuu nuoc.",
+        "Co so ly luan: Gia tri truyen thong dan toc Viet Nam la tinh than yeu nuoc, doan ket va nhan nghia.",
+        "Tinh hoa van hoa phuong Dong va phuong Tay ket hop voi chu nghia Mac - Lenin la nguon goc ly luan quyet dinh.",
+    ])
+    code_docx, res_docx = http_json_request(
+        f"{admin_base_url}/api/flashcards/generate",
+        {
+            "filename": "bai_giang_test.docx",
+            "fileBase64": base64.b64encode(docx_bytes).decode("ascii"),
+            "subjectCode": tthcm_code,
+            "deckTitle": "Bài giảng DOCX Test",
+            "aiConfig": {"provider": "basic"},
+        },
+    )
+    cards_docx = (res_docx.get("deck") or {}).get("cards") or []
+    report.check(
+        code_docx == 200 and res_docx.get("ok") is True and len(cards_docx) >= 2,
+        "Server API /api/flashcards/generate (.docx basic)",
+        f"cards={len(cards_docx)}",
+        f"http={code_docx}, res={res_docx}",
+    )
+
+    pdf_bytes = build_sample_pdf_bytes([
+        "Chuong 3: Doc lap dan toc va chu nghia xa hoi",
+        "Doc lap dan toc la quyen thieng lieng bat kha xam pham cua tat ca cac dan toc tren the gioi.",
+        "Cach mang giai phong dan toc muon thang loi phai di theo con duong cach mang vo san.",
+        "Thoi ky qua do len chu nghia xa hoi o Viet Nam la tu mot nuoc nong nghiep lac hau tien thang len CNXH.",
+    ])
+    if pdf_bytes is not None:
+        code_pdf, res_pdf = http_json_request(
+            f"{admin_base_url}/api/flashcards/generate",
+            {
+                "filename": "bai_giang_test.pdf",
+                "fileBase64": base64.b64encode(pdf_bytes).decode("ascii"),
+                "subjectCode": tthcm_code,
+                "deckTitle": "Bài giảng PDF Test",
+                "aiConfig": {"provider": "basic"},
+            },
+        )
+        cards_pdf = (res_pdf.get("deck") or {}).get("cards") or []
+        report.check(
+            code_pdf == 200 and res_pdf.get("ok") is True and len(cards_pdf) >= 2,
+            "Server API /api/flashcards/generate (.pdf basic)",
+            f"cards={len(cards_pdf)}",
+            f"http={code_pdf}, res={res_pdf}",
+        )
+
+    code_short, res_short = http_json_request(
+        f"{admin_base_url}/api/flashcards/generate",
+        {
+            "filename": "ngan.txt",
+            "fileBase64": base64.b64encode(b"Qua ngan").decode("ascii"),
+            "aiConfig": {"provider": "basic"},
+        },
+    )
+    report.check(
+        code_short == 400 and res_short.get("ok") is False,
+        "Server API /api/flashcards/generate tu choi file qua ngan (<40 ky tu)",
+        f"http={code_short}",
+        f"http={code_short}, res={res_short}",
+    )
+
+    secret_key = "AIzaTEST_SECRET_MUST_NOT_LEAK_987"
+    code_redact, res_redact = http_json_request(
+        f"{admin_base_url}/api/flashcards/generate",
+        {
+            "filename": "bai_giang_gemini_fallback.txt",
+            "fileBase64": base64.b64encode(txt_content).decode("ascii"),
+            "subjectCode": tthcm_code,
+            "deckTitle": "Bài giảng Redaction Test",
+            "aiConfig": {
+                "provider": "gemini",
+                "apiKey": secret_key,
+                "baseUrl": "http://127.0.0.1:1",
+            },
+        },
+    )
+    serialized_redact = json.dumps(res_redact, ensure_ascii=False)
+    warning_redact = str(res_redact.get("warning", ""))
+    no_leak = (secret_key not in serialized_redact) and ("?key=" not in serialized_redact) and (secret_key not in warning_redact) and ("?key=" not in warning_redact)
+    report.check(
+        code_redact == 200
+        and res_redact.get("ok") is True
+        and res_redact.get("generatorMode") == "basic-fallback"
+        and no_leak,
+        "Server API /api/flashcards/generate an Gemini API key khi fallback",
+        f"http={code_redact}, mode={res_redact.get('generatorMode')}, noLeak={no_leak}",
+        f"http={code_redact}, res={serialized_redact}",
+    )
+
+
 def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
     safe_print("\n=== 2. KIEM THU TUONG TAC TRINH DUYET (HEADLESS EDGE/CHROME) ===")
     admin_cfg = meta.get("admin_cfg", {})
     tthcm_code = meta.get("tthcm_code", "SP1037")
-    tthcm_count = int(meta.get("tthcm_count", 617))
+    tthcm_count = int(meta.get("tthcm_count", 583))
     browser_path = find_browser()
     if not browser_path:
         report.fail("Tim trinh duyet Edge/Chrome", "Khong tim thay msedge.exe/chrome.exe")
         return
 
     server, base_url = start_static_server()
+    admin_srv, admin_base_url = start_admin_test_server()
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
         proc: Optional[subprocess.Popen[bytes]] = None
         cdp: Optional[CDPClient] = None
         try:
             proc, cdp = launch_browser_cdp(browser_path, td)
-            safe_print(f"  Su dung trinh duyet: {os.path.basename(browser_path)} | Server: {base_url}")
+            safe_print(f"  Su dung trinh duyet: {os.path.basename(browser_path)} | Server: {base_url} | AdminServer: {admin_base_url}")
 
-            # Test 1: #home
+            # Test 1: #home (zero inline action buttons on .subject-card) -> click card -> #subject/<tthcm_code> (4 modes)
             cdp.call("Page.navigate", {"url": f"{base_url}/#home"})
-            home_ok = cdp.wait_for("document.querySelectorAll('#view-home .subject-card').length >= 3", timeout=10)
-            home_info = cdp.eval_js("""({
-                cards: document.querySelectorAll('#view-home .subject-card').length,
-                hasHero: Boolean(document.querySelector('#view-home .home-hero')),
-                progressBars: document.querySelectorAll('#view-home .progress-track').length
-            })""")
+            home_ok = cdp.wait_for("document.querySelectorAll('#view-home .subject-card.is-clickable').length >= 3", timeout=10)
+            home_info = cdp.eval_js(f"""(() => {{
+                const cards = Array.from(document.querySelectorAll('#view-home .subject-card'));
+                const inlineBtns = document.querySelectorAll('#view-home .subject-card button').length;
+                const actionDivs = document.querySelectorAll('#view-home .subject-card-actions').length;
+                const txt = (document.getElementById('view-home') || {{}}).textContent || '';
+                return {{
+                    cards: cards.length,
+                    inlineBtns,
+                    actionDivs,
+                    hasHero: Boolean(document.querySelector('#view-home .home-hero')),
+                    progressBars: document.querySelectorAll('#view-home .progress-track').length,
+                    hasCode: txt.includes({json.dumps(tthcm_code)}),
+                    hasCount: txt.includes('{tthcm_count}')
+                }};
+            }})()""")
             report.check(
-                home_ok and home_info["cards"] == 3 and home_info["hasHero"] and home_info["progressBars"] >= 3,
-                "E2E #home: 3 the mon, banner hero & thanh tien do",
+                home_ok
+                and home_info["cards"] == 3
+                and home_info["inlineBtns"] == 0
+                and home_info["actionDivs"] == 0
+                and home_info["hasHero"]
+                and home_info["progressBars"] >= 3
+                and home_info["hasCode"]
+                and home_info["hasCount"],
+                f"E2E #home: 3 the mon clickable (0 nut inline), {tthcm_code} ({tthcm_count} cau) & thanh tien do",
                 str(home_info),
             )
 
-            # Test 2: #exam/<tthcm_code> (clean)
-            cdp.eval_js(f"window.location.hash = '#exam/{tthcm_code}'")
+            # Click SP1037 card -> navigate to #subject/<tthcm_code> with 4 modes
+            cdp.eval_js(f"""(() => {{
+                const cards = Array.from(document.querySelectorAll('#view-home .subject-card'));
+                const target = cards.find(c => c.textContent.includes({json.dumps(tthcm_code)}));
+                if (target) target.click();
+            }})()""")
+            hub_ok = cdp.wait_for("document.querySelectorAll('#view-subject .mode-card').length === 4", timeout=10)
+            hub_info = cdp.eval_js("""(() => {
+                const titles = Array.from(document.querySelectorAll('#view-subject .mode-card-title')).map(el => el.textContent.trim());
+                return { hash: window.location.hash, titles };
+            })()""")
+            expected_modes = ["Học lý thuyết (theo chương)", "Luyện theo chương", "Luyện đề", "Thi thử"]
+            report.check(
+                hub_ok
+                and hub_info["hash"] == f"#subject/{tthcm_code}"
+                and all(m in hub_info["titles"] for m in expected_modes),
+                f"E2E #subject/{tthcm_code}: nhap the mon -> trang mon co du 4 che do",
+                str(hub_info),
+            )
+
+            # Test 2: Click 'Luyện đề' -> #exam/<tthcm_code>?mode=sets (fixed sets, ZERO customization controls, PDF HTTP 200)
+            cdp.eval_js("""(() => {
+                const cards = Array.from(document.querySelectorAll('#view-subject .mode-card'));
+                const setsCard = cards.find(c => c.textContent.includes('Luyện đề'));
+                if (setsCard) setsCard.click();
+            })()""")
             exam_ok = cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=10)
             exam_info = cdp.eval_js(f"""(async () => {{
                 const cards = Array.from(document.querySelectorAll('#view-exam .exam-set-card'));
@@ -563,17 +817,27 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                     const r = await fetch(href, {{ method: 'HEAD' }});
                     pdfStatuses.push({{ href, status: r.status }});
                 }}
-                return {{ count: cards.length, titles, pdfStatuses, bodyHasCount: document.getElementById('view-exam').textContent.includes('{tthcm_count}') }};
+                const customInputs = document.querySelectorAll('#view-exam input, #view-exam select, #view-exam .preset-btn').length;
+                return {{
+                    hash: window.location.hash,
+                    count: cards.length,
+                    titles,
+                    pdfStatuses,
+                    customInputs,
+                    bodyHasCount: document.getElementById('view-exam').textContent.includes('{tthcm_count}')
+                }};
             }})()""")
             pdfs_ok = len(exam_info.get("pdfStatuses", [])) == 2 and all(p["status"] == 200 for p in exam_info["pdfStatuses"])
             report.check(
                 exam_ok
+                and exam_info["hash"] == f"#exam/{tthcm_code}?mode=sets"
                 and any("HK232" in t for t in exam_info["titles"])
                 and any("HK241" in t for t in exam_info["titles"])
                 and exam_info["bodyHasCount"]
+                and exam_info["customInputs"] == 0
                 and pdfs_ok,
-                f"E2E #exam/{tthcm_code} (sach): hien {tthcm_count} cau, HK232, HK241 & PDF HTTP 200",
-                f"titles={exam_info['titles']}, pdfs={[p['status'] for p in exam_info['pdfStatuses']]}",
+                f"E2E #exam/{tthcm_code}?mode=sets (Luyen de): {tthcm_count} cau, HK232/HK241, 0 tuy chinh & PDF 200",
+                f"titles={exam_info['titles']}, customInputs={exam_info['customInputs']}, pdfs={[p['status'] for p in exam_info['pdfStatuses']]}",
                 str(exam_info),
             )
 
@@ -590,7 +854,7 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 QuizApp.DataLoader.saveAdminBankOverride({json.dumps(tthcm_code)}, withoutSets, 'data/tthcm.json');
                 return true;
             }})()""")
-            cdp.call("Page.navigate", {"url": f"{base_url}/#exam/{tthcm_code}"})
+            cdp.call("Page.navigate", {"url": f"{base_url}/#exam/{tthcm_code}?mode=sets"})
             merged_ok = cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=10)
             merged_titles = cdp.eval_js("Array.from(document.querySelectorAll('#view-exam .exam-set-card .exam-set-title')).map(el => el.textContent)")
             cdp.eval_js("localStorage.removeItem('quiz_app_admin_overrides_v1'); QuizApp.DataLoader.invalidateCache();")
@@ -627,6 +891,7 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 localStorage.setItem('quiz_app_admin_overrides_v1', JSON.stringify(legacy));
             })()""")
             cdp.call("Page.navigate", {"url": f"{base_url}/#home"})
+            cdp.wait_for("window.location.hash === '#home' || window.location.hash === '#' || window.location.hash === ''", timeout=8)
             cdp.call("Page.reload", {"ignoreCache": True})
             auto_clear_ok = cdp.wait_for(
                 f"document.getElementById('view-home') && document.getElementById('view-home').textContent.includes({json.dumps(tthcm_code)}) && document.getElementById('view-home').textContent.includes('{tthcm_count}')",
@@ -642,18 +907,16 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 f"auto_clear_ok={auto_clear_ok}, overrideCleared={ov_after is None}, has828={home_txt_has_old}, home_txt={home_txt!r}",
             )
 
-            # Re-open #exam/<tthcm_code> for Test 4
-            cdp.eval_js(f"QuizApp.App.navigate('exam', {json.dumps(tthcm_code)})")
+            # Test 4: HK232 real exam in Luyện đề -> select A on Q1 -> submit -> confirm -> retry wrong -> cancel retry -> history detail
+            cdp.eval_js(f"QuizApp.App.navigate('exam', {json.dumps(tthcm_code)}, {{ mode: 'sets' }})")
             cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=10)
-
-            # Test 4: HK232 real exam -> select A on Q1 -> submit -> confirm -> retry wrong -> history detail
             cdp.eval_js("""(() => {
                 const cards = Array.from(document.querySelectorAll('#view-exam .exam-set-card'));
                 const hk = cards.find(c => c.textContent.includes('HK232'));
-                hk.querySelector('button').click();
+                if (hk) hk.querySelector('button').click();
             })()""")
             started_hk232 = cdp.wait_for("new Set(Array.from(document.querySelectorAll('#view-exam .nav-q-btn')).map(b => b.textContent.trim())).size === 32", timeout=10)
-            report.check(started_hk232, "E2E HK232: vao bai thi du 32 cau")
+            report.check(started_hk232, "E2E HK232 (Luyen de): vao bai thi du 32 cau")
 
             cdp.eval_js("""(() => {
                 const opt = document.querySelector('#view-exam .option-btn');
@@ -671,7 +934,6 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
             })()""")
             report.check(result_ok and bool(retry_btn_text), "E2E HK232: nop bai, hien KPI & nut Lam lai cau sai", retry_btn_text)
 
-            # Click retry wrong button -> verify retry session starts
             cdp.eval_js("""(() => {
                 const btn = Array.from(document.querySelectorAll('#view-exam button')).find(b => b.textContent.includes('Làm lại') && b.textContent.includes('câu'));
                 if (btn) btn.click();
@@ -679,8 +941,13 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
             retry_started = cdp.wait_for("document.querySelectorAll('#view-exam .nav-q-btn').length >= 1", timeout=8)
             report.check(retry_started, "E2E HK232: mo phien Lam lai cau sai thanh cong")
 
-            # Return to #exam/<tthcm_code> -> open history detail
-            cdp.eval_js(f"QuizApp.App.navigate('exam', {json.dumps(tthcm_code)})")
+            # Exit active retry session cleanly so history setup view is visible
+            cdp.eval_js("""(() => {
+                const btn = Array.from(document.querySelectorAll('#view-exam button')).find(b => b.textContent.includes('Thoát / Hủy bài đang làm'));
+                if (btn) btn.click();
+            })()""")
+            if cdp.wait_for("!document.getElementById('confirm-modal').classList.contains('hidden')", timeout=5):
+                cdp.eval_js("document.getElementById('confirm-modal-confirm').click()")
             hist_ready = cdp.wait_for("Array.from(document.querySelectorAll('#view-exam button')).some(b => b.textContent.trim() === 'Xem chi tiết')", timeout=10)
             if hist_ready:
                 cdp.eval_js("""(() => {
@@ -691,7 +958,161 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
             has_detail_retry = cdp.eval_js("Array.from(document.querySelectorAll('#view-exam button')).some(b => b.textContent.includes('Làm lại'))")
             report.check(detail_ok and bool(has_detail_retry), "E2E Lich su thi: Xem chi tiet lan thi cu & nut Lam lai")
 
-            # Test 5: Study View (#study/<tthcm_code>) -> answer wrong -> retry banner -> enter & exit
+            # Test 4B: Thi thử (#exam/<tthcm_code>?mode=mock) fixed 40q/30m + shuffle verification
+            cdp.eval_js(f"QuizApp.App.navigate('subject', {json.dumps(tthcm_code)})")
+            cdp.wait_for("document.querySelectorAll('#view-subject .mode-card').length === 4", timeout=8)
+            cdp.eval_js("""(() => {
+                const cards = Array.from(document.querySelectorAll('#view-subject .mode-card'));
+                const mockCard = cards.find(c => c.textContent.includes('Thi thử'));
+                if (mockCard) mockCard.click();
+            })()""")
+            mock_setup_ok = cdp.wait_for("window.location.hash.includes('mode=mock') && Array.from(document.querySelectorAll('#view-exam button')).some(b => b.textContent.trim() === 'Bắt đầu thi thử')", timeout=8)
+            mock_setup_info = cdp.eval_js("""(() => {
+                const txt = (document.getElementById('view-exam') || {}).textContent || '';
+                const inputs = document.querySelectorAll('#view-exam input, #view-exam select, #view-exam .preset-btn').length;
+                return { has40: txt.includes('40 câu'), has30: txt.includes('30 phút'), inputs };
+            })()""")
+            report.check(
+                mock_setup_ok and mock_setup_info["has40"] and mock_setup_info["has30"] and mock_setup_info["inputs"] == 0,
+                "E2E Thi thu (?mode=mock): quy tac co dinh 40 cau / 30 phut, khong co o tuy chinh",
+                str(mock_setup_info),
+            )
+
+            def start_mock_and_sample_stems() -> List[str]:
+                cdp.eval_js("""(() => {
+                    const btn = Array.from(document.querySelectorAll('#view-exam button')).find(b => b.textContent.trim() === 'Bắt đầu thi thử');
+                    if (btn) btn.click();
+                })()""")
+                cdp.wait_for("new Set(Array.from(document.querySelectorAll('#view-exam .nav-q-btn')).map(b => b.textContent.trim())).size === 40", timeout=10)
+                stems: List[str] = []
+                for idx in range(5):
+                    s = cdp.eval_js("(document.querySelector('#view-exam .question-stem') || {}).textContent || ''")
+                    stems.append(str(s).strip())
+                    if idx < 4:
+                        cdp.eval_js("""(() => {
+                            const nextBtn = Array.from(document.querySelectorAll('#view-exam .question-actions button')).find(b => b.textContent.includes('Câu tiếp'));
+                            if (nextBtn) nextBtn.click();
+                        })()""")
+                return stems
+
+            stems_run1 = start_mock_and_sample_stems()
+            cdp.eval_js("""(() => {
+                const btn = Array.from(document.querySelectorAll('#view-exam button')).find(b => b.textContent.includes('Thoát / Hủy bài đang làm'));
+                if (btn) btn.click();
+            })()""")
+            if cdp.wait_for("!document.getElementById('confirm-modal').classList.contains('hidden')", timeout=5):
+                cdp.eval_js("document.getElementById('confirm-modal-confirm').click()")
+            cdp.wait_for("Array.from(document.querySelectorAll('#view-exam button')).some(b => b.textContent.trim() === 'Bắt đầu thi thử')", timeout=8)
+            stems_run2 = start_mock_and_sample_stems()
+            report.check(
+                len(stems_run1) == 5 and len(stems_run2) == 5 and stems_run1 != stems_run2,
+                "E2E Thi thu: du 40 cau & xao tron thu tu cau hoi giua cac luot",
+                f"run1[0]={stems_run1[0][:35]!r}, run2[0]={stems_run2[0][:35]!r}",
+            )
+
+            # Reset to Q1 in active mock exam for R3 persistence test
+            cdp.eval_js("document.querySelector('#view-exam .exam-sidebar .nav-q-btn').click()")
+            cdp.wait_for("(document.querySelector('#view-exam .question-number') || {}).textContent.includes('Câu 1 / 40')", timeout=5)
+
+            # Test 4C: R3 Anti-Reset F5 & Navigation Session Persistence (ExamView + StudyView)
+            cdp.eval_js("""(() => {
+                const opts = document.querySelectorAll('#view-exam .option-btn');
+                if (opts[1]) opts[1].click();
+                const markBtn = document.querySelector('#view-exam .mark-review-btn');
+                if (markBtn) markBtn.click();
+                const nextBtn = Array.from(document.querySelectorAll('#view-exam .question-actions button')).find(b => b.textContent.includes('Câu tiếp'));
+                if (nextBtn) nextBtn.click();
+            })()""")
+            cdp.wait_for("(document.querySelector('#view-exam .question-number') || {}).textContent.includes('Câu 2 / 40')", timeout=5)
+            q2_stem_before = cdp.eval_js("(document.querySelector('#view-exam .question-stem') || {}).textContent.trim()")
+            time.sleep(1.6)
+            timer_before = cdp.eval_js("(document.querySelector('#view-exam .exam-timer') || {}).textContent.trim()")
+
+            cdp.call("Page.reload", {"ignoreCache": True})
+            f5_restored = cdp.wait_for("Boolean(document.querySelector('#view-exam .question-stem')) && (document.querySelector('#view-exam .question-number') || {}).textContent.includes('Câu 2 / 40')", timeout=10)
+            f5_info = cdp.eval_js("""(() => {
+                const qNum = (document.querySelector('#view-exam .question-number') || {}).textContent || '';
+                const stem = (document.querySelector('#view-exam .question-stem') || {}).textContent || '';
+                const pill = (document.querySelector('#view-exam .exam-progress-pill') || {}).textContent || '';
+                const timer = (document.querySelector('#view-exam .exam-timer') || {}).textContent || '';
+                const q1Nav = document.querySelector('#view-exam .exam-sidebar .nav-q-btn');
+                return {
+                    hash: window.location.hash,
+                    qNum: qNum.trim(),
+                    stem: stem.trim(),
+                    pill: pill.trim(),
+                    timer: timer.trim(),
+                    q1Answered: Boolean(q1Nav && q1Nav.classList.contains('is-answered')),
+                    q1Marked: Boolean(q1Nav && q1Nav.classList.contains('is-marked'))
+                };
+            })()""")
+            report.check(
+                f5_restored
+                and "mode=mock" in f5_info["hash"]
+                and f5_info["stem"] == q2_stem_before
+                and f5_info["pill"] == "Đã làm 1/40"
+                and f5_info["q1Answered"]
+                and f5_info["q1Marked"]
+                and f5_info["timer"] != "30:00",
+                "E2E R3 Thi thu F5 Reload: khoi phuc dung che do, cau 2, dap an Q1, danh dau & dong ho",
+                f"timer {timer_before} -> {f5_info['timer']}, pill={f5_info['pill']}",
+                str(f5_info),
+            )
+
+            # Navigate away to #subject/<tthcm_code> -> click resume banner -> verify still Q2 & answered
+            cdp.eval_js(f"QuizApp.App.navigate('subject', {json.dumps(tthcm_code)})")
+            resume_banner_ok = cdp.wait_for("Boolean(document.querySelector('#view-subject .subject-resume-banner'))", timeout=8)
+            cdp.eval_js("""(() => {
+                const btn = Array.from(document.querySelectorAll('#view-subject .subject-resume-banner button')).find(b => b.textContent.includes('Tiếp tục'));
+                if (btn) btn.click();
+            })()""")
+            nav_restored = cdp.wait_for("Boolean(document.querySelector('#view-exam .question-stem')) && (document.querySelector('#view-exam .question-number') || {}).textContent.includes('Câu 2 / 40')", timeout=8)
+            nav_stem = cdp.eval_js("(document.querySelector('#view-exam .question-stem') || {}).textContent.trim()")
+            nav_pill = cdp.eval_js("(document.querySelector('#view-exam .exam-progress-pill') || {}).textContent.trim()")
+            report.check(
+                resume_banner_ok and nav_restored and nav_stem == q2_stem_before and nav_pill == "Đã làm 1/40",
+                "E2E R3 Chuyen muc khac -> quay lai: banner Tiep tuc & khoi phuc nguyen trang thai thi",
+                f"pill={nav_pill}",
+            )
+
+            # Cleanly cancel active exam session
+            cdp.eval_js("""(() => {
+                const btn = Array.from(document.querySelectorAll('#view-exam button')).find(b => b.textContent.includes('Thoát / Hủy bài đang làm'));
+                if (btn) btn.click();
+            })()""")
+            if cdp.wait_for("!document.getElementById('confirm-modal').classList.contains('hidden')", timeout=5):
+                cdp.eval_js("document.getElementById('confirm-modal-confirm').click()")
+            cdp.wait_for("Array.from(document.querySelectorAll('#view-exam button')).some(b => b.textContent.trim() === 'Bắt đầu thi thử')", timeout=8)
+
+            # StudyView F5 persistence check
+            cdp.eval_js(f"localStorage.removeItem('quiz_app_active_study_v1_' + {json.dumps(tthcm_code)}); QuizApp.App.navigate('study', {json.dumps(tthcm_code)}, {{ mode: 'chapter' }});")
+            cdp.wait_for("document.querySelectorAll('#view-study .option-btn').length === 4", timeout=10)
+            cdp.eval_js("""(() => {
+                const opt = document.querySelector('#view-study .option-btn');
+                if (opt) opt.click();
+                const nextBtn = Array.from(document.querySelectorAll('#view-study .question-actions button')).find(b => b.textContent.includes('Câu tiếp'));
+                if (nextBtn) nextBtn.click();
+            })()""")
+            cdp.wait_for("(document.querySelector('#view-study .question-number') || {}).textContent.includes('Câu 2 /')", timeout=5)
+            study_q2_stem = cdp.eval_js("(document.querySelector('#view-study .question-stem') || {}).textContent.trim()")
+            cdp.call("Page.reload", {"ignoreCache": True})
+            study_f5_ok = cdp.wait_for("Boolean(document.querySelector('#view-study .question-stem')) && (document.querySelector('#view-study .question-number') || {}).textContent.includes('Câu 2 /')", timeout=10)
+            study_f5_info = cdp.eval_js("""(() => {
+                const q1Btn = document.querySelector('#view-study .study-nav-strip .nav-q-btn');
+                return {
+                    hash: window.location.hash,
+                    stem: ((document.querySelector('#view-study .question-stem') || {}).textContent || '').trim(),
+                    q1Answered: Boolean(q1Btn && (q1Btn.classList.contains('is-correct') || q1Btn.classList.contains('is-wrong')))
+                };
+            })()""")
+            report.check(
+                study_f5_ok and "mode=chapter" in study_f5_info["hash"] and study_f5_info["stem"] == study_q2_stem and study_f5_info["q1Answered"],
+                "E2E R3 Luyen tap StudyView F5 Reload: giu che do chuong, cau 2 & dap an cau 1",
+                str(study_f5_info["hash"]),
+            )
+            cdp.eval_js(f"localStorage.removeItem('quiz_app_active_study_v1_' + {json.dumps(tthcm_code)});")
+
+            # Test 5: Study View (#study/<tthcm_code>) -> answer wrong -> retry banner -> enter & exit + chapter pill exits retryWrongIds
             cdp.eval_js(f"QuizApp.App.navigate('study', {json.dumps(tthcm_code)})")
             study_ready = cdp.wait_for("document.querySelectorAll('#view-study .option-btn').length === 4", timeout=10)
             wrong_clicked = False
@@ -724,21 +1145,168 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 })()""")
             report.check(study_ready and wrong_clicked and banner_ok and exit_ok, f"E2E #study/{tthcm_code}: lam sai -> banner lam lai -> thoat lam lai")
 
-            # Test 6: Theory View (#theory/<tthcm_code>)
+            # Gate 2 regression: StudyView chapter pill exits retryWrongIds mode and switches chapter
+            cdp.eval_js(f"localStorage.removeItem('quiz_app_active_study_v1_' + {json.dumps(tthcm_code)}); QuizApp.App.navigate('study', {json.dumps(tthcm_code)}, {{ mode: 'chapter' }});")
+            ch_ready = cdp.wait_for("document.querySelectorAll('#view-study .chapter-pill-btn').length >= 2 && document.querySelectorAll('#view-study .option-btn').length === 4", timeout=10)
+            ch_wrong = False
+            if ch_ready:
+                ch_wrong = bool(cdp.eval_js(f"""(() => {{
+                    const bank = QuizApp.DataLoader.getCachedSubjectData({json.dumps(tthcm_code)});
+                    const stem = (document.querySelector('#view-study .question-stem') || {{}}).textContent || '';
+                    const match = bank.questions.find(q => q.question.trim() === stem.trim());
+                    const buttons = Array.from(document.querySelectorAll('#view-study .option-btn'));
+                    for (const btn of buttons) {{
+                        const txt = (btn.querySelector('.option-text') || {{}}).textContent || '';
+                        if (!match || txt.trim() !== (match.options[match.answer] || '').trim()) {{
+                            btn.click();
+                            return true;
+                        }}
+                    }}
+                    return false;
+                }})()"""))
+            ch_retry_banner = cdp.wait_for("Array.from(document.querySelectorAll('#view-study .study-session-banner button')).some(b => b.textContent.includes('Làm lại'))", timeout=8)
+            if ch_retry_banner:
+                cdp.eval_js("""(() => {
+                    const b = Array.from(document.querySelectorAll('#view-study .study-session-banner button')).find(x => x.textContent.includes('Làm lại'));
+                    if (b) b.click();
+                })()""")
+            in_retry_mode = cdp.wait_for("Boolean(document.querySelector('#view-study .study-session-banner')) && document.querySelector('#view-study .study-session-banner').textContent.includes('Đang làm lại câu sai')", timeout=8)
+            clicked_pill_title = ""
+            if in_retry_mode:
+                clicked_pill_title = str(cdp.eval_js("""(() => {
+                    const pills = Array.from(document.querySelectorAll('#view-study .chapter-pill-btn'));
+                    const target = pills.find(p => !p.classList.contains('is-selected')) || pills[1];
+                    if (!target) return '';
+                    const titleEl = target.querySelector('.chapter-pill-title');
+                    const title = titleEl ? titleEl.textContent.trim() : '';
+                    target.click();
+                    return title;
+                })()""") or "")
+            switched_ok = cdp.wait_for(f"(!document.querySelector('#view-study .study-session-banner') || !document.querySelector('#view-study .study-session-banner').textContent.includes('Đang làm lại câu sai')) && ((document.querySelector('#view-study .question-topic') || {{}}).textContent || '').trim() === {json.dumps(clicked_pill_title)}", timeout=8) if clicked_pill_title else False
+            cdp.eval_js(f"localStorage.removeItem('quiz_app_active_study_v1_' + {json.dumps(tthcm_code)});")
+            report.check(
+                ch_ready and ch_wrong and in_retry_mode and bool(clicked_pill_title) and switched_ok,
+                "E2E Gate 2 hoi quy StudyView: bam .chapter-pill-btn thoat che do Lam lai & chuyen chuong",
+                f"target={clicked_pill_title}",
+            )
+
+            # Test 6: R4 Theory View (#theory/<tthcm_code>) accordion, handbook modal, flipcard, slide notes
             cdp.eval_js(f"QuizApp.App.navigate('theory', {json.dumps(tthcm_code)})")
-            theory_ok = cdp.wait_for("document.querySelectorAll('#view-theory .theory-chapter-item').length === 6", timeout=10)
-            theory_info = cdp.eval_js("""(() => {
-                const first = document.querySelector('#view-theory .theory-chapter-item');
-                if (first) first.click();
-                const hasHeading = Boolean(document.querySelector('#view-theory .theory-chapter-heading'));
-                const hasExerciseBtn = Array.from(document.querySelectorAll('#view-theory button')).some(b => b.textContent.includes('Làm bài tập'));
-                return { chapters: document.querySelectorAll('#view-theory .theory-chapter-item').length, hasHeading, hasExerciseBtn };
+            theory_ok = cdp.wait_for("document.querySelectorAll('#view-theory .theory-accordion-card').length === 6", timeout=10)
+            theory_struct = cdp.eval_js("""(() => {
+                const badges = Array.from(document.querySelectorAll('#view-theory .theory-num-badge')).map(b => b.textContent.trim());
+                const practiceBtns = Array.from(document.querySelectorAll('#view-theory .theory-practice-btn')).map(b => b.textContent.trim());
+                const hasFocus = Boolean(document.querySelector('#view-theory .theory-focus-list'));
+                const hasHandbookLink = Boolean(document.querySelector('#view-theory .theory-handbook-link'));
+                const hasSlideToggle = Boolean(document.querySelector('#view-theory .theory-slide-notes-toggle'));
+                return { count: badges.length, badges, practiceBtns, hasFocus, hasHandbookLink, hasSlideToggle };
             })()""")
             report.check(
-                theory_ok and theory_info["hasHeading"] and theory_info["hasExerciseBtn"],
-                f"E2E #theory/{tthcm_code}: 6 chuong, noi dung ly thuyet & nut bai tap",
-                str(theory_info),
+                theory_ok
+                and theory_struct["badges"] == ["01", "02", "03", "04", "05", "06"]
+                and "Luyện chương 1" in theory_struct["practiceBtns"]
+                and theory_struct["hasFocus"]
+                and theory_struct["hasHandbookLink"]
+                and theory_struct["hasSlideToggle"],
+                f"E2E R4 #theory/{tthcm_code}: 6 chuong accordion 01..06, Trong tam, Cam nang, Slide notes & nut Luyen chuong 1",
+                str(theory_struct["badges"]),
             )
+
+            # Handbook modal open & close
+            cdp.eval_js("document.querySelector('#view-theory .theory-handbook-link').click()")
+            hb_open = cdp.wait_for("Boolean(document.getElementById('theory-handbook-title'))", timeout=5)
+            if hb_open:
+                cdp.eval_js("""(() => {
+                    const btn = Array.from(document.querySelectorAll('#view-theory .modal-footer button')).find(b => b.textContent.trim() === 'Đóng');
+                    if (btn) btn.click();
+                })()""")
+            hb_closed = cdp.wait_for("!document.getElementById('theory-handbook-title')", timeout=5)
+
+            # Flashcard flip + Cần ôn lại + Tiếp + Trước + Đã nhớ + Slide notes toggle
+            fc_info = cdp.eval_js("""(() => {
+                const card = document.querySelector('#view-theory .theory-flashcard-card');
+                const wasFlipped = card ? card.classList.contains('is-flipped') : false;
+                if (card) card.click();
+                const isFlipped = card ? card.classList.contains('is-flipped') : false;
+                const revBtn = Array.from(document.querySelectorAll('#view-theory .theory-flashcard-actions button')).find(b => b.textContent.includes('Cần ôn lại'));
+                if (revBtn) revBtn.click();
+                const filterTextAfterRev = (document.querySelector('#view-theory .theory-review-filter-btn') || {}).textContent || '';
+                const navBtns = Array.from(document.querySelectorAll('#view-theory .theory-flashcard-nav button'));
+                const nextBtn = navBtns.find(b => b.textContent.trim() === 'Tiếp');
+                if (nextBtn) nextBtn.click();
+                const counterAfterNext = (document.querySelector('#view-theory .theory-flashcard-nav span') || {}).textContent || '';
+                const prevBtn = Array.from(document.querySelectorAll('#view-theory .theory-flashcard-nav button')).find(b => b.textContent.trim() === 'Trước');
+                if (prevBtn) prevBtn.click();
+                const remBtn = Array.from(document.querySelectorAll('#view-theory .theory-flashcard-actions button')).find(b => b.textContent.includes('Đã nhớ'));
+                if (remBtn) remBtn.click();
+                const memLabel = (document.querySelector('#view-theory .theory-memory-label') || {}).textContent || '';
+                const slideBtn = document.querySelector('#view-theory .theory-slide-notes-toggle');
+                if (slideBtn) slideBtn.click();
+                const slideOpen = Boolean(document.querySelector('#view-theory .theory-slide-notes-body'));
+                return { wasFlipped, isFlipped, filterTextAfterRev, counterAfterNext, memLabel, slideOpen };
+            })()""")
+            report.check(
+                hb_open
+                and hb_closed
+                and not fc_info["wasFlipped"]
+                and fc_info["isFlipped"]
+                and "1" in fc_info["filterTextAfterRev"]
+                and fc_info["counterAfterNext"].startswith("2 /")
+                and fc_info["memLabel"].startswith("1/")
+                and fc_info["slideOpen"],
+                "E2E R4 #theory: cam nang modal, lat the 3D, Can on lai, Truoc/Tiep, Da nho & Ghi chu slide",
+                str(fc_info),
+            )
+
+            # Test 6B: Server API & Browser Lecture Upload E2E via admin_server.py
+            run_lecture_upload_server_checks(report, admin_base_url, tthcm_code)
+            cdp.call("Page.navigate", {"url": f"{admin_base_url}/#theory/{tthcm_code}"})
+            srv_ready = cdp.wait_for("document.getElementById('view-theory') && document.getElementById('view-theory').textContent.includes('Máy chủ cục bộ sẵn sàng')", timeout=10)
+            cdp.eval_js("""(() => {
+                const btn = Array.from(document.querySelectorAll('#view-theory .theory-upload-header button')).find(b => b.textContent.includes('Tải bài giảng lên'));
+                if (btn) btn.click();
+            })()""")
+            upload_form_ok = cdp.wait_for("Boolean(document.getElementById('theory-lecture-file'))", timeout=5)
+            if upload_form_ok:
+                cdp.eval_js("""(() => {
+                    const inp = document.getElementById('theory-lecture-file');
+                    const content = [
+                        'Chuong 1: Tu tuong Ho Chi Minh la he thong quan diem toan dien va sau sac ve cach mang Viet Nam.',
+                        'Chu nghia Mac - Lenin la co so the gioi quan va phuong phap luan cua tu tuong Ho Chi Minh.',
+                        'Phuong phap nghien cuu gom thong nhat tinh dang va tinh khoa hoc, thong nhat ly luan va thuc tien.'
+                    ].join('\\n');
+                    const file = new File([content], 'bai_giang_e2e.txt', { type: 'text/plain' });
+                    const dt = new DataTransfer();
+                    dt.items.add(file);
+                    inp.files = dt.files;
+                    inp.dispatchEvent(new Event('change', { bubbles: true }));
+                    const form = inp.closest('form');
+                    if (form) form.requestSubmit();
+                })()""")
+            deck_created = cdp.wait_for("document.querySelectorAll('#view-theory .theory-accordion-card').length === 7", timeout=10)
+            deck_flip_ok = False
+            if deck_created:
+                deck_flip_ok = bool(cdp.eval_js("""(() => {
+                    const cards = Array.from(document.querySelectorAll('#view-theory .theory-accordion-card'));
+                    const bgCard = cards[cards.length - 1];
+                    const fc = bgCard ? bgCard.querySelector('.theory-flashcard-card') : null;
+                    if (!fc) return false;
+                    fc.click();
+                    const flipped = fc.classList.contains('is-flipped');
+                    const remBtn = Array.from(bgCard.querySelectorAll('.theory-flashcard-actions button')).find(b => b.textContent.includes('Đã nhớ'));
+                    if (remBtn) remBtn.click();
+                    return flipped;
+                })()"""))
+            cdp.eval_js(f"localStorage.removeItem('quiz_app_lecture_decks_v1_' + {json.dumps(tthcm_code)});")
+            report.check(
+                srv_ready and upload_form_ok and deck_created and deck_flip_ok,
+                "E2E R4 Upload bai giang qua admin_server.py -> tao bo the BG1, lat the & danh dau Da nho",
+                f"srvReady={srv_ready}, deckCreated={deck_created}, deckFlip={deck_flip_ok}",
+            )
+
+            # Switch back to static server for remaining tests
+            cdp.call("Page.navigate", {"url": f"{base_url}/#home"})
+            cdp.wait_for("document.querySelectorAll('#view-home .subject-card').length === 3", timeout=10)
 
             # Test 7: Admin View (#admin) -> rename code IT101->IT102 & 5s undo delete question
             session_obj = {
@@ -750,7 +1318,6 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
             cdp.eval_js(f"sessionStorage.setItem('quiz_app_admin_session_v1', {json.dumps(json.dumps(session_obj))}); QuizApp.App.navigate('admin');")
             admin_ready = cdp.wait_for("document.querySelectorAll('#view-admin .admin-row-card').length >= 3", timeout=10)
 
-            # Click Sửa on IT101
             clicked_edit = cdp.eval_js("""(() => {
                 const rows = Array.from(document.querySelectorAll('#view-admin .admin-row-card'));
                 const row = rows.find(r => r.textContent.includes('IT101'));
@@ -770,7 +1337,6 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
             renamed_ok = cdp.wait_for("Array.from(document.querySelectorAll('#view-admin .admin-row-card .badge-code')).some(b => b.textContent.trim() === 'IT102')", timeout=8)
             report.check(admin_ready and clicked_edit and code_editable and renamed_ok, "E2E Admin: sua va doi ma mon IT101 -> IT102")
 
-            # Switch to Questions tab -> scroll down -> immediate delete -> floating Undo 5s banner in viewport -> restore
             cdp.eval_js("""(() => {
                 const tab = Array.from(document.querySelectorAll('#view-admin .tab-btn')).find(b => b.textContent.includes('Câu hỏi trắc nghiệm'));
                 if (tab) tab.click();
@@ -812,7 +1378,6 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 f"{before_count} -> {after_del_count} -> {before_count}, inViewport={banner_in_viewport}",
             )
 
-            # Delete again WITHOUT undoing -> reload page -> verify deletion persists!
             cdp.eval_js("""(() => {
                 const firstRow = document.querySelector('#view-admin .admin-row-card');
                 const delBtn = Array.from(firstRow.querySelectorAll('button')).find(b => b.textContent.trim() === 'Xóa');
@@ -840,13 +1405,116 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 f"expected={before_count - 1}, hasDelKey={has_del_key}",
             )
 
-            # Test 8: Theme toggle
+            # Test 8: Theme toggle + R1 Background Customizer (all 5 groups + F5 reload persistence)
+            cdp.call("Page.navigate", {"url": f"{base_url}/#home"})
+            cdp.wait_for("document.querySelectorAll('#view-home .subject-card').length === 3", timeout=8)
             t0 = cdp.eval_js("document.documentElement.getAttribute('data-theme')")
             cdp.eval_js("document.getElementById('btn-theme-toggle').click()")
             t1 = cdp.eval_js("document.documentElement.getAttribute('data-theme')")
             cdp.eval_js("document.getElementById('btn-theme-toggle').click()")
             t2 = cdp.eval_js("document.documentElement.getAttribute('data-theme')")
             report.check(t0 != t1 and t0 == t2, "E2E Giao dien: chuyen doi Sang / Toi", f"{t0} -> {t1} -> {t2}")
+
+            cdp.eval_js("document.getElementById('btn-bg-customizer').click()")
+            bg_modal_ok = cdp.wait_for("!document.getElementById('bg-customizer-modal').classList.contains('hidden') && document.querySelectorAll('#bg-customizer-modal .bg-tab-btn').length === 5", timeout=5)
+
+            # 1) Gradient preset
+            bg_grad_ok = bool(cdp.eval_js("""(() => {
+                const btn = document.querySelector('#bg-customizer-modal [data-preset-id="indigo"]');
+                if (!btn) return false;
+                btn.click();
+                return document.documentElement.getAttribute('data-custom-bg') === 'true'
+                    && document.getElementById('app-bg-layer').getAttribute('data-bg-preset') === 'indigo';
+            })()"""))
+
+            # 2) Solid color
+            bg_solid_ok = bool(cdp.eval_js("""(() => {
+                document.querySelector('#bg-customizer-modal [data-bg-tab="solid"]').click();
+                const hexInp = document.querySelector('#bg-customizer-modal .bg-hex-input');
+                hexInp.value = '#1e1b4b';
+                const applyBtn = Array.from(document.querySelectorAll('#bg-customizer-modal button')).find(b => b.textContent.trim() === 'Áp dụng màu');
+                if (!applyBtn) return false;
+                applyBtn.click();
+                const cfg = JSON.parse(localStorage.getItem('quiz_app_bg_config_v1') || '{}');
+                return cfg.mode === 'solid' && cfg.solidColor === '#1e1b4b';
+            })()"""))
+
+            # 3) Image URL (1x1 transparent PNG data:image/png)
+            tiny_png_data = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII="
+            cdp.eval_js(f"""(() => {{
+                document.querySelector('#bg-customizer-modal [data-bg-tab="image"]').click();
+                const urlInp = document.querySelector('#bg-customizer-modal input[type="url"]');
+                urlInp.value = {json.dumps(tiny_png_data)};
+                const applyBtn = Array.from(document.querySelectorAll('#bg-customizer-modal button')).find(b => b.textContent.trim() === 'Áp dụng URL');
+                if (applyBtn) applyBtn.click();
+            }})()""")
+            bg_img_url_ok = cdp.wait_for("Boolean(document.querySelector('#app-bg-layer img.app-bg-media'))", timeout=5)
+
+            # 4) Animated preset (aurora-wave)
+            bg_anim_preset_ok = bool(cdp.eval_js("""(() => {
+                document.querySelector('#bg-customizer-modal [data-bg-tab="anim-preset"]').click();
+                const card = document.querySelector('#bg-customizer-modal [data-anim-id="aurora-wave"]');
+                if (!card) return false;
+                card.click();
+                return Boolean(document.querySelector('#app-bg-layer .bg-anim-aurora-wave'));
+            })()"""))
+
+            # 5) Animated upload (valid 1x1 GIF via DataTransfer) -> F5 reload persistence check
+            tiny_gif_b64 = "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            cdp.eval_js(f"""(() => {{
+                document.querySelector('#bg-customizer-modal [data-bg-tab="anim-upload"]').click();
+                const panels = Array.from(document.querySelectorAll('#bg-customizer-modal .bg-panel'));
+                const animPanel = panels.find(p => !p.classList.contains('hidden'));
+                const inp = animPanel ? animPanel.querySelector('input[type="file"]') : null;
+                if (!inp) return false;
+                const bin = atob({json.dumps(tiny_gif_b64)});
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                const file = new File([bytes], 'bg_anim.gif', {{ type: 'image/gif' }});
+                const dt = new DataTransfer();
+                dt.items.add(file);
+                inp.files = dt.files;
+                inp.dispatchEvent(new Event('change', {{ bubbles: true }}));
+                return true;
+            }})()""")
+            bg_anim_upload_ok = cdp.wait_for("Boolean(document.querySelector('#app-bg-layer img.app-bg-media')) && (JSON.parse(localStorage.getItem('quiz_app_bg_config_v1') || '{}').mode === 'anim-upload')", timeout=6)
+            cdp.eval_js("QuizApp.BgCustomizer.closeModal()")
+            cdp.call("Page.reload", {"ignoreCache": True})
+            bg_reload_ok = cdp.wait_for("document.documentElement.getAttribute('data-custom-bg') === 'true' && Boolean(document.querySelector('#app-bg-layer img.app-bg-media'))", timeout=10)
+            cdp.eval_js("""(() => {
+                document.getElementById('btn-bg-customizer').click();
+                const rst = Array.from(document.querySelectorAll('#bg-customizer-modal button')).find(b => b.textContent.trim() === 'Khôi phục mặc định');
+                if (rst) rst.click();
+                QuizApp.BgCustomizer.closeModal();
+            })()""")
+            report.check(
+                bg_modal_ok and bg_grad_ok and bg_solid_ok and bg_img_url_ok and bg_anim_preset_ok and bg_anim_upload_ok and bg_reload_ok,
+                "E2E R1 Tuy chinh hinh nen 5 nhom (gradient, solid, URL, anim preset, anim GIF upload) + ben vung sau F5",
+                f"grad={bg_grad_ok}, solid={bg_solid_ok}, url={bg_img_url_ok}, animPreset={bg_anim_preset_ok}, animUp={bg_anim_upload_ok}, f5={bg_reload_ok}",
+            )
+
+            # Test 9: Desktop (1440x900) & Mobile (390x844) horizontal overflow check across key views
+            overflow_issues: List[str] = []
+            for vp_name, w, h, mobile_flag in (("desktop", 1440, 900, False), ("mobile", 390, 844, True)):
+                cdp.call("Emulation.setDeviceMetricsOverride", {"width": w, "height": h, "deviceScaleFactor": 1, "mobile": mobile_flag})
+                for route_hash, ready_expr in (
+                    ("#home", "document.querySelectorAll('#view-home .subject-card').length === 3"),
+                    (f"#subject/{tthcm_code}", "document.querySelectorAll('#view-subject .mode-card').length === 4"),
+                    (f"#theory/{tthcm_code}", "document.querySelectorAll('#view-theory .theory-accordion-card').length === 6"),
+                    (f"#exam/{tthcm_code}?mode=sets", "document.querySelectorAll('#view-exam .exam-set-card').length === 2"),
+                ):
+                    cdp.eval_js(f"window.location.hash = {json.dumps(route_hash)}")
+                    cdp.wait_for(ready_expr, timeout=8)
+                    dims = cdp.eval_js("({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })")
+                    if dims["sw"] > dims["cw"] + 2:
+                        overflow_issues.append(f"{vp_name} {route_hash}: scrollWidth={dims['sw']} > clientWidth={dims['cw']}")
+            cdp.call("Emulation.clearDeviceMetricsOverride")
+            report.check(
+                len(overflow_issues) == 0,
+                "E2E Bo cuc Desktop (1440x900) & Mobile (390x844): khong tran chieu ngang",
+                "8/8 man hinh dat",
+                "; ".join(overflow_issues),
+            )
 
             # Browser console / exception / HTTP audit
             js_exc, con_err, http_err = collect_browser_issues(cdp, allow_api_status_404=True)
@@ -863,6 +1531,8 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                     proc.wait(timeout=4)
                 except Exception:
                     proc.kill()
+            admin_srv.shutdown()
+            admin_srv.server_close()
             server.shutdown()
             server.server_close()
 
@@ -882,15 +1552,24 @@ def run_remote_url_check(report: CheckReport, target_url: str) -> None:
             proc, cdp = launch_browser_cdp(browser_path, td)
             cdp.call("Page.navigate", {"url": f"{base}/#home"})
             home_ok = cdp.wait_for("document.querySelectorAll('#view-home .subject-card').length >= 1", timeout=15)
-            clicked = cdp.eval_js("""(() => {
+            clicked_card = cdp.eval_js("""(() => {
                 const cards = Array.from(document.querySelectorAll('#view-home .subject-card'));
-                const card = cards.find(c => c.textContent.includes('Tư tưởng Hồ Chí Minh'));
+                const card = cards.find(c => c.textContent.includes('Tư tưởng Hồ Chí Minh') || c.textContent.includes('SP1037'));
                 if (!card) return false;
-                const btn = Array.from(card.querySelectorAll('button')).find(b => b.textContent.trim() === 'Ôn thi');
-                if (btn) { btn.click(); return true; }
-                return false;
+                card.click();
+                return true;
             })()""")
-            ok = home_ok and clicked and cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=15)
+            hub_ok = home_ok and bool(clicked_card) and cdp.wait_for("document.querySelectorAll('#view-subject .mode-card').length === 4", timeout=15)
+            clicked_sets = False
+            if hub_ok:
+                clicked_sets = bool(cdp.eval_js("""(() => {
+                    const cards = Array.from(document.querySelectorAll('#view-subject .mode-card'));
+                    const setsCard = cards.find(c => c.textContent.includes('Luyện đề'));
+                    if (!setsCard) return false;
+                    setsCard.click();
+                    return true;
+                })()"""))
+            ok = hub_ok and clicked_sets and cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=15)
             info = cdp.eval_js("""(async () => {
                 const cards = Array.from(document.querySelectorAll('#view-exam .exam-set-card'));
                 const titles = cards.map(c => (c.querySelector('.exam-set-title') || {}).textContent || '');

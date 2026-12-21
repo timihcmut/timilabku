@@ -5,6 +5,7 @@
 
   const VIEW_IDS = {
     home: 'view-home',
+    subject: 'view-subject',
     theory: 'view-theory',
     study: 'view-study',
     exam: 'view-exam',
@@ -16,6 +17,7 @@
   let expectedHash = null;
   let confirmResolver = null;
   let lastFocusedElement = null;
+  let initialized = false;
 
   function getEl(id) {
     return document.getElementById(id);
@@ -268,10 +270,19 @@
      Hash Router & View Lifecycle
      ------------------------------------------------------------------------ */
 
+  function normalizeMode(rawMode) {
+    if (typeof rawMode !== 'string') return null;
+    const clean = rawMode.trim().toLowerCase();
+    if (clean === 'sets' || clean === 'mock' || clean === 'chapter') {
+      return clean;
+    }
+    return null;
+  }
+
   function parseHash(rawHash) {
     const cleaned = String(rawHash || '').replace(/^#\/?/, '').trim();
     if (!cleaned || cleaned === 'home') {
-      return { viewName: 'home', subjectCode: null, topic: null, step: null };
+      return { viewName: 'home', subjectCode: null, topic: null, step: null, mode: null };
     }
 
     const qIdx = cleaned.indexOf('?');
@@ -280,6 +291,7 @@
 
     let topic = null;
     let step = null;
+    let mode = null;
     if (queryPart) {
       try {
         const params = new URLSearchParams(queryPart);
@@ -291,6 +303,7 @@
         if (st && (st.trim() === 'theory' || st.trim() === 'exercise')) {
           step = st.trim();
         }
+        mode = normalizeMode(params.get('mode'));
       } catch (e) {
         // Ignore malformed query
       }
@@ -301,31 +314,49 @@
     const tail = slashIdx === -1 ? '' : pathPart.slice(slashIdx + 1).trim();
 
     if (head === 'admin') {
-      return { viewName: 'admin', subjectCode: null, topic: null, step: null };
+      return { viewName: 'admin', subjectCode: null, topic: null, step: null, mode: null };
     }
 
-    if (head === 'theory' || head === 'study' || head === 'exam') {
+    if (head === 'subject' || head === 'theory' || head === 'study' || head === 'exam') {
       let decoded = tail;
       try {
         decoded = decodeURIComponent(tail);
       } catch (e) {
         // Keep raw tail if malformed encoding
       }
-      return { viewName: head, subjectCode: decoded || null, topic, step };
+      if (head === 'theory' && step === 'exercise') {
+        return {
+          viewName: 'study',
+          subjectCode: decoded || null,
+          topic,
+          step: null,
+          mode: 'chapter',
+        };
+      }
+      return { viewName: head, subjectCode: decoded || null, topic, step, mode };
     }
 
-    return { viewName: 'home', subjectCode: null, topic: null, step: null };
+    return { viewName: 'home', subjectCode: null, topic: null, step: null, mode: null };
   }
 
   function buildHash(viewName, subjectCode, options) {
     if (viewName === 'admin') {
       return '#admin';
     }
-    if ((viewName === 'theory' || viewName === 'study' || viewName === 'exam') && subjectCode) {
+    if (
+      (viewName === 'subject' || viewName === 'theory' || viewName === 'study' || viewName === 'exam') &&
+      subjectCode
+    ) {
       let base = `#${viewName}/${encodeURIComponent(subjectCode)}`;
       const params = new URLSearchParams();
       if (options && typeof options.topic === 'string' && options.topic.trim()) {
         params.set('topic', options.topic.trim());
+      }
+      if (options) {
+        const modeVal = normalizeMode(options.mode);
+        if (modeVal) {
+          params.set('mode', modeVal);
+        }
       }
       if (viewName === 'theory' && options && (options.step === 'theory' || options.step === 'exercise')) {
         params.set('step', options.step);
@@ -388,14 +419,18 @@
     if (subtitleEl) {
       if (viewName === 'admin') {
         subtitleEl.textContent = 'Trang Quản trị (Admin)';
+      } else if (viewName === 'subject') {
+        subtitleEl.textContent = subjectName
+          ? `Môn học — ${subjectName}`
+          : 'Trang môn học';
       } else if (viewName === 'theory') {
         subtitleEl.textContent = subjectName
-          ? `Lý thuyết & Bài tập — ${subjectName}`
+          ? `Lý thuyết — ${subjectName}`
           : 'Học lý thuyết theo chương';
       } else if (viewName === 'study') {
         subtitleEl.textContent = subjectName
-          ? `Học tập — ${subjectName}`
-          : 'Chế độ Học tập';
+          ? `Luyện câu hỏi — ${subjectName}`
+          : 'Chế độ Luyện tập';
       } else if (viewName === 'exam') {
         subtitleEl.textContent = subjectName
           ? `Ôn thi — ${subjectName}`
@@ -474,15 +509,43 @@
     );
   }
 
+  function normalizeNavigationTarget(viewName, options) {
+    let normalizedView =
+      viewName === 'admin' ||
+      viewName === 'subject' ||
+      viewName === 'theory' ||
+      viewName === 'study' ||
+      viewName === 'exam'
+        ? viewName
+        : 'home';
+    let nextOptions = options ? Object.assign({}, options) : null;
+    if (normalizedView === 'theory' && nextOptions && nextOptions.step === 'exercise') {
+      normalizedView = 'study';
+      delete nextOptions.step;
+      nextOptions.mode = 'chapter';
+    }
+    if (nextOptions && nextOptions.mode) {
+      const m = normalizeMode(nextOptions.mode);
+      if (m) {
+        nextOptions.mode = m;
+      } else {
+        delete nextOptions.mode;
+      }
+    }
+    if (nextOptions && Object.keys(nextOptions).length === 0) {
+      nextOptions = null;
+    }
+    return { viewName: normalizedView, options: nextOptions };
+  }
+
   async function routeTo(viewName, subjectCode, options) {
     const token = ++navToken;
     dismissConfirm();
     cleanupActiveView();
 
-    const normalizedView =
-      viewName === 'admin' || viewName === 'theory' || viewName === 'study' || viewName === 'exam'
-        ? viewName
-        : 'home';
+    const target = normalizeNavigationTarget(viewName, options);
+    const normalizedView = target.viewName;
+    const normalizedOptions = target.options;
 
     clearAllViewsAndShow(normalizedView);
     updateHeader(normalizedView, '');
@@ -527,6 +590,9 @@
       targetContainer.textContent = '';
       try {
         await HomeView.render(targetContainer);
+        if (token === navToken && targetContainer.children.length === 0) {
+          await HomeView.render(targetContainer);
+        }
       } catch (err) {
         if (token !== navToken) return;
         renderErrorState(
@@ -566,7 +632,7 @@
         err && err.message
           ? err.message
           : 'Không thể tải danh mục môn học (data/subjects.json).',
-        () => routeTo(normalizedView, subjectCode, options)
+        () => routeTo(normalizedView, subjectCode, normalizedOptions)
       );
       return;
     }
@@ -581,7 +647,7 @@
       return;
     }
 
-    const canonicalHash = buildHash(normalizedView, subjectMeta.code, options);
+    const canonicalHash = buildHash(normalizedView, subjectMeta.code, normalizedOptions);
     if (window.location.hash !== canonicalHash) {
       replaceHashSilently(canonicalHash);
     }
@@ -589,19 +655,23 @@
     updateHeader(normalizedView, subjectMeta.name);
 
     const viewObj =
-      normalizedView === 'theory'
-        ? QuizApp.TheoryView
-        : normalizedView === 'study'
-          ? QuizApp.StudyView
-          : QuizApp.ExamView;
+      normalizedView === 'subject'
+        ? QuizApp.SubjectView
+        : normalizedView === 'theory'
+          ? QuizApp.TheoryView
+          : normalizedView === 'study'
+            ? QuizApp.StudyView
+            : QuizApp.ExamView;
 
     if (!viewObj || typeof viewObj.render !== 'function') {
       const label =
-        normalizedView === 'theory'
-          ? 'Lý thuyết theo chương'
-          : normalizedView === 'study'
-            ? 'Học tập'
-            : 'Ôn thi';
+        normalizedView === 'subject'
+          ? 'Trang môn học'
+          : normalizedView === 'theory'
+            ? 'Lý thuyết theo chương'
+            : normalizedView === 'study'
+              ? 'Học tập'
+              : 'Ôn thi';
       renderErrorState(
         targetContainer,
         `Mô-đun ${label} chưa sẵn sàng.`
@@ -611,23 +681,22 @@
 
     activeView = viewObj;
     try {
-      await viewObj.render(targetContainer, subjectMeta, options || null);
+      await viewObj.render(targetContainer, subjectMeta, normalizedOptions || null);
     } catch (err) {
       if (token !== navToken) return;
       renderErrorState(
         targetContainer,
         err && err.message ? err.message : 'Không thể hiển thị nội dung môn học.',
-        () => routeTo(normalizedView, subjectMeta.code, options)
+        () => routeTo(normalizedView, subjectMeta.code, normalizedOptions)
       );
     }
   }
 
   function navigate(viewName, subjectCode, options) {
-    const normalizedView =
-      viewName === 'admin' || viewName === 'theory' || viewName === 'study' || viewName === 'exam'
-        ? viewName
-        : 'home';
-    const targetHash = buildHash(normalizedView, subjectCode, options);
+    const target = normalizeNavigationTarget(viewName, options);
+    const normalizedView = target.viewName;
+    const normalizedOptions = target.options;
+    const targetHash = buildHash(normalizedView, subjectCode, normalizedOptions);
 
     if (window.location.hash !== targetHash) {
       expectedHash = targetHash;
@@ -636,7 +705,7 @@
       expectedHash = null;
     }
 
-    routeTo(normalizedView, subjectCode || null, options || null);
+    routeTo(normalizedView, subjectCode || null, normalizedOptions || null);
   }
 
   function buildParsedOptions(parsed) {
@@ -644,6 +713,7 @@
     const opts = {};
     if (parsed.topic) opts.topic = parsed.topic;
     if (parsed.step) opts.step = parsed.step;
+    if (parsed.mode) opts.mode = parsed.mode;
     return Object.keys(opts).length > 0 ? opts : null;
   }
 
@@ -659,8 +729,15 @@
   }
 
   function init() {
+    if (initialized) return;
+    initialized = true;
+
     setupThemeToggle();
     setupConfirmModal();
+
+    if (QuizApp.BgCustomizer && typeof QuizApp.BgCustomizer.init === 'function') {
+      QuizApp.BgCustomizer.init();
+    }
 
     const backBtn = getEl('btn-back-home');
     if (backBtn) {

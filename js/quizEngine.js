@@ -24,7 +24,7 @@
     return copy;
   }
 
-  function prepareExamQuestions(questions, count, rng) {
+  function prepareExamQuestions(questions, count, rng, options) {
     if (!Array.isArray(questions) || questions.length === 0) {
       return [];
     }
@@ -32,8 +32,14 @@
     if (!Number.isFinite(requested) || requested <= 0) {
       return [];
     }
+    var opts = (options && typeof options === 'object') ? options : {};
+    var preserveQuestionOrder = Boolean(opts.preserveQuestionOrder);
+    var preserveOptionOrder = Boolean(opts.preserveOptionOrder);
+
     var targetCount = Math.min(Math.floor(requested), questions.length);
-    var selectedQuestions = shuffleArray(questions, rng).slice(0, targetCount);
+    var selectedQuestions = preserveQuestionOrder
+      ? questions.slice(0, targetCount)
+      : shuffleArray(questions, rng).slice(0, targetCount);
 
     return selectedQuestions.map(function (q) {
       var originalAnswer = typeof q.answer === 'string' ? q.answer.trim().toUpperCase() : 'A';
@@ -44,10 +50,12 @@
         };
       });
 
-      var shuffledEntries = shuffleArray(optionEntries, rng);
+      var orderedEntries = preserveOptionOrder
+        ? optionEntries
+        : shuffleArray(optionEntries, rng);
       var correctDisplayKey = 'A';
 
-      var shuffledOptions = shuffledEntries.map(function (entry, idx) {
+      var shuffledOptions = orderedEntries.map(function (entry, idx) {
         var displayKey = OPTION_KEYS[idx];
         if (entry.originalKey === originalAnswer) {
           correctDisplayKey = displayKey;

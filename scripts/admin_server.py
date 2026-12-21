@@ -9,6 +9,8 @@ CRUD edits directly into data/*.json on disk.
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import hashlib
 import hmac
 import json
@@ -23,11 +25,18 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import flashcard_generator  # noqa: E402
+
+ROOT_DIR = SCRIPT_DIR.parent
 DATA_DIR = (ROOT_DIR / "data").resolve()
 ADMIN_CONFIG_PATH = DATA_DIR / "admin_config.json"
 PROTECTED_DATA_FILES = {"admin_config.json", "ai_explanations_cache.json"}
 SESSION_TTL_SECONDS = 2 * 60 * 60
+MAX_UPLOAD_DECODED_BYTES = 20 * 1024 * 1024
 
 ACTIVE_SESSIONS: Dict[str, Dict[str, Any]] = {}
 
@@ -140,7 +149,15 @@ class AdminRequestHandler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:
         path_only = self.path.split("?", 1)[0]
         if path_only == "/api/admin/status":
-            self.send_json(HTTPStatus.OK, {"ok": True, "mode": "local-write"})
+            self.send_json(
+                HTTPStatus.OK,
+                {
+                    "ok": True,
+                    "mode": "local-write",
+                    "flashcardUpload": True,
+                    "serverAiConfigured": flashcard_generator.has_server_ai_configured(),
+                },
+            )
             return
         super().do_GET()
 
@@ -154,6 +171,9 @@ class AdminRequestHandler(SimpleHTTPRequestHandler):
             return
         if path_only == "/api/admin/save":
             self.handle_save()
+            return
+        if path_only == "/api/flashcards/generate":
+            self.handle_flashcards_generate()
             return
         self.send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "Endpoint khong ton tai."})
 
@@ -281,6 +301,144 @@ class AdminRequestHandler(SimpleHTTPRequestHandler):
                     del_path.unlink()
 
         self.send_json(HTTPStatus.OK, {"ok": True, "savedFiles": saved_files})
+
+    def handle_flashcards_generate(self) -> None:
+        body = self.read_json_body()
+        if not body:
+            self.send_json(
+                HTTPStatus.BAD_REQUEST,
+                {"ok": False, "error": "Dữ liệu yêu cầu không hợp lệ hoặc vượt quá giới hạn 30 MB."},
+            )
+            return
+
+        filename = str(body.get("filename", "")).strip()
+        if not filename:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Thiếu tên tệp bài giảng (filename)."})
+            return
+
+        ext = Path(filename).suffix.lower()
+        if ext not in flashcard_generator.ALLOWED_EXTENSIONS:
+            self.send_json(
+                HTTPStatus.BAD_REQUEST,
+                {
+                    "ok": False,
+                    "error": "Định dạng tệp không được hỗ trợ. Chỉ chấp nhận: .pdf, .docx, .pptx, .ppt, .txt, .md.",
+                },
+            )
+            return
+
+        raw_b64 = body.get("fileBase64")
+        if not isinstance(raw_b64, str) or not raw_b64.strip():
+            self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Thiếu dữ liệu base64 của tệp bài giảng."})
+            return
+
+        b64_payload = raw_b64.strip()
+        if b64_payload.lower().startswith("data:"):
+            if "," not in b64_payload:
+                self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Chuỗi data URL base64 không hợp lệ."})
+                return
+            header_part, b64_payload = b64_payload.split(",", 1)
+            if ";base64" not in header_part.lower():
+                self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Tệp tải lên phải được mã hóa base64."})
+                return
+
+        try:
+            raw_bytes = base64.b64decode(b64_payload.strip(), validate=True)
+        except (binascii.Error, ValueError):
+            self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Dữ liệu base64 không hợp lệ."})
+            return
+
+        if len(raw_bytes) == 0:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Tệp bài giảng bị rỗng."})
+            return
+
+        if len(raw_bytes) > MAX_UPLOAD_DECODED_BYTES:
+            self.send_json(
+                HTTPStatus.BAD_REQUEST,
+                {"ok": False, "error": "Dung lượng tệp vượt quá giới hạn tối đa 20 MB."},
+            )
+            return
+
+        raw_ai_cfg = body.get("aiConfig")
+        if raw_ai_cfg is not None and not isinstance(raw_ai_cfg, dict):
+            self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Cấu hình aiConfig không hợp lệ."})
+            return
+
+        try:
+            runtime_ai = flashcard_generator.resolve_ai_runtime_config(raw_ai_cfg)
+        except ValueError as exc:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
+            return
+
+        try:
+            extracted_text, _file_type = flashcard_generator.extract_text_from_bytes(filename, raw_bytes)
+        except ValueError as exc:
+            self.send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": str(exc)})
+            return
+        except Exception as exc:
+            self.send_json(
+                HTTPStatus.BAD_REQUEST,
+                {"ok": False, "error": f"Không thể trích xuất nội dung tệp: {exc}"},
+            )
+            return
+
+        deck_title = str(body.get("deckTitle", "")).strip() or Path(filename).stem
+        subject_name = str(body.get("subjectName", "")).strip()
+        try:
+            max_cards_req = int(body.get("maxCards", 20))
+        except (TypeError, ValueError):
+            max_cards_req = 20
+        max_cards = max(4, min(40, max_cards_req))
+
+        warning = ""
+        generator_mode = "basic"
+        if runtime_ai is not None:
+            try:
+                cards = flashcard_generator.generate_flashcards_ai(
+                    extracted_text,
+                    subject_name,
+                    deck_title,
+                    raw_ai_cfg,
+                    max_cards=max_cards,
+                )
+                generator_mode = runtime_ai["provider"]
+            except Exception as exc:
+                cards = flashcard_generator.generate_flashcards_basic(
+                    extracted_text,
+                    deck_title,
+                    max_cards=max_cards,
+                )
+                generator_mode = "basic-fallback"
+                safe_err = flashcard_generator.sanitize_error_message(
+                    str(exc),
+                    [
+                        runtime_ai.get("api_key", ""),
+                        str(raw_ai_cfg.get("apiKey", "")) if isinstance(raw_ai_cfg, dict) else "",
+                    ],
+                )
+                warning = f"Không gọi được AI ({safe_err}). Đã tự động dùng bộ trích xuất cơ bản."
+        else:
+            cards = flashcard_generator.generate_flashcards_basic(
+                extracted_text,
+                deck_title,
+                max_cards=max_cards,
+            )
+            generator_mode = "basic"
+
+        self.send_json(
+            HTTPStatus.OK,
+            {
+                "ok": True,
+                "generatorMode": generator_mode,
+                "warning": warning,
+                "extractedChars": len(extracted_text),
+                "deck": {
+                    "title": deck_title,
+                    "filename": Path(filename).name,
+                    "cards": cards,
+                },
+            },
+        )
 
     def log_message(self, format: str, *args: Any) -> None:
         # Suppress noisy static asset logs while keeping error logs readable

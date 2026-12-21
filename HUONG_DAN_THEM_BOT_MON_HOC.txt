@@ -1,0 +1,268 @@
+﻿================================================================================
+  HƯỚNG DẪN THÊM / CẬP NHẬT / GỠ BỎ MÔN HỌC (DÙNG THƯ MỤC TÀI LIỆU NHƯ TTHCM/)
+================================================================================
+
+Tài liệu này hướng dẫn cách tự thêm môn học mới, bổ sung tài liệu/câu hỏi hoặc
+gỡ bỏ môn học cũ trên ứng dụng Web Học Tập bằng thao tác thư mục tương tự
+mẫu thư mục "TTHCM/" và bộ công cụ đồng bộ có sẵn.
+
+
+--------------------------------------------------------------------------------
+1. GIỚI THIỆU NHANH CẤU TRÚC THƯ MỤC DỰ ÁN
+--------------------------------------------------------------------------------
+Trong thư mục gốc của dự án ("web học tập"), các thành phần liên quan đến dữ
+liệu môn học gồm:
+
+  1) TTHCM/ (và thư mục riêng của các môn mới, ví dụ PLDC/, KTCT/, ...)
+     - Chứa toàn bộ tài liệu gốc của từng môn học: file đề thi/ngân hàng câu
+       hỏi (.docx, .pdf, .txt, .json), slide bài giảng (.ppt, .pptx), giáo
+       trình, tóm tắt lý thuyết (ly_thuyet.md)...
+     - Đây là nơi bạn chỉ cần "thả" file vào để hệ thống tự động đọc và gộp.
+
+  2) data/
+     - data/subjects.json       : Danh mục các môn học hiển thị trên Trang chủ
+                                  (mã môn, tên môn, mô tả, số câu hỏi, số chương).
+     - data/<ten_mon>.json      : Dữ liệu đã đóng gói của từng môn (ví dụ:
+                                  data/tthcm.json, data/triet_hoc.json,
+                                  data/tin_hoc.json).
+     - data/ai_explanations_cache.json : Bộ nhớ đệm các giải thích AI đã tạo.
+     - data/admin_config.json   : Cấu hình tài khoản đăng nhập trang Quản trị.
+
+  3) scripts/sources_config.json
+     - Tệp cấu hình khai báo danh sách môn học, liên kết giữa mã môn với
+       thư mục tài liệu nguồn (sourceDir), tệp đầu ra (dataFile), danh sách
+       chương, từ khóa phân loại chương và các tệp gợi ý (studyFileHints,
+       examSetSourceFiles, theoryFile...).
+
+  4) Các tệp chạy nhanh (.bat) ở thư mục gốc:
+     - cap_nhat_bo_de.bat : Chạy scripts/sync_data.py để quét các thư mục môn
+                            học, gộp & lọc trùng câu hỏi, trích xuất slide/lý
+                            thuyết, cập nhật data/*.json và data/subjects.json;
+                            sau đó chạy scripts/enrich_explanations.py.
+     - mo_web_admin.bat   : Mở máy chủ cục bộ (http://127.0.0.1:4173/#admin) để
+                            chỉnh sửa trực tiếp vào data/*.json và hỗ trợ
+                            upload bài giảng tạo Flashcard trên web.
+     - kiem_tra_web.bat   : Chạy scripts/check_web.py kiểm tra toàn vẹn dữ liệu
+                            và giao diện web tự động.
+
+
+--------------------------------------------------------------------------------
+2. CÁCH THÊM MÔN HỌC MỚI (THẢ THƯ MỤC TÀI LIỆU GIỐNG TTHCM/)
+--------------------------------------------------------------------------------
+Ví dụ: Bạn muốn thêm môn mới "Pháp luật đại cương" (mã môn: PLDC101).
+
+Bước 1: Tạo thư mục tài liệu cho môn học ở thư mục gốc
+  - Tạo thư mục mới ngay cạnh TTHCM/, ví dụ đặt tên: PLDC/
+  - Chép (thả) toàn bộ tài liệu của môn vào thư mục PLDC/:
+      + File ngân hàng câu hỏi (.docx, .pdf, .txt, .json)
+      + File slide bài giảng theo chương (.ppt, .pptx)
+      + File giáo trình / tóm tắt (.pdf) hoặc file lý thuyết (ly_thuyet.md)
+
+Bước 2: Khai báo môn mới trong scripts/sources_config.json
+  - Mở tệp scripts/sources_config.json bằng Notepad (hoặc trình soạn thảo).
+  - Trong mảng "subjects": [ ... ], thêm một khối JSON mới ở cuối danh sách
+    (nhớ đặt dấu phẩy "," ngăn cách với môn đứng trước).
+
+  Mẫu khai báo đầy đủ (có thể sao chép và sửa lại):
+
+    {
+      "code": "PLDC101",
+      "name": "Pháp luật đại cương",
+      "description": "Ngân hàng câu hỏi trắc nghiệm và tài liệu ôn tập môn Pháp luật đại cương.",
+      "dataFile": "data/pldc.json",
+      "sourceDir": "PLDC",
+      "studyFileHints": [
+        "Giao_trinh_PLDC.pdf",
+        "Tom_tat_PLDC.pdf"
+      ],
+      "examSetSourceFiles": [
+        "DE_THI_HK241.pdf"
+      ],
+      "chapters": [
+        {
+          "number": 1,
+          "topic": "Chương 1: Những vấn đề cơ bản về Nhà nước",
+          "shortTitle": "Chương 1: Cơ bản về Nhà nước",
+          "summary": "Nguồn gốc, bản chất, chức năng và các kiểu nhà nước.",
+          "keywords": {
+            "nhà nước": 5,
+            "quyền lực công": 4,
+            "hình thức chính thể": 5
+          },
+          "pptFiles": [
+            "CHUONG 1 - PLDC.pptx"
+          ]
+        },
+        {
+          "number": 2,
+          "topic": "Chương 2: Những vấn đề cơ bản về Pháp luật",
+          "shortTitle": "Chương 2: Cơ bản về Pháp luật",
+          "summary": "Bản chất, thuộc tính, quy phạm pháp luật và hệ thống văn bản.",
+          "keywords": {
+            "quy phạm pháp luật": 5,
+            "văn bản quy phạm": 4
+          },
+          "pptFiles": [
+            "CHUONG 2 - PLDC.pptx"
+          ]
+        }
+      ]
+    }
+
+  Lưu ý về các trường trong scripts/sources_config.json:
+    - "code"       : Mã môn duy nhất (không trùng môn khác, không dấu cách).
+    - "dataFile"   : Đường dẫn file JSON đầu ra trong thư mục data/
+                     (ví dụ: "data/pldc.json"). Hệ thống sẽ tự tạo file này.
+    - "sourceDir"  : Tên thư mục tài liệu vừa tạo ở Bước 1 (ví dụ: "PLDC").
+                     (Nếu không có "sourceDir", môn sẽ được coi là môn tĩnh).
+    - "chapters"   : Có thể khai báo chi tiết để phân loại câu hỏi chính xác
+                     theo từ khóa ("keywords") và gắn slide từng chương.
+                     Nếu tạm bỏ trống "chapters", script sẽ tự suy ra danh
+                     sách chương từ nhãn "topic" có trong câu hỏi.
+    - "theoryFile" : (Tùy chọn) Tên file lý thuyết riêng nếu bạn không đặt tên
+                     mặc định là ly_thuyet.md / ly_thuyet.json / ly_thuyet.txt.
+
+Bước 3: Chạy cập nhật dữ liệu
+  - Nhấp đúp chạy tệp "cap_nhat_bo_de.bat" ở thư mục gốc.
+  - Chờ quá trình đồng bộ hoàn tất (hệ thống tự đọc file trong PLDC/, gộp và
+    lọc trùng câu hỏi, xuất ra data/pldc.json và cập nhật data/subjects.json).
+  - Mở trình duyệt và nhấn F5 (hoặc Ctrl+F5) để thấy môn học mới ngay lập tức.
+
+
+--------------------------------------------------------------------------------
+3. QUY TẮC ĐẶT FILE TRONG THƯ MỤC MÔN HỌC (NHƯ TTHCM/)
+--------------------------------------------------------------------------------
+Khi thả file vào thư mục môn học (ví dụ TTHCM/ hoặc PLDC/), scripts/sync_data.py
+xử lý từng loại file theo quy tắc sau:
+
+  1) Tệp câu hỏi Word (.docx):
+     - Hỗ trợ 2 kiểu trình bày:
+       + Kiểu 1 (khối 5 dòng): 1 đoạn câu hỏi + 4 đoạn đáp án liên tiếp, cách
+         nhau bởi 1 dòng trống; đáp án đúng được tô màu chữ, highlight hoặc
+         in đậm.
+       + Kiểu 2 (gắn nhãn): "Câu 1. ...", các dòng "A. ...", "B. ...", "C. ...",
+         "D. ...", kèm dòng "Đáp án: A" (hoặc tô màu/highlight/in đậm đáp án).
+
+  2) Tệp câu hỏi PDF (.pdf):
+     - Tất cả file .pdf trong thư mục môn KHÔNG nằm trong "studyFileHints"
+       và KHÔNG nằm trong "examSetSourceFiles" sẽ được tự động quét lấy câu
+       hỏi trắc nghiệm (hỗ trợ cả PDF 1 cột và 2 cột; file có chữ "đáp-án"
+       trong tên nếu không đưa vào hai danh sách loại trừ trên vẫn được quét
+       câu hỏi và đồng thời gắn thêm link tham khảo Đề mẫu LMS).
+     - Đáp án đúng được nhận diện qua highlight nền màu, màu chữ khác đen,
+       chữ in đậm hoặc dòng "Đáp án: X".
+     - QUAN TRỌNG: Nếu file PDF là giáo trình, đề cương hoặc tóm tắt lý thuyết,
+       hãy ghi tên file đó vào "studyFileHints" trong sources_config.json để
+       không bị quét nhầm làm câu hỏi và được gắn link tham khảo cho sinh viên.
+     - PDF dạng ảnh scan (< 500 ký tự văn bản) sẽ tự động bỏ qua phần quét câu
+       hỏi và giữ nguyên làm tài liệu tham khảo gốc.
+
+  3) Slide bài giảng (.ppt / .pptx):
+     - Tự động trích xuất nội dung các ý chính vào phần Học lý thuyết.
+     - Để tự động ghép đúng vào từng chương (không cần khai báo thủ công), hãy
+       đặt tên file có chứa số chương, ví dụ:
+         "CHUONG 1 - TenBai.ppt", "chuong_2.pptx", "ch3_lythuyet.pptx"
+       Hoặc khai báo tên file trong mục "pptFiles" / "slideFiles" của chương
+       đó trong scripts/sources_config.json.
+
+  4) Tệp thêm/sửa câu hỏi thủ công (.txt, ví dụ: cau_hoi_bo_sung.txt):
+     - Định dạng mẫu chuẩn (xem file TTHCM/cau_hoi_bo_sung.txt):
+         # Dòng bắt đầu bằng # là chú thích, hệ thống tự bỏ qua
+         Chương: 1
+         Câu 1. Nội dung câu hỏi?
+         A. Phương án A
+         B. Phương án B
+         C. Phương án C
+         D. Phương án D
+         Đáp án: B
+         Giải thích: Lý do chọn đáp án B.
+     - Câu hỏi trong file .txt được ưu tiên cao nhất: nếu trùng câu đã có từ
+       .docx/.pdf thì nội dung, đáp án và giải thích trong .txt sẽ ghi đè.
+
+  5) Tệp câu hỏi JSON (.json trong thư mục môn):
+     - Có thể dùng mảng câu hỏi [...] hoặc { "questions": [...] } với mỗi phần
+       tử gồm "question", "options": {"A","B","C","D"}, "answer", "topic",
+       "explanation". Độ ưu tiên ngang file .txt (ghi đè nguồn .docx/.pdf).
+
+  6) Tệp lý thuyết tự biên soạn (ly_thuyet.md / ly_thuyet.json / ly_thuyet.txt):
+     - Hệ thống tự nhận diện file có tên: ly_thuyet, ly-thuyet, theory,
+       tom_tat_ly_thuyet, tom-tat-ly-thuyet (đuôi .md, .txt hoặc .json) hoặc
+       file khai báo trong "theoryFile".
+     - Cấu trúc Markdown mẫu cho ly_thuyet.md:
+         # Chương 1: Tên chương
+         > Tóm tắt ngắn của chương
+         ## Trọng tâm
+         - Ý trọng tâm 1
+         - Ý trọng tâm 2
+         ## 1. Tên mục chi tiết
+         Đoạn dẫn nhập mục
+         - Chi tiết 1
+         - Chi tiết 2
+         > Ghi chú lưu ý của mục
+
+  7) Bộ đề thi cố định các học kỳ (examSets, ví dụ HK232, HK241):
+     - Tên file PDF đề thi gốc nên khai báo trong "examSetSourceFiles" để
+       không quét trùng vào ngân hàng câu hỏi chung.
+     - Các bộ đề thi riêng ("examSets") trong data/<ten_mon>.json (ví dụ
+       TTHCM-HK232, TTHCM-HK241 trong data/tthcm.json) luôn được
+       scripts/sync_data.py bảo toàn nguyên vẹn mỗi khi đồng bộ lại.
+
+
+--------------------------------------------------------------------------------
+4. CÁCH GỠ BỎ (XÓA) MÔN HỌC
+--------------------------------------------------------------------------------
+Có 2 cách để gỡ bỏ một môn học khỏi website:
+
+  Cách A — Gỡ bỏ hoàn toàn bằng thao tác thư mục (khuyên dùng):
+    1. Xóa (hoặc di chuyển ra ngoài dự án) thư mục tài liệu của môn học đó
+       (ví dụ: xóa thư mục PLDC/).
+    2. Mở scripts/sources_config.json và xóa khối JSON khai báo môn học đó
+       trong mảng "subjects" (chú ý xóa luôn dấu phẩy dư nếu có để file JSON
+       hợp lệ).
+    3. Xóa tệp dữ liệu đã sinh trong thư mục data/ (ví dụ: xóa data/pldc.json).
+    4. Chạy lại "cap_nhat_bo_de.bat" để scripts/sync_data.py cập nhật lại danh
+       sách chuẩn trong data/subjects.json.
+
+  Cách B — Gỡ bỏ nhanh qua trang Quản trị Admin (mo_web_admin.bat):
+    1. Chạy "mo_web_admin.bat" ở thư mục gốc.
+    2. Trình duyệt mở http://127.0.0.1:4173/#admin, đăng nhập tài khoản Admin.
+    3. Ở tab Môn học, nhấn "Xóa" môn muốn gỡ. Hệ thống sẽ ghi trực tiếp thay
+       đổi vào data/subjects.json và xóa tệp data/<ten_mon>.json trên đĩa.
+    4. LƯU Ý QUAN TRỌNG: Nếu bạn dùng Cách B mà chưa xóa khai báo môn đó trong
+       scripts/sources_config.json, thì lần sau chạy lại cap_nhat_bo_de.bat,
+       script sẽ đồng bộ tạo lại môn đó từ sources_config.json. Vì vậy nếu muốn
+       gỡ vĩnh viễn, hãy xóa cả mục tương ứng trong scripts/sources_config.json
+       và thư mục nguồn của môn đó.
+
+
+--------------------------------------------------------------------------------
+5. KIỂM TRA SAU KHI CẬP NHẬT & LƯU Ý BẢO TOÀN DỮ LIỆU
+--------------------------------------------------------------------------------
+Sau mỗi lần thêm, sửa hoặc gỡ bỏ môn học:
+
+  1. Xem báo cáo đồng bộ tại: scripts/import_report.txt
+     - Kiểm tra số lượng câu hỏi trích được từ từng file, số câu trùng bị lọc,
+       số câu bị bỏ qua (nếu thiếu đáp án/lựa chọn), phân bổ theo từng chương
+       và tình trạng tích hợp slide/tài liệu học.
+
+  2. Chạy kiểm tra tự động toàn bộ website:
+     - Nhấp đúp chạy "kiem_tra_web.bat" ở thư mục gốc (hoặc chạy lệnh:
+       python scripts/check_web.py).
+     - Đảm bảo kết quả cuối cùng báo tất cả đều [PASS] (0 FAIL).
+
+  3. Làm mới trình duyệt:
+     - Nhấn F5 (hoặc Ctrl+F5) trên trình duyệt để nạp dữ liệu JSON mới nhất.
+
+  4. Lưu ý bảo toàn dữ liệu hiện có khi đồng bộ:
+     - Các câu hỏi bạn đã xóa từ trang Quản trị Admin được lưu trong trường
+       "deletedQuestionKeys" của file data/<mon>.json. Khi chạy lại
+       cap_nhat_bo_de.bat, sync_data.py tự động giữ nguyên danh sách này và
+       không nạp lại các câu đã xóa.
+     - Nội dung lý thuyết biên soạn sẵn có cờ "curated": true và danh sách bộ
+       đề cố định "examSets" (như TTHCM-HK232, TTHCM-HK241 trong data/tthcm.json)
+       luôn được bảo toàn khi đồng bộ, trừ khi bạn chủ động đặt tệp ly_thuyet.*
+       mới để thay thế phần lý thuyết.
+     - Tuyệt đối không xóa nhầm data/admin_config.json (chứa thông tin đăng
+       nhập Admin) và data/ai_explanations_cache.json (chứa bộ nhớ giải thích
+       đáp án đã sinh trước đó).
+================================================================================

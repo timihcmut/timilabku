@@ -423,7 +423,25 @@
     var percentage = metrics.questionPct;
 
     var card = document.createElement('article');
-    card.className = 'subject-card';
+    card.className = 'subject-card is-clickable';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', 'Mở môn ' + subject.name);
+
+    function openSubjectHub() {
+      navigateTo('subject', subject.code);
+    }
+
+    card.addEventListener('click', function () {
+      openSubjectHub();
+    });
+
+    card.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openSubjectHub();
+      }
+    });
 
     // Top section: code badge, question count, title, description
     var headerBlock = document.createElement('div');
@@ -536,41 +554,16 @@
     statsBlock.appendChild(progressStack);
     statsBlock.appendChild(metricsRow);
 
-    // Bottom section: action buttons
-    var actionsRow = document.createElement('div');
-    actionsRow.className = 'subject-card-actions';
-
-    var theoryBtn = document.createElement('button');
-    theoryBtn.type = 'button';
-    theoryBtn.className = 'btn btn-primary btn-full-span';
-    theoryBtn.textContent = 'Học lý thuyết & Bài tập';
-    theoryBtn.addEventListener('click', function () {
-      navigateTo('theory', subject.code);
-    });
-
-    var studyBtn = document.createElement('button');
-    studyBtn.type = 'button';
-    studyBtn.className = 'btn btn-outline';
-    studyBtn.textContent = 'Luyện câu hỏi';
-    studyBtn.addEventListener('click', function () {
-      navigateTo('study', subject.code);
-    });
-
-    var examBtn = document.createElement('button');
-    examBtn.type = 'button';
-    examBtn.className = 'btn btn-secondary';
-    examBtn.textContent = 'Ôn thi';
-    examBtn.addEventListener('click', function () {
-      navigateTo('exam', subject.code);
-    });
-
-    actionsRow.appendChild(theoryBtn);
-    actionsRow.appendChild(studyBtn);
-    actionsRow.appendChild(examBtn);
+    // Subtle navigation cue (no inline mode buttons)
+    var ctaCue = document.createElement('div');
+    ctaCue.className = 'subject-card-cta';
+    var ctaText = document.createElement('span');
+    ctaText.textContent = 'Nhấp để chọn chế độ học & thi →';
+    ctaCue.appendChild(ctaText);
 
     card.appendChild(headerBlock);
     card.appendChild(statsBlock);
-    card.appendChild(actionsRow);
+    card.appendChild(ctaCue);
 
     return card;
   }
