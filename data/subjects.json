@@ -3,7 +3,7 @@
     {
       "code": "SP1037",
       "name": "Tư tưởng Hồ Chí Minh",
-      "description": "Ôn tập kiến thức, tài liệu học và câu hỏi trắc nghiệm 6 chương môn Tư tưởng Hồ Chí Minh.",
+      "description": "Ôn tập kiến thức, tài liệu học và câu hỏi trắc nghiệm 6 chương.",
       "dataFile": "data/tthcm.json",
       "questionCount": 583,
       "chapterCount": 6,
@@ -12,7 +12,7 @@
     {
       "code": "SP1039",
       "name": "Lịch sử Đảng Cộng sản Việt Nam",
-      "description": "Ôn tập trọng tâm 3 chương, tài liệu bài giảng, giáo trình và ngân hàng 400 câu hỏi trắc nghiệm môn Lịch sử Đảng Cộng sản Việt Nam.",
+      "description": "Ôn tập 3 chương, tài liệu bài giảng, giáo trình và 400 câu hỏi trắc nghiệm môn Lịch sử Đảng Cộng sản Việt Nam.",
       "dataFile": "data/lsd.json",
       "questionCount": 400,
       "chapterCount": 3,
