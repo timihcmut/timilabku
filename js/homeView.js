@@ -661,12 +661,12 @@
 
     var title = document.createElement('h1');
     title.className = 'home-title';
-    title.textContent = 'Ôn tập trắc nghiệm đa môn';
+    title.textContent = 'Ôn thi Cuối Kỳ các môn HCMUT';
 
     var subtitle = document.createElement('p');
     subtitle.className = 'home-subtitle';
     subtitle.textContent =
-      'Học lý thuyết từng chương kèm bài tập củng cố, luyện ngân hàng câu hỏi không giới hạn thời gian hoặc thi thử tính giờ.';
+      'Học lý thuyết từng chương , luyện đề không giới hạn thời gian hoặc thi thử';
 
     hero.appendChild(title);
     hero.appendChild(subtitle);

@@ -436,7 +436,7 @@
           ? `Ôn thi — ${subjectName}`
           : 'Chế độ Ôn thi';
       } else {
-        subtitleEl.textContent = 'Danh sách môn học';
+        subtitleEl.textContent = 'Made by TIMI';
       }
     }
   }

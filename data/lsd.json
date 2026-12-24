@@ -846,7 +846,7 @@
         "A": "Năm 1927",
         "B": "Năm 1926",
         "C": "Cuối năm 1929",
-        "D": "Cuối năm 1928 (từ ngày 29/9/1928)"
+        "D": "Cuối năm 1928"
       },
       "answer": "D",
       "explanation": "Phong trào 'Vô sản hóa' do Kỳ bộ Bắc Kỳ Hội Việt Nam Cách mạng Thanh niên phát động từ ngày 29/9/1928, đưa hội viên vào nhà máy, hầm mỏ, đồn điền cùng lao động với công nhân để truyền bá chủ nghĩa Mác – Lênin.",
@@ -1039,7 +1039,7 @@
       "question": "Cương lĩnh chính trị đầu tiên của Đảng Cộng sản Việt Nam xác định lực lượng cách mạng và giai cấp lãnh đạo như thế nào?",
       "options": {
         "A": "Chỉ gồm quần chúng lao động ở thành thị; giai cấp vô sản lãnh đạo",
-        "B": "Toàn dân tộc (công nông là cơ bản, đoàn kết tiểu tư sản, trí thức, trung nông, lôi kéo hoặc trung lập phú nông, địa chủ vừa và nhỏ, tư sản dân tộc); giai cấp vô sản lãnh đạo",
+        "B": "Toàn dân tộc; giai cấp vô sản lãnh đạo",
         "C": "Chỉ gồm công nhân và nông dân; giai cấp tư sản lãnh đạo",
         "D": "Chỉ gồm các giai cấp bị bóc lột; tầng lớp trí thức lãnh đạo"
       },
@@ -5566,6 +5566,7 @@
       "semester": "Đề luyện 01",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
@@ -6096,6 +6097,7 @@
       "semester": "Đề luyện 02",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
@@ -6626,6 +6628,7 @@
       "semester": "Đề luyện 03",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
@@ -7156,6 +7159,7 @@
       "semester": "Đề luyện 04",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
@@ -7686,6 +7690,7 @@
       "semester": "Đề luyện 05",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
@@ -8216,6 +8221,7 @@
       "semester": "Đề luyện 06",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
@@ -8746,6 +8752,7 @@
       "semester": "Đề luyện 07",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
@@ -9276,6 +9283,7 @@
       "semester": "Đề luyện 08",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
@@ -9806,6 +9814,7 @@
       "semester": "Đề luyện 09",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
@@ -10336,6 +10345,7 @@
       "semester": "Đề luyện 10",
       "description": "Bộ đề cố định 40 câu chọn ngẫu nhiên phân bổ đều 3 chương từ ngân hàng câu hỏi SP1039.",
       "durationMinutes": 30,
+      "sourceFile": "",
       "curated": true,
       "questions": [
         {
