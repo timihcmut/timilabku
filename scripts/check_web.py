@@ -198,6 +198,8 @@ def run_static_checks(report: CheckReport) -> Dict[str, Any]:
         if rel_file.replace("\\", "/").endswith("data/tthcm.json"):
             meta["tthcm_code"] = code
             meta["tthcm_count"] = len(qs)
+            meta["tthcm_mock_count"] = int(subj.get("mockQuestionCount") or 40)
+            meta["tthcm_mock_minutes"] = int(subj.get("mockDurationMinutes") or 30)
             mats = bank.get("studyMaterials", [])
             valid_topics = {m.get("topic") for m in mats if isinstance(m, dict) and m.get("topic")}
             report.check(len(mats) == 6, f"{code} co du 6 chuong ly thuyet", f"{len(mats)} chuong")
@@ -792,6 +794,8 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
     tthcm_code = meta.get("tthcm_code", "SP1037")
     tthcm_count = int(meta.get("tthcm_count", 583))
     tthcm_set_count = int(meta.get("tthcm_exam_set_count", 12))
+    tthcm_mock_count = int(meta.get("tthcm_mock_count", 40))
+    tthcm_mock_minutes = int(meta.get("tthcm_mock_minutes", 30))
     lsd_code = meta.get("lsd_code", "SP1039")
     lsd_count = int(meta.get("lsd_count", 400))
     lsd_set_count = int(meta.get("lsd_exam_set_count", 10))
@@ -1089,14 +1093,14 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 if (mockCard) mockCard.click();
             })()""")
             mock_setup_ok = cdp.wait_for("window.location.hash.includes('mode=mock') && Array.from(document.querySelectorAll('#view-exam button')).some(b => b.textContent.trim() === 'Bắt đầu thi thử')", timeout=8)
-            mock_setup_info = cdp.eval_js("""(() => {
-                const txt = (document.getElementById('view-exam') || {}).textContent || '';
+            mock_setup_info = cdp.eval_js(f"""(() => {{
+                const txt = (document.getElementById('view-exam') || {{}}).textContent || '';
                 const inputs = document.querySelectorAll('#view-exam input, #view-exam select, #view-exam .preset-btn').length;
-                return { has40: txt.includes('40 câu'), has30: txt.includes('30 phút'), inputs };
-            })()""")
+                return {{ hasCount: txt.includes('{tthcm_mock_count} câu'), hasMins: txt.includes('{tthcm_mock_minutes} phút'), inputs }};
+            }})()""")
             report.check(
-                mock_setup_ok and mock_setup_info["has40"] and mock_setup_info["has30"] and mock_setup_info["inputs"] == 0,
-                "E2E Thi thu (?mode=mock): quy tac co dinh 40 cau / 30 phut, khong co o tuy chinh",
+                mock_setup_ok and mock_setup_info["hasCount"] and mock_setup_info["hasMins"] and mock_setup_info["inputs"] == 0,
+                f"E2E Thi thu (?mode=mock): quy tac co dinh {tthcm_mock_count} cau / {tthcm_mock_minutes} phut, khong co o tuy chinh",
                 str(mock_setup_info),
             )
 
