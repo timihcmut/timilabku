@@ -22,7 +22,9 @@
         String(s.name || '').trim(),
         String(s.dataFile || '').trim(),
         String(Number(s.questionCount) || 0),
-        String(Number(s.chapterCount) || 0)
+        String(Number(s.chapterCount) || 0),
+        String(Number(s.mockQuestionCount) || 0),
+        String(Number(s.mockDurationMinutes) || 0)
       ].join('|'));
     }
     return parts.join(';;');
@@ -451,7 +453,7 @@
     var parsedChapters = Number(raw.chapterCount);
     var chapterCount = Number.isFinite(parsedChapters) && parsedChapters > 0 ? Math.floor(parsedChapters) : 0;
 
-    return {
+    var meta = {
       code: code,
       name: name,
       description: description,
@@ -460,6 +462,15 @@
       chapterCount: chapterCount,
       hasStudyMaterials: Boolean(raw.hasStudyMaterials)
     };
+    var parsedMockCount = Number(raw.mockQuestionCount);
+    if (Number.isFinite(parsedMockCount) && parsedMockCount >= 1) {
+      meta.mockQuestionCount = Math.floor(parsedMockCount);
+    }
+    var parsedMockMins = Number(raw.mockDurationMinutes);
+    if (Number.isFinite(parsedMockMins) && parsedMockMins >= 1 && parsedMockMins <= 180) {
+      meta.mockDurationMinutes = Math.floor(parsedMockMins);
+    }
+    return meta;
   }
 
   function normalizeExamSets(rawExamSets, subjectCode) {
@@ -690,6 +701,8 @@
           };
           if (meta.chapterCount > 0) out.chapterCount = meta.chapterCount;
           if (meta.hasStudyMaterials) out.hasStudyMaterials = true;
+          if (meta.mockQuestionCount > 0) out.mockQuestionCount = meta.mockQuestionCount;
+          if (meta.mockDurationMinutes > 0) out.mockDurationMinutes = meta.mockDurationMinutes;
           return out;
         })
       : null;

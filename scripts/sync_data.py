@@ -1603,8 +1603,32 @@ def main() -> int:
         all_report_lines.append("")
 
     index_path = ROOT_DIR / cfg.get("subjectsIndexFile", "data/subjects.json")
+    existing_mock_cfg: Dict[str, Dict[str, int]] = {}
+    if index_path.exists():
+        try:
+            old_index = json.loads(index_path.read_text(encoding="utf-8"))
+            for old_s in old_index.get("subjects", []):
+                if not isinstance(old_s, dict) or not old_s.get("code"):
+                    continue
+                kept: Dict[str, int] = {}
+                for field in ("mockQuestionCount", "mockDurationMinutes"):
+                    val = old_s.get(field)
+                    if isinstance(val, int) and val > 0:
+                        kept[field] = val
+                if kept:
+                    existing_mock_cfg[str(old_s["code"]).strip()] = kept
+        except Exception:
+            pass
+
+    for meta in subjects_out:
+        code_key = str(meta.get("code", "")).strip()
+        prev = existing_mock_cfg.get(code_key, {})
+        for field in ("mockQuestionCount", "mockDurationMinutes"):
+            if field in prev and field not in meta:
+                meta[field] = prev[field]
+
     index_path.write_text(
-        json.dumps({"subjects": subjects_out}, ensure_ascii=False, indent=2),
+        json.dumps({"subjects": subjects_out}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
 

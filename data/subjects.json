@@ -7,7 +7,9 @@
       "dataFile": "data/tthcm.json",
       "questionCount": 583,
       "chapterCount": 6,
-      "hasStudyMaterials": true
+      "hasStudyMaterials": true,
+      "mockQuestionCount": 40,
+      "mockDurationMinutes": 50
     },
     {
       "code": "SP1039",
@@ -16,7 +18,9 @@
       "dataFile": "data/lsd.json",
       "questionCount": 400,
       "chapterCount": 3,
-      "hasStudyMaterials": true
+      "hasStudyMaterials": true,
+      "mockQuestionCount": 40,
+      "mockDurationMinutes": 50
     }
   ]
 }

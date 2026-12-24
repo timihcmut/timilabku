@@ -203,11 +203,27 @@ def run_static_checks(report: CheckReport) -> Dict[str, Any]:
             report.check(len(mats) == 6, f"{code} co du 6 chuong ly thuyet", f"{len(mats)} chuong")
 
             esets = bank.get("examSets", [])
+            meta["tthcm_exam_set_count"] = len(esets)
             es_map = {e.get("id"): e for e in esets if isinstance(e, dict)}
             report.check(
                 {"TTHCM-HK232", "TTHCM-HK241"}.issubset(set(es_map.keys())),
                 f"{code} co du 2 examSets (HK232 & HK241)",
-                f"ids={sorted(es_map.keys())}",
+                f"ids={sorted(es_map.keys())[:4]}... (total={len(esets)})",
+            )
+            de_sets = [e for e in esets if isinstance(e, dict) and str(e.get("id", "")).startswith(f"{code}-DE-")]
+            seen_de_qids = set()
+            de_valid = len(de_sets) == 10 and all(len(e.get("questions", [])) == 40 for e in de_sets)
+            if de_valid:
+                for e in de_sets:
+                    for q in e.get("questions", []):
+                        qid = q.get("id")
+                        if qid in seen_de_qids:
+                            de_valid = False
+                        seen_de_qids.add(qid)
+            report.check(
+                de_valid and len(seen_de_qids) == 400,
+                f"{code} co du 10 de luyen co dinh 40 cau khong trung",
+                f"{len(de_sets)} de, {len(seen_de_qids)} cau doc nhat",
             )
             for eid, expected_n in (("TTHCM-HK232", 32), ("TTHCM-HK241", 40)):
                 es = es_map.get(eid)
@@ -241,6 +257,23 @@ def run_static_checks(report: CheckReport) -> Dict[str, Any]:
         elif rel_file.replace("\\", "/").endswith("data/lsd.json"):
             meta["lsd_code"] = code
             meta["lsd_count"] = len(qs)
+            esets = bank.get("examSets", [])
+            meta["lsd_exam_set_count"] = len(esets)
+            de_sets = [e for e in esets if isinstance(e, dict) and str(e.get("id", "")).startswith(f"{code}-DE-")]
+            seen_de_qids = set()
+            de_valid = len(de_sets) == 10 and all(len(e.get("questions", [])) == 40 for e in de_sets)
+            if de_valid:
+                for e in de_sets:
+                    for q in e.get("questions", []):
+                        qid = q.get("id")
+                        if qid in seen_de_qids:
+                            de_valid = False
+                        seen_de_qids.add(qid)
+            report.check(
+                de_valid and len(seen_de_qids) == 400,
+                f"{code} co du 10 de luyen co dinh 40 cau khong trung",
+                f"{len(de_sets)} de, {len(seen_de_qids)} cau doc nhat",
+            )
             mats = bank.get("studyMaterials", [])
             report.check(len(mats) == 3, f"{code} co du 3 chuong ly thuyet", f"{len(mats)} chuong")
             total_fc = sum(len(m.get("flashcards", [])) for m in mats if isinstance(m, dict) and isinstance(m.get("flashcards"), list))
@@ -758,8 +791,10 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
     admin_cfg = meta.get("admin_cfg", {})
     tthcm_code = meta.get("tthcm_code", "SP1037")
     tthcm_count = int(meta.get("tthcm_count", 583))
+    tthcm_set_count = int(meta.get("tthcm_exam_set_count", 12))
     lsd_code = meta.get("lsd_code", "SP1039")
     lsd_count = int(meta.get("lsd_count", 400))
+    lsd_set_count = int(meta.get("lsd_exam_set_count", 10))
     expected_subj_count = int(meta.get("subject_count", 2))
     browser_path = find_browser()
     if not browser_path:
@@ -847,6 +882,22 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 f"E2E {lsd_code} (Lich su Dang): 4 che do, 3 chuong ly thuyet, flashcard curated & PDF HTTP 200",
                 str(lsd_info),
             )
+            # Verify SP1039 Luyen de has 10 fixed 40-question sets and opening Set 01 renders 40 questions
+            cdp.eval_js(f"QuizApp.App.navigate('exam', {json.dumps(lsd_code)}, {{ mode: 'sets' }})")
+            lsd_sets_ok = cdp.wait_for(f"document.querySelectorAll('#view-exam .exam-set-card').length === {lsd_set_count}", timeout=10)
+            lsd_sets_inputs = cdp.eval_js("document.querySelectorAll('#view-exam input, #view-exam select, #view-exam .preset-btn').length")
+            cdp.eval_js("""(() => {
+                const cards = Array.from(document.querySelectorAll('#view-exam .exam-set-card'));
+                const de1 = cards.find(c => c.textContent.includes('Đề luyện cố định số 01'));
+                if (de1) de1.querySelector('button').click();
+            })()""")
+            lsd_de1_ok = cdp.wait_for("new Set(Array.from(document.querySelectorAll('#view-exam .nav-q-btn')).map(b => b.textContent.trim())).size === 40", timeout=10)
+            cdp.eval_js(f"QuizApp.Storage.clearActiveExamSession({json.dumps(lsd_code)})")
+            report.check(
+                lsd_sets_ok and lsd_sets_inputs == 0 and lsd_de1_ok,
+                f"E2E {lsd_code} Luyen de: {lsd_set_count} bo de co dinh (0 tuy chinh), mo De 01 du 40 cau",
+                f"setsOk={lsd_sets_ok}, inputs={lsd_sets_inputs}, de1Ok={lsd_de1_ok}",
+            )
             cdp.eval_js("QuizApp.App.navigate('home')")
             cdp.wait_for(f"document.querySelectorAll('#view-home .subject-card.is-clickable').length === {expected_subj_count}", timeout=10)
 
@@ -876,7 +927,7 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 const setsCard = cards.find(c => c.textContent.includes('Luyện đề'));
                 if (setsCard) setsCard.click();
             })()""")
-            exam_ok = cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=10)
+            exam_ok = cdp.wait_for(f"document.querySelectorAll('#view-exam .exam-set-card').length === {tthcm_set_count}", timeout=10)
             exam_info = cdp.eval_js(f"""(async () => {{
                 const cards = Array.from(document.querySelectorAll('#view-exam .exam-set-card'));
                 const titles = cards.map(c => (c.querySelector('.exam-set-title') || {{}}).textContent || '');
@@ -902,11 +953,13 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 and exam_info["hash"] == f"#exam/{tthcm_code}?mode=sets"
                 and any("HK232" in t for t in exam_info["titles"])
                 and any("HK241" in t for t in exam_info["titles"])
+                and any("Đề luyện cố định số 01" in t for t in exam_info["titles"])
+                and any("Đề luyện cố định số 10" in t for t in exam_info["titles"])
                 and exam_info["bodyHasCount"]
                 and exam_info["customInputs"] == 0
                 and pdfs_ok,
-                f"E2E #exam/{tthcm_code}?mode=sets (Luyen de): {tthcm_count} cau, HK232/HK241, 0 tuy chinh & PDF 200",
-                f"titles={exam_info['titles']}, customInputs={exam_info['customInputs']}, pdfs={[p['status'] for p in exam_info['pdfStatuses']]}",
+                f"E2E #exam/{tthcm_code}?mode=sets (Luyen de): {tthcm_set_count} bo de (HK232/HK241 + 10 de), 0 tuy chinh & PDF 200",
+                f"count={exam_info['count']}, customInputs={exam_info['customInputs']}, pdfs={[p['status'] for p in exam_info['pdfStatuses']]}",
                 str(exam_info),
             )
 
@@ -924,13 +977,13 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 return true;
             }})()""")
             cdp.call("Page.navigate", {"url": f"{base_url}/#exam/{tthcm_code}?mode=sets"})
-            merged_ok = cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=10)
+            merged_ok = cdp.wait_for(f"document.querySelectorAll('#view-exam .exam-set-card').length === {tthcm_set_count}", timeout=10)
             merged_titles = cdp.eval_js("Array.from(document.querySelectorAll('#view-exam .exam-set-card .exam-set-title')).map(el => el.textContent)")
             cdp.eval_js("localStorage.removeItem('quiz_app_admin_overrides_v1'); QuizApp.DataLoader.invalidateCache();")
             report.check(
-                bool(stale_ok) and merged_ok and len(merged_titles) == 2,
-                "E2E Hoi quy override thieu examSets: van tu gop HK232 & HK241",
-                str(merged_titles),
+                bool(stale_ok) and merged_ok and len(merged_titles) == tthcm_set_count,
+                f"E2E Hoi quy override thieu examSets: van tu gop du {tthcm_set_count} bo de",
+                f"count={len(merged_titles)}",
             )
 
             # Test 3B: Stale pre-push localStorage override (TTHCM 828, no baseSignature) auto-clears on #home reload
@@ -978,7 +1031,7 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
 
             # Test 4: HK232 real exam in Luyện đề -> select A on Q1 -> submit -> confirm -> retry wrong -> cancel retry -> history detail
             cdp.eval_js(f"QuizApp.App.navigate('exam', {json.dumps(tthcm_code)}, {{ mode: 'sets' }})")
-            cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=10)
+            cdp.wait_for(f"document.querySelectorAll('#view-exam .exam-set-card').length === {tthcm_set_count}", timeout=10)
             cdp.eval_js("""(() => {
                 const cards = Array.from(document.querySelectorAll('#view-exam .exam-set-card'));
                 const hk = cards.find(c => c.textContent.includes('HK232'));
@@ -1570,7 +1623,7 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                     ("#home", f"document.querySelectorAll('#view-home .subject-card').length === {expected_subj_count}"),
                     (f"#subject/{tthcm_code}", "document.querySelectorAll('#view-subject .mode-card').length === 4"),
                     (f"#theory/{tthcm_code}", "document.querySelectorAll('#view-theory .theory-accordion-card').length === 6"),
-                    (f"#exam/{tthcm_code}?mode=sets", "document.querySelectorAll('#view-exam .exam-set-card').length === 2"),
+                    (f"#exam/{tthcm_code}?mode=sets", f"document.querySelectorAll('#view-exam .exam-set-card').length === {tthcm_set_count}"),
                 ):
                     cdp.eval_js(f"window.location.hash = {json.dumps(route_hash)}")
                     cdp.wait_for(ready_expr, timeout=8)
@@ -1638,7 +1691,7 @@ def run_remote_url_check(report: CheckReport, target_url: str) -> None:
                     setsCard.click();
                     return true;
                 })()"""))
-            ok = hub_ok and clicked_sets and cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length === 2", timeout=15)
+            ok = hub_ok and clicked_sets and cdp.wait_for("document.querySelectorAll('#view-exam .exam-set-card').length >= 12", timeout=15)
             info = cdp.eval_js("""(async () => {
                 const cards = Array.from(document.querySelectorAll('#view-exam .exam-set-card'));
                 const titles = cards.map(c => (c.querySelector('.exam-set-title') || {}).textContent || '');
@@ -1652,7 +1705,7 @@ def run_remote_url_check(report: CheckReport, target_url: str) -> None:
                 const m = headerText.match(/Ngân hàng hiện có\\s+(\\d+)\\s+câu hỏi/);
                 return { count: cards.length, titles, questionCount: m ? Number(m[1]) : -1, statuses };
             })()""")
-            report.check(ok and info["count"] == 2, "Live site hien du 2 de HK232 & HK241", str(info))
+            report.check(ok and info["count"] >= 12, "Live site hien du bo de co dinh & HK232/HK241", str(info))
             js_exc, con_err, http_err = collect_browser_issues(cdp, allow_api_status_404=True)
             report.check(len(js_exc) == 0, "Live site khong co loi JS", "0 loi", str(js_exc[:3]))
             report.check(len(con_err) == 0, "Live site khong co console.error", "0 loi", str(con_err[:3]))

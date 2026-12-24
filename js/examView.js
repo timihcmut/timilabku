@@ -3,8 +3,23 @@
 
   var QuizApp = (root.QuizApp = root.QuizApp || {});
 
-  var MOCK_QUESTION_COUNT = 40;
-  var MOCK_DURATION_MINUTES = 30;
+  // === CHỈNH CẤU HÌNH THI THỬ CỐ ĐỊNH CHUNG CHO MỌI MÔN TẠI ĐÂY ===
+  var MOCK_QUESTION_COUNT = 40;     // Số câu hỏi cố định mỗi lần Thi thử
+  var MOCK_DURATION_MINUTES = 30;   // Thời gian làm bài cố định (phút)
+  // (Hoặc thêm "mockQuestionCount" & "mockDurationMinutes" riêng từng môn trong data/subjects.json)
+
+  function getMockConfig(subjectMeta) {
+    var rawCount = subjectMeta && Number(subjectMeta.mockQuestionCount);
+    var rawMinutes = subjectMeta && Number(subjectMeta.mockDurationMinutes);
+    return {
+      questionCount: Number.isFinite(rawCount) && rawCount >= 1
+        ? Math.floor(rawCount)
+        : MOCK_QUESTION_COUNT,
+      durationMinutes: Number.isFinite(rawMinutes) && rawMinutes >= 1 && rawMinutes <= 180
+        ? Math.floor(rawMinutes)
+        : MOCK_DURATION_MINUTES
+    };
+  }
   var DEFAULT_MINUTES = 30;
   var MIN_CUSTOM_MINUTES = 1;
   var MAX_CUSTOM_MINUTES = 180;
@@ -767,8 +782,10 @@
     );
     headerLeft.appendChild(titleRow);
 
+    var mockCfg = getMockConfig(subjectMeta);
+    var effectiveMockPreview = Math.min(mockCfg.questionCount, totalAvailable);
     var subtitleText = isMock
-      ? 'Ngân hàng hiện có ' + totalAvailable + ' câu hỏi. Chế độ Thi thử sử dụng cấu trúc cố định (' + Math.min(MOCK_QUESTION_COUNT, totalAvailable) + ' câu / ' + MOCK_DURATION_MINUTES + ' phút), xáo trộn câu hỏi và đáp án A/B/C/D.'
+      ? 'Ngân hàng hiện có ' + totalAvailable + ' câu hỏi. Chế độ Thi thử sử dụng cấu trúc cố định (' + effectiveMockPreview + ' câu / ' + mockCfg.durationMinutes + ' phút), xáo trộn câu hỏi và đáp án A/B/C/D.'
       : 'Ngân hàng hiện có ' + totalAvailable + ' câu hỏi. Chế độ Luyện đề chỉ gồm các bộ đề cố định, giữ nguyên thứ tự câu hỏi và đáp án A/B/C/D.';
     headerLeft.appendChild(el('p', 'text-secondary text-sm', subtitleText));
     headerBar.appendChild(headerLeft);
@@ -831,7 +848,7 @@
         }
       });
 
-      var mockTabBtn = el('button', 'tab-btn' + (isMock ? ' is-active' : ''), 'Thi thử (40 câu · 30 phút)');
+      var mockTabBtn = el('button', 'tab-btn' + (isMock ? ' is-active' : ''), 'Thi thử (' + effectiveMockPreview + ' câu · ' + mockCfg.durationMinutes + ' phút)');
       mockTabBtn.type = 'button';
       mockTabBtn.setAttribute('aria-pressed', String(isMock));
       mockTabBtn.addEventListener('click', function () {
@@ -964,14 +981,14 @@
       return;
     }
 
-    // Thi thử (mock): fixed count (<= 40), fixed 30 minutes, shuffled questions & options
-    var effectiveMockCount = Math.min(MOCK_QUESTION_COUNT, totalAvailable);
+    // Thi thử (mock): fixed count (<= mockCfg.questionCount), fixed duration, shuffled questions & options
+    var effectiveMockCount = Math.min(mockCfg.questionCount, totalAvailable);
     var grid = el('div', 'exam-setup-grid');
 
     var mockCard = el('section', 'card stack-lg');
     var mockHeader = el('div', 'card-header');
     mockHeader.appendChild(el('h2', 'card-title', 'Thông tin bài Thi thử cố định'));
-    mockHeader.appendChild(el('span', 'badge badge-warning', effectiveMockCount + ' câu · ' + MOCK_DURATION_MINUTES + ' phút'));
+    mockHeader.appendChild(el('span', 'badge badge-warning', effectiveMockCount + ' câu · ' + mockCfg.durationMinutes + ' phút'));
     mockCard.appendChild(mockHeader);
 
     if (isEmptyBank) {
@@ -988,8 +1005,8 @@
     } else {
       var rulesList = el('div', 'stack-sm');
       var ruleItems = [
-        { label: 'Số lượng câu hỏi cố định', value: effectiveMockCount + ' câu (tối đa 40 câu từ toàn bộ ngân hàng)' },
-        { label: 'Thời gian làm bài cố định', value: MOCK_DURATION_MINUTES + ' phút (tính giờ đếm ngược)' },
+        { label: 'Số lượng câu hỏi cố định', value: effectiveMockCount + ' câu (tối đa ' + mockCfg.questionCount + ' câu từ toàn bộ ngân hàng)' },
+        { label: 'Thời gian làm bài cố định', value: mockCfg.durationMinutes + ' phút (tính giờ đếm ngược)' },
         { label: 'Chế độ xáo trộn', value: 'Xáo trộn ngẫu nhiên thứ tự câu hỏi và đáp án A/B/C/D' }
       ];
       ruleItems.forEach(function (rule) {
@@ -1018,7 +1035,7 @@
       startExamSession(
         state,
         picked,
-        MOCK_DURATION_MINUTES,
+        mockCfg.durationMinutes,
         'Thi thử (' + effectiveMockCount + ' câu)',
         {
           preserveQuestionOrder: false,
@@ -2076,6 +2093,7 @@
 
   QuizApp.ExamView = {
     render: render,
-    cleanup: cleanup
+    cleanup: cleanup,
+    getMockConfig: getMockConfig
   };
 })(typeof window !== 'undefined' ? window : globalThis);

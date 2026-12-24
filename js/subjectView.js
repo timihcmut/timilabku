@@ -501,15 +501,18 @@
       })
     );
 
-    var mockEffectiveCount = Math.min(40, metrics.totalQuestions);
+    var mockCfg = QuizApp.ExamView && typeof QuizApp.ExamView.getMockConfig === 'function'
+      ? QuizApp.ExamView.getMockConfig(subjectMeta)
+      : { questionCount: 40, durationMinutes: 30 };
+    var mockEffectiveCount = Math.min(mockCfg.questionCount, metrics.totalQuestions);
     modesGrid.appendChild(
       createModeCard({
         variant: 'is-mock',
         icon: 'clock',
         title: 'Thi thử',
-        badgeText: mockEffectiveCount + ' câu · 30 phút',
+        badgeText: mockEffectiveCount + ' câu · ' + mockCfg.durationMinutes + ' phút',
         badgeClass: 'badge-warning',
-        desc: 'Thi thử bấm giờ với cấu trúc cố định (' + mockEffectiveCount + ' câu / 30 phút), xáo trộn ngẫu nhiên câu hỏi và đáp án.',
+        desc: 'Thi thử bấm giờ với cấu trúc cố định (' + mockEffectiveCount + ' câu / ' + mockCfg.durationMinutes + ' phút), xáo trộn ngẫu nhiên câu hỏi và đáp án.',
         ctaText: 'Vào thi thử →',
         onClick: function () {
           navigateTo('exam', subjectMeta.code, { mode: 'mock' });
