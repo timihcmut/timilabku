@@ -144,6 +144,7 @@ def run_static_checks(report: CheckReport) -> Dict[str, Any]:
         subjects_data = load_json(subjects_path)
         subjects = subjects_data.get("subjects", [])
         report.check(isinstance(subjects, list) and len(subjects) > 0, "data/subjects.json hop le", f"{len(subjects)} mon")
+        meta["subject_count"] = len(subjects)
     except Exception as exc:
         report.fail("Doc data/subjects.json", str(exc))
         return meta
@@ -237,6 +238,27 @@ def run_static_checks(report: CheckReport) -> Dict[str, Any]:
                         decoded,
                         f"Khong thay: {decoded}",
                     )
+        elif rel_file.replace("\\", "/").endswith("data/lsd.json"):
+            meta["lsd_code"] = code
+            meta["lsd_count"] = len(qs)
+            mats = bank.get("studyMaterials", [])
+            report.check(len(mats) == 3, f"{code} co du 3 chuong ly thuyet", f"{len(mats)} chuong")
+            total_fc = sum(len(m.get("flashcards", [])) for m in mats if isinstance(m, dict) and isinstance(m.get("flashcards"), list))
+            report.check(total_fc >= 18, f"{code} co flashcard curated cho tung chuong", f"{total_fc} the")
+            seen_refs = set()
+            for m in mats:
+                for rf in (m.get("referenceFiles") or []):
+                    rp = str(rf.get("path", "")).strip()
+                    if rp and rp not in seen_refs:
+                        seen_refs.add(rp)
+                        decoded = urllib.parse.unquote(rp.lstrip("./"))
+                        pdf_path = (ROOT_DIR / decoded).resolve()
+                        report.check(
+                            pdf_path.exists(),
+                            f"Tai lieu tham khao cua {code} ton tai",
+                            decoded,
+                            f"Khong thay: {decoded}",
+                        )
 
     # 1.3 index.html local refs & cache busting
     html = INDEX_HTML.read_text(encoding="utf-8")
@@ -736,6 +758,9 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
     admin_cfg = meta.get("admin_cfg", {})
     tthcm_code = meta.get("tthcm_code", "SP1037")
     tthcm_count = int(meta.get("tthcm_count", 583))
+    lsd_code = meta.get("lsd_code", "SP1039")
+    lsd_count = int(meta.get("lsd_count", 400))
+    expected_subj_count = int(meta.get("subject_count", 2))
     browser_path = find_browser()
     if not browser_path:
         report.fail("Tim trinh duyet Edge/Chrome", "Khong tim thay msedge.exe/chrome.exe")
@@ -752,7 +777,7 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
 
             # Test 1: #home (zero inline action buttons on .subject-card) -> click card -> #subject/<tthcm_code> (4 modes)
             cdp.call("Page.navigate", {"url": f"{base_url}/#home"})
-            home_ok = cdp.wait_for("document.querySelectorAll('#view-home .subject-card.is-clickable').length >= 3", timeout=10)
+            home_ok = cdp.wait_for(f"document.querySelectorAll('#view-home .subject-card.is-clickable').length === {expected_subj_count}", timeout=10)
             home_info = cdp.eval_js(f"""(() => {{
                 const cards = Array.from(document.querySelectorAll('#view-home .subject-card'));
                 const inlineBtns = document.querySelectorAll('#view-home .subject-card button').length;
@@ -765,21 +790,65 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                     hasHero: Boolean(document.querySelector('#view-home .home-hero')),
                     progressBars: document.querySelectorAll('#view-home .progress-track').length,
                     hasCode: txt.includes({json.dumps(tthcm_code)}),
-                    hasCount: txt.includes('{tthcm_count}')
+                    hasCount: txt.includes('{tthcm_count}'),
+                    hasLsdCode: txt.includes({json.dumps(lsd_code)}),
+                    hasLsdCount: txt.includes('{lsd_count}'),
+                    hasRemovedOld: txt.includes('MLN111') || txt.includes('IT101')
                 }};
             }})()""")
             report.check(
                 home_ok
-                and home_info["cards"] == 3
+                and home_info["cards"] == expected_subj_count
                 and home_info["inlineBtns"] == 0
                 and home_info["actionDivs"] == 0
                 and home_info["hasHero"]
-                and home_info["progressBars"] >= 3
+                and home_info["progressBars"] >= expected_subj_count
                 and home_info["hasCode"]
-                and home_info["hasCount"],
-                f"E2E #home: 3 the mon clickable (0 nut inline), {tthcm_code} ({tthcm_count} cau) & thanh tien do",
+                and home_info["hasCount"]
+                and home_info["hasLsdCode"]
+                and home_info["hasLsdCount"]
+                and not home_info["hasRemovedOld"],
+                f"E2E #home: {expected_subj_count} the mon clickable (0 nut inline), {tthcm_code}/{lsd_code}, da xoa MLN111 & IT101",
                 str(home_info),
             )
+
+            # Test 1B: Verify SP1039 (#subject & #theory with 3 chapters, curated flashcards & PDF links HTTP 200)
+            cdp.eval_js(f"""(() => {{
+                const cards = Array.from(document.querySelectorAll('#view-home .subject-card'));
+                const target = cards.find(c => c.textContent.includes({json.dumps(lsd_code)}));
+                if (target) target.click();
+            }})()""")
+            lsd_hub_ok = cdp.wait_for("document.querySelectorAll('#view-subject .mode-card').length === 4", timeout=10)
+            cdp.eval_js(f"QuizApp.App.navigate('theory', {json.dumps(lsd_code)})")
+            lsd_theory_ok = cdp.wait_for("document.querySelectorAll('#view-theory .theory-accordion-card').length === 3", timeout=10)
+            cdp.eval_js("""(() => {
+                const hb = document.querySelector('#view-theory .theory-handbook-link');
+                if (hb) hb.click();
+            })()""")
+            cdp.wait_for("document.querySelectorAll('a[href*=\"/LSD/\"]').length >= 2", timeout=5)
+            lsd_info = cdp.eval_js("""(async () => {
+                const links = Array.from(document.querySelectorAll('a[href*="/LSD/"]')).map(a => a.href);
+                const uniqueLinks = Array.from(new Set(links));
+                const statuses = [];
+                for (const href of uniqueLinks) {
+                    const r = await fetch(href, { method: 'HEAD' });
+                    statuses.push(r.status);
+                }
+                const closeBtn = document.querySelector('.theory-modal-close, .modal-backdrop:not(.hidden) button[aria-label*="Đóng"]');
+                if (closeBtn) closeBtn.click();
+                return {
+                    chapters: document.querySelectorAll('#view-theory .theory-accordion-card').length,
+                    pdfStatuses: statuses,
+                    hasFlashcardText: document.getElementById('view-theory').textContent.includes('mở đường')
+                };
+            })()""")
+            report.check(
+                lsd_hub_ok and lsd_theory_ok and lsd_info["chapters"] == 3 and len(lsd_info["pdfStatuses"]) >= 2 and all(s == 200 for s in lsd_info["pdfStatuses"]) and lsd_info["hasFlashcardText"],
+                f"E2E {lsd_code} (Lich su Dang): 4 che do, 3 chuong ly thuyet, flashcard curated & PDF HTTP 200",
+                str(lsd_info),
+            )
+            cdp.eval_js("QuizApp.App.navigate('home')")
+            cdp.wait_for(f"document.querySelectorAll('#view-home .subject-card.is-clickable').length === {expected_subj_count}", timeout=10)
 
             # Click SP1037 card -> navigate to #subject/<tthcm_code> with 4 modes
             cdp.eval_js(f"""(() => {{
@@ -1306,9 +1375,9 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
 
             # Switch back to static server for remaining tests
             cdp.call("Page.navigate", {"url": f"{base_url}/#home"})
-            cdp.wait_for("document.querySelectorAll('#view-home .subject-card').length === 3", timeout=10)
+            cdp.wait_for(f"document.querySelectorAll('#view-home .subject-card').length === {expected_subj_count}", timeout=10)
 
-            # Test 7: Admin View (#admin) -> rename code IT101->IT102 & 5s undo delete question
+            # Test 7: Admin View (#admin) -> rename code SP1039->SP1039_T & 5s undo delete question
             session_obj = {
                 "username": admin_cfg.get("username", "admin"),
                 "configUpdatedAt": admin_cfg.get("updatedAt"),
@@ -1316,26 +1385,26 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
                 "localToken": None,
             }
             cdp.eval_js(f"sessionStorage.setItem('quiz_app_admin_session_v1', {json.dumps(json.dumps(session_obj))}); QuizApp.App.navigate('admin');")
-            admin_ready = cdp.wait_for("document.querySelectorAll('#view-admin .admin-row-card').length >= 3", timeout=10)
+            admin_ready = cdp.wait_for(f"document.querySelectorAll('#view-admin .admin-row-card').length >= {expected_subj_count}", timeout=10)
 
-            clicked_edit = cdp.eval_js("""(() => {
+            clicked_edit = cdp.eval_js(f"""(() => {{
                 const rows = Array.from(document.querySelectorAll('#view-admin .admin-row-card'));
-                const row = rows.find(r => r.textContent.includes('IT101'));
+                const row = rows.find(r => r.textContent.includes({json.dumps(lsd_code)}));
                 if (!row) return false;
                 const btn = Array.from(row.querySelectorAll('button')).find(b => b.textContent.trim() === 'Sửa');
-                if (btn) { btn.click(); return true; }
+                if (btn) {{ btn.click(); return true; }}
                 return false;
-            })()""")
+            }})()""")
             code_editable = cdp.wait_for("(() => { const inp = document.querySelector('#view-admin input[placeholder*=\"PLDC\"]'); return inp && !inp.disabled; })()", timeout=6)
             if code_editable:
-                cdp.eval_js("""(() => {
+                cdp.eval_js(f"""(() => {{
                     const inp = document.querySelector('#view-admin input[placeholder*=\"PLDC\"]');
-                    inp.value = 'IT102';
-                    inp.dispatchEvent(new Event('input', { bubbles: true }));
+                    inp.value = {json.dumps(lsd_code + '_T')};
+                    inp.dispatchEvent(new Event('input', {{ bubbles: true }}));
                     document.querySelector('#view-admin form').requestSubmit();
-                })()""")
-            renamed_ok = cdp.wait_for("Array.from(document.querySelectorAll('#view-admin .admin-row-card .badge-code')).some(b => b.textContent.trim() === 'IT102')", timeout=8)
-            report.check(admin_ready and clicked_edit and code_editable and renamed_ok, "E2E Admin: sua va doi ma mon IT101 -> IT102")
+                }})()""")
+            renamed_ok = cdp.wait_for(f"Array.from(document.querySelectorAll('#view-admin .admin-row-card .badge-code')).some(b => b.textContent.trim() === {json.dumps(lsd_code + '_T')})", timeout=8)
+            report.check(admin_ready and clicked_edit and code_editable and renamed_ok, f"E2E Admin: sua va doi ma mon {lsd_code} -> {lsd_code}_T")
 
             cdp.eval_js("""(() => {
                 const tab = Array.from(document.querySelectorAll('#view-admin .tab-btn')).find(b => b.textContent.includes('Câu hỏi trắc nghiệm'));
@@ -1407,7 +1476,7 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
 
             # Test 8: Theme toggle + R1 Background Customizer (all 5 groups + F5 reload persistence)
             cdp.call("Page.navigate", {"url": f"{base_url}/#home"})
-            cdp.wait_for("document.querySelectorAll('#view-home .subject-card').length === 3", timeout=8)
+            cdp.wait_for(f"document.querySelectorAll('#view-home .subject-card').length === {expected_subj_count}", timeout=8)
             t0 = cdp.eval_js("document.documentElement.getAttribute('data-theme')")
             cdp.eval_js("document.getElementById('btn-theme-toggle').click()")
             t1 = cdp.eval_js("document.documentElement.getAttribute('data-theme')")
@@ -1498,7 +1567,7 @@ def run_local_e2e(report: CheckReport, meta: Dict[str, Any]) -> None:
             for vp_name, w, h, mobile_flag in (("desktop", 1440, 900, False), ("mobile", 390, 844, True)):
                 cdp.call("Emulation.setDeviceMetricsOverride", {"width": w, "height": h, "deviceScaleFactor": 1, "mobile": mobile_flag})
                 for route_hash, ready_expr in (
-                    ("#home", "document.querySelectorAll('#view-home .subject-card').length === 3"),
+                    ("#home", f"document.querySelectorAll('#view-home .subject-card').length === {expected_subj_count}"),
                     (f"#subject/{tthcm_code}", "document.querySelectorAll('#view-subject .mode-card').length === 4"),
                     (f"#theory/{tthcm_code}", "document.querySelectorAll('#view-theory .theory-accordion-card').length === 6"),
                     (f"#exam/{tthcm_code}?mode=sets", "document.querySelectorAll('#view-exam .exam-set-card').length === 2"),

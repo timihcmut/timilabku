@@ -271,16 +271,123 @@
       ]
     },
     {
-      "code": "MLN111",
-      "name": "Triết học Mác - Lênin",
-      "description": "Hệ thống câu hỏi trắc nghiệm về vấn đề cơ bản của triết học, chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử.",
-      "dataFile": "data/triet_hoc.json"
-    },
-    {
-      "code": "IT101",
-      "name": "Tin học & Kỹ năng số",
-      "description": "Kiến thức nền tảng về phần cứng, hệ điều hành, mạng máy tính, HTML/CSS/JavaScript cơ bản và biểu thức lập trình.",
-      "dataFile": "data/tin_hoc.json"
+      "code": "SP1039",
+      "name": "Lịch sử Đảng Cộng sản Việt Nam",
+      "description": "Ôn tập trọng tâm 3 chương, tài liệu bài giảng, giáo trình và ngân hàng 400 câu hỏi trắc nghiệm môn Lịch sử Đảng Cộng sản Việt Nam.",
+      "dataFile": "data/lsd.json",
+      "sourceDir": "LSD",
+      "studyFileHints": [
+        "Ôn tập LSĐ.pdf",
+        "Giáo trình LSĐ.pdf"
+      ],
+      "chapters": [
+        {
+          "number": 1,
+          "topic": "Chương 1: Đảng Cộng sản Việt Nam ra đời và lãnh đạo đấu tranh giành chính quyền (1930 – 1945)",
+          "shortTitle": "Chương 1: Đảng ra đời & Cách mạng Tháng Tám (1930 – 1945)",
+          "summary": "Bối cảnh xã hội thuộc địa nửa phong kiến, quá trình Nguyễn Ái Quốc chuẩn bị thành lập Đảng, đối chiếu Cương lĩnh 2/1930 với Luận cương 10/1930 và thắng lợi Cách mạng Tháng Tám 1945.",
+          "keywords": {
+            "1858": 4,
+            "khai thác thuộc địa": 4,
+            "cần vương": 4,
+            "yên thế": 4,
+            "phan bội châu": 4,
+            "phan châu trinh": 4,
+            "yên bái": 4,
+            "nguyễn ái quốc": 4,
+            "quảng châu": 4,
+            "ba son": 4,
+            "thanh niên": 3,
+            "đường cách mệnh": 4,
+            "vô sản hóa": 4,
+            "cương lĩnh chính trị đầu tiên": 5,
+            "luận cương chính trị": 5,
+            "trần phú": 4,
+            "nghệ - tĩnh": 4,
+            "xô viết": 4,
+            "ma cao": 4,
+            "mặt trận dân chủ": 4,
+            "hntw 6": 4,
+            "hntw 8": 5,
+            "pác bó": 5,
+            "việt minh": 5,
+            "đề cương văn hóa": 4,
+            "tân trào": 5,
+            "cách mạng tháng tám": 5,
+            "tuyên ngôn độc lập": 4
+          }
+        },
+        {
+          "number": 2,
+          "topic": "Chương 2: Đảng lãnh đạo hai cuộc kháng chiến chống ngoại xâm, hoàn thành giải phóng dân tộc, thống nhất đất nước (1945 – 1975)",
+          "shortTitle": "Chương 2: Hai cuộc kháng chiến chống Pháp & chống Mỹ (1945 – 1975)",
+          "summary": "Bảo vệ chính quyền cách mạng non trẻ 1945–1946, đường lối kháng chiến chống Pháp và Đại hội II (1946–1954), kháng chiến chống Mỹ, Đại hội III và đại thắng Xuân 1975.",
+          "keywords": {
+            "ngàn cân treo sợi tóc": 5,
+            "bình dân học vụ": 4,
+            "kháng chiến kiến quốc": 5,
+            "hiệp định sơ bộ": 5,
+            "tạm ước": 5,
+            "vạn phúc": 4,
+            "toàn quốc kháng chiến": 5,
+            "việt bắc": 4,
+            "biên giới": 4,
+            "đại hội ii": 5,
+            "đảng lao động": 4,
+            "điện biên phủ": 5,
+            "giơnevơ": 5,
+            "cải cách ruộng đất": 4,
+            "hntw 15": 5,
+            "đồng khởi": 5,
+            "đại hội iii": 5,
+            "chiến tranh đặc biệt": 5,
+            "ấp bắc": 5,
+            "chiến tranh cục bộ": 5,
+            "mậu thân": 5,
+            "việt nam hóa": 5,
+            "hiệp định pari": 5,
+            "phước long": 5,
+            "buôn ma thuột": 5,
+            "chiến dịch hồ chí minh": 5
+          }
+        },
+        {
+          "number": 3,
+          "topic": "Chương 3: Đảng lãnh đạo cả nước quá độ lên chủ nghĩa xã hội và tiến hành công cuộc đổi mới (1975 – nay)",
+          "shortTitle": "Chương 3: Quá độ lên CNXH & Công cuộc Đổi mới (1975 – nay)",
+          "summary": "Thống nhất đất nước về mặt nhà nước, ba bước đột phá tư duy đổi mới kinh tế (1979–1986), dấu ấn 8 kỳ Đại hội thời kỳ Đổi mới (VI–XIII) và so sánh Cương lĩnh 1991 với 2011.",
+          "keywords": {
+            "tổng tuyển cử": 4,
+            "đại hội iv": 5,
+            "đại hội v": 5,
+            "khoán 100": 5,
+            "khoán 10": 5,
+            "bung ra": 5,
+            "giá - lương - tiền": 5,
+            "đại hội vi": 5,
+            "đổi mới": 4,
+            "đại hội vii": 5,
+            "cương lĩnh 1991": 5,
+            "đại hội viii": 5,
+            "đại hội ix": 5,
+            "kinh tế thị trường định hướng": 5,
+            "đại hội x": 5,
+            "wto": 5,
+            "đại hội xi": 5,
+            "cương lĩnh 2011": 5,
+            "đại hội xii": 5,
+            "đại hội xiii": 5,
+            "kinh tế tư nhân": 4,
+            "hntw 4": 4,
+            "hntw 5": 4,
+            "hntw 6 khóa xi": 5,
+            "hntw 9 khóa xi": 5,
+            "biến đổi khí hậu": 4,
+            "2030": 4,
+            "2045": 4
+          }
+        }
+      ]
     }
   ]
 }

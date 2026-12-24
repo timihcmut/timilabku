@@ -409,12 +409,16 @@ def parse_docx_questions(file_path: Path, chapters: List[Dict[str, Any]]) -> Tup
         txt = "".join(t.text or "" for t in p.findall(".//w:t", ns)).strip()
         runs = p.findall(".//w:r", ns)
         non_empty_runs = [r for r in runs if "".join(t.text or "" for t in r.findall(".//w:t", ns)).strip()]
-        bold = bool(non_empty_runs) and all(
-            r.find("w:rPr/w:b", ns) is not None for r in non_empty_runs
-        ) or any(r.find("w:rPr/w:b", ns) is not None for r in non_empty_runs)
+        def _run_is_bold(run_el: Any) -> bool:
+            b_el = run_el.find("w:rPr/w:b", ns)
+            if b_el is None:
+                return False
+            return str(b_el.attrib.get(w_val, "1")).lower() not in ("0", "false")
+        bold = bool(non_empty_runs) and any(_run_is_bold(r) for r in non_empty_runs)
         clrs = [c.attrib.get(w_val, "") for c in p.findall(".//w:color", ns)]
         is_colored = any(c and c.upper() not in ("000000", "AUTO") for c in clrs)
-        is_hl = p.find(".//w:highlight", ns) is not None
+        hl_els = p.findall(".//w:highlight", ns)
+        is_hl = any(str(h.attrib.get(w_val, "")).lower() not in ("", "none") for h in hl_els)
         paragraphs.append({"text": txt, "bold": bold, "marked": is_colored or is_hl})
 
     # Strategy 1: Blank-line separated 5-paragraph blocks (1 question + 4 options)
@@ -460,6 +464,7 @@ def parse_docx_questions(file_path: Path, chapters: List[Dict[str, Any]]) -> Tup
     q_re = re.compile(r"^(?:Câu(?:\s+hỏi)?\s*\d+\s*[:.)\-]?|\d+\s*[.)])\s*(.+)$", re.IGNORECASE)
     opt_re = re.compile(r"^([A-Da-d])\s*[.)\-:]\s*(.+)$")
     ans_re = re.compile(r"^(?:Đáp\s*án|Dap\s*an)\s*[:\-]\s*([A-Da-d])\b", re.IGNORECASE)
+    exp_re = re.compile(r"^(?:Giải\s*thích|Giai\s*thich)\s*[:\-]\s*(.+)$", re.IGNORECASE)
 
     cur_q: Optional[Dict[str, Any]] = None
     active_chapter: Optional[str] = None
@@ -474,7 +479,14 @@ def parse_docx_questions(file_path: Path, chapters: List[Dict[str, Any]]) -> Tup
                 ans = cur_q["marked"][0]
             if ans in OPTION_KEYS:
                 topic = classify_chapter(cur_q["question"], cur_q["options"], chapters, explicit=cur_q.get("chapter"))
-                rec = make_question_record(cur_q["question"], cur_q["options"], ans, topic, "", file_path.name)
+                rec = make_question_record(
+                    cur_q["question"],
+                    cur_q["options"],
+                    ans,
+                    topic,
+                    cur_q.get("explanation", ""),
+                    file_path.name,
+                )
                 if rec:
                     results.append(rec)
                 else:
@@ -492,6 +504,10 @@ def parse_docx_questions(file_path: Path, chapters: List[Dict[str, Any]]) -> Tup
         if re.match(r"^(?:Chương|Bài|Phần|Chapter)\s*(?:\d{1,2}|[IVX]+)\b", txt, re.IGNORECASE):
             active_chapter = txt
             continue
+        m_exp = exp_re.match(txt)
+        if m_exp and cur_q:
+            cur_q["explanation"] = m_exp.group(1).strip()
+            continue
         m_ans = ans_re.match(txt)
         if m_ans and cur_q:
             cur_q["answer"] = m_ans.group(1).upper()
@@ -507,7 +523,14 @@ def parse_docx_questions(file_path: Path, chapters: List[Dict[str, Any]]) -> Tup
         m_q = q_re.match(txt)
         if m_q:
             flush_labeled()
-            cur_q = {"question": m_q.group(1).strip(), "options": {}, "answer": "", "marked": [], "chapter": active_chapter}
+            cur_q = {
+                "question": m_q.group(1).strip(),
+                "options": {},
+                "answer": "",
+                "marked": [],
+                "explanation": "",
+                "chapter": active_chapter,
+            }
             continue
         if cur_q and not cur_q["options"]:
             cur_q["question"] += " " + txt

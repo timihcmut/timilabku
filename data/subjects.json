@@ -10,21 +10,12 @@
       "hasStudyMaterials": true
     },
     {
-      "code": "MLN111",
-      "name": "Triết học Mác - Lênin",
-      "description": "Hệ thống câu hỏi trắc nghiệm về vấn đề cơ bản của triết học, chủ nghĩa duy vật biện chứng và chủ nghĩa duy vật lịch sử.",
-      "dataFile": "data/triet_hoc.json",
-      "questionCount": 30,
+      "code": "SP1039",
+      "name": "Lịch sử Đảng Cộng sản Việt Nam",
+      "description": "Ôn tập trọng tâm 3 chương, tài liệu bài giảng, giáo trình và ngân hàng 400 câu hỏi trắc nghiệm môn Lịch sử Đảng Cộng sản Việt Nam.",
+      "dataFile": "data/lsd.json",
+      "questionCount": 400,
       "chapterCount": 3,
-      "hasStudyMaterials": true
-    },
-    {
-      "code": "IT101",
-      "name": "Tin học & Kỹ năng số",
-      "description": "Kiến thức nền tảng về phần cứng, hệ điều hành, mạng máy tính, HTML/CSS/JavaScript cơ bản và biểu thức lập trình.",
-      "dataFile": "data/tin_hoc.json",
-      "questionCount": 25,
-      "chapterCount": 4,
       "hasStudyMaterials": true
     }
   ]

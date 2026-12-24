@@ -394,7 +394,24 @@
           }
         }
       }
-      list.push({
+      var flashcards = [];
+      if (Array.isArray(item.flashcards)) {
+        for (var f = 0; f < item.flashcards.length; f += 1) {
+          var fc = item.flashcards[f];
+          if (!fc || typeof fc !== 'object') continue;
+          var front = typeof fc.front === 'string' ? fc.front.trim() : '';
+          var back = typeof fc.back === 'string' ? fc.back.trim() : '';
+          if (front && back) {
+            flashcards.push({
+              id: typeof fc.id === 'string' && fc.id.trim() ? fc.id.trim() : ('fc_ch' + (i + 1) + '_' + (flashcards.length + 1)),
+              front: front,
+              back: back,
+              tag: typeof fc.tag === 'string' && fc.tag.trim() ? fc.tag.trim() : 'Lý thuyết'
+            });
+          }
+        }
+      }
+      var matEntry = {
         chapterNumber: Number.isFinite(Number(item.chapterNumber)) ? Number(item.chapterNumber) : (i + 1),
         topic: topic || title,
         title: title || topic,
@@ -403,7 +420,11 @@
         curated: Boolean(item.curated),
         sections: sections,
         referenceFiles: refs
-      });
+      };
+      if (flashcards.length > 0) {
+        matEntry.flashcards = flashcards;
+      }
+      list.push(matEntry);
     }
     return list;
   }
